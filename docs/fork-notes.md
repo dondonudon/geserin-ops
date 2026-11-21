@@ -42,27 +42,27 @@ means *action*; green in a status pill only ever means *success*.
 
 ## Shared database
 
-Geserin Ops points at the **same Supabase project as IM Ops**. That was a deliberate
-decision, so this section records what it actually implies rather than pretending the
-two deployments are isolated. Nothing below is a bug — it is the shape of a
-single-tenant schema serving two brands.
+**Decision (2026-11-21): one shared book and one document identity.** Indo Mover and
+Geserin are operated as a single business against a single Supabase project. The
+table below lists the consequences of that — they are accepted on purpose, not
+defects to fix.
 
 | Area | Consequence |
 |---|---|
-| Row access | Every table's RLS policy is `FOR ALL TO authenticated USING (true)`. Any Google account that can sign into either dashboard reads and writes **all** rows. There is no per-brand access control. |
-| Auth users | Shared `auth.users`. One login works on both dashboards; there is no "Geserin staff only" boundary. |
-| Pipeline | `customers`, `leads`, `jobs`, `proposals`, `invoices` have **no brand column**. Both dashboards list the same book of business. |
-| Document identity | `system_settings` holds one value per key, so `company_name`, logo, tagline, signature, city and the **invoice bank account** are global. A proposal or invoice generated from Geserin Ops prints whichever identity is configured — there is only one. |
+| Row access | Every table's RLS policy is `FOR ALL TO authenticated USING (true)`. Any Google account that can sign into either dashboard reads and writes **all** rows. |
+| Auth users | Shared `auth.users`. One login works on both dashboards. |
+| Pipeline | `customers`, `leads`, `jobs`, `proposals`, `invoices` have **no brand column**. Both dashboards list the same book of business, which is the point. |
+| Document identity | `system_settings` holds one value per key, so `company_name`, logo, tagline, signature, `company_city` and the **invoice bank account** are global — one set of documents, stamped identically from either dashboard. Note the split: the *UI* is Geserin-branded, the *documents* are not brand-scoped. |
 | Public verification | `verify_document_by_token` (granted to `anon`) resolves the company name from that same global setting, so both brands' verification pages show one name. |
-| Numbering | Proposal/invoice/job numbers come from shared sequences and will interleave across brands. |
-| Growth › SEO | `seo_properties` supports many sites and the cron syncs all active ones. The dashboard used to pick the oldest regardless of deployment; it now honours `GSC_SITE_URL` (see `pickActiveProperty`). Set it per deployment. |
+| Numbering | Proposal/invoice/job numbers come from shared sequences and interleave across brands. |
+| Growth › SEO | `seo_properties` supports many sites and the cron syncs all active ones. The dashboard picks the property named by `GSC_SITE_URL` (see `pickActiveProperty`); set it per deployment. |
 | Google Calendar | `gcal_calendar_id` is a single global setting, so both brands push into one calendar. |
-| Pricing | Cost rates, margin tiers and buffers are global — correct if both brands share a cost structure, wrong if they don't. |
+| Pricing | Cost rates, margin tiers and buffers are global — correct, because it is one cost structure. |
 
-If the two brands must keep separate books, the minimal change is a `brand` column on
-`leads` (with jobs/invoices inheriting through it) plus brand-scoped settings rows;
-that is **not implemented** and should be decided before the first Geserin job is
-entered, because retrofitting it means back-filling rows that were never tagged.
+If this ever changes — separate books per brand — the path is a `brand` column on
+`leads` (jobs/proposals/invoices inherit through it) plus brand-scoped settings read
+per deployment. That must happen **before** data accumulates, because rows entered
+while both brands shared a pipeline carry no tag to back-fill from.
 
 ## Still needs a human
 
@@ -80,12 +80,14 @@ entered, because retrofitting it means back-filling rows that were never tagged.
   grant the read-only service account access to it, and set `GSC_SITE_URL` on the
   Geserin deployment — otherwise that dashboard falls back to the oldest property,
   which is Indo Mover's.
-- **Pricing is shared, not seeded.** `system_settings` holds IM Ops' live rates
-  (crew day rate, vehicle rates, margin tiers). If Geserin's cost structure differs,
-  there is currently no way to keep both — see [Shared database](#shared-database).
-- **Google Calendar is a single calendar.** `gcal_calendar_id` is global, so both
-  brands' surveys and jobs land in the same calendar. Splitting it needs the same
-  brand-scoping work as pricing.
+- **Document identity is a single setting, set it once.** Every PDF from either
+  dashboard prints `company_name`, `company_logo_url`, the signature block,
+  `company_city` and `invoice_bank_account_number`. Decide once which legal entity
+  issues documents for both brands; the app UI stays Geserin-branded regardless.
+- **Pricing is shared by design.** `system_settings` holds the one live set of rates
+  (crew day rate, vehicle rates, margin tiers) — correct for a single cost structure.
+- **Google Calendar is a single calendar by design.** `gcal_calendar_id` is global,
+  so both brands' surveys and jobs land in the same calendar.
 - **Maps** needs a new API key bound to a Geserin Cloud project
   (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`), independent of the database.
 - **`CLAUDE.md`** — the agent handover was rebranded, but its sections on
