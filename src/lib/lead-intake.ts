@@ -254,14 +254,13 @@ export function buildLeadNotes(lead: IntakeLead): string {
 }
 
 /** Raw acquisition blob stored on `leads.attribution` (JSONB, never rendered). */
-export function buildAttribution(lead: IntakeLead): Record<string, unknown> {
-	return {
-		...lead.utm,
-		session_id: lead.sessionId,
-		source_section: lead.sourceSection,
-		locale: lead.locale,
-		page_url: lead.pageUrl,
-	};
+export function buildAttribution(lead: IntakeLead): Record<string, string> {
+	const blob: Record<string, string> = { ...lead.utm };
+	if (lead.sessionId) blob.session_id = lead.sessionId;
+	if (lead.sourceSection) blob.source_section = lead.sourceSection;
+	if (lead.locale) blob.locale = lead.locale;
+	if (lead.pageUrl) blob.page_url = lead.pageUrl;
+	return blob;
 }
 
 /**

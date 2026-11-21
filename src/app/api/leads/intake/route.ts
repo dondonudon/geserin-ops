@@ -151,10 +151,13 @@ export async function POST(request: NextRequest) {
 
 		// Match on the normalised phone so "0812…", "+62812…" and "62812…"
 		// converge on one customer instead of creating a new one each time.
+		// Ordered newest-first so that if the table ever outgrows the window, the
+		// customers most likely to repeat a booking are still considered.
 		const { data: customers, error: customersError } = await admin
 			.from("customers")
 			.select("id, prefix, name, phone")
 			.not("phone", "is", null)
+			.order("created_at", { ascending: false })
 			.limit(5_000);
 		if (customersError) throw customersError;
 
@@ -206,7 +209,7 @@ export async function POST(request: NextRequest) {
 				status: "new",
 				notes: buildLeadNotes(lead),
 				intake_source: WEBSITE_INTAKE_SOURCE,
-				attribution: buildAttribution(lead) as never,
+				attribution: buildAttribution(lead),
 			})
 			.select("id")
 			.single();
