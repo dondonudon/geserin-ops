@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════════════
+   REDESIGN — "Dispatch" semantic token system (Geserin brand: navy + emerald)
+   Light + dark are driven entirely by these tokens. New components reference
+   them via Tailwind (bg-surface, text-ink, border-line, …) and need NO dark:
+   variants. Dark mode = flip the values, nothing else.
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+	/* Surfaces & canvas (cool-neutral zinc) */
+	--bg: #fafafa;
+	--bg-subtle: #f4f4f5;
+	--surface: #ffffff;
+	--surface-raised: #ffffff;
+	--surface-sunken: #f4f4f5;
+
+	/* Lines */
+	--border: #e4e4e7;
+	--border-strong: #d4d4d8;
+
+	/* Text */
+	--text: #18181b;
+	--text-muted: #52525b;
+	--text-faint: #71717a;
+
+	/* Brand — emerald (Geserin). 700 with white passes WCAG AA, which matters in
+	   a dense ops UI where most button labels are small. */
+	--primary: #047857;
+	--primary-hover: #065f46;
+	--primary-fg: #ffffff;
+	--primary-subtle: #ecfdf5;
+	--primary-text: #047857;
+
+	/* Informational accent — deliberately NOT the brand hue. The brand is
+	   emerald and `success` is emerald, so an "info" status drawn in the brand
+	   colour would read as "positive" (new lead vs converted lead). */
+	--info: #0284c7;
+	--info-bg: #f0f9ff;
+	--info-text: #0369a1;
+
+	/* Semantic — money/positive */
+	--success: #059669;
+	--success-bg: #ecfdf5;
+	--success-text: #047857;
+
+	/* Semantic — pending/attention */
+	--warning: #d97706;
+	--warning-bg: #fffbeb;
+	--warning-text: #b45309;
+
+	/* Semantic — danger/overdue */
+	--danger: #e11d48;
+	--danger-bg: #fff1f2;
+	--danger-text: #be123c;
+
+	/* Focus ring */
+	--ring: #047857;
+
+	/* Elevation */
+	--shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.06);
+	--shadow: 0 1px 3px rgba(24, 24, 27, 0.08), 0 4px 16px rgba(24, 24, 27, 0.05);
+	--shadow-md: 0 4px 12px rgba(24, 24, 27, 0.1), 0 12px 32px rgba(24, 24, 27, 0.08);
+
+	/* ── Legacy tokens (kept so un-migrated screens keep rendering) ───────── */
+	--background: var(--bg);
+	--foreground: var(--text);
+	--card: var(--surface);
+	--sidebar: #ffffff;
+	--sidebar-border: var(--border);
+}
+
+.dark {
+	--bg: #09090b;
+	--bg-subtle: #131316;
+	--surface: #18181b;
+	--surface-raised: #1f1f23;
+	--surface-sunken: #131316;
+
+	--border: #27272a;
+	--border-strong: #3f3f46;
+
+	--text: #fafafa;
+	--text-muted: #a1a1aa;
+	--text-faint: #71717a;
+
+	--primary: #10b981;
+	--primary-hover: #34d399;
+	--primary-fg: #052e1f;
+	--primary-subtle: rgba(16, 185, 129, 0.14);
+	--primary-text: #6ee7b7;
+
+	--info: #38bdf8;
+	--info-bg: rgba(56, 189, 248, 0.13);
+	--info-text: #7dd3fc;
+
+	--success: #10b981;
+	--success-bg: rgba(16, 185, 129, 0.13);
+	--success-text: #6ee7b7;
+
+	--warning: #f59e0b;
+	--warning-bg: rgba(245, 158, 11, 0.13);
+	--warning-text: #fcd34d;
+
+	--danger: #fb7185;
+	--danger-bg: rgba(244, 63, 94, 0.14);
+	--danger-text: #fda4af;
+
+	--ring: #34d399;
+
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+	--shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 16px rgba(0, 0, 0, 0.4);
+	--shadow-md: 0 8px 28px rgba(0, 0, 0, 0.6);
+
+	--background: var(--bg);
+	--foreground: var(--text);
+	--card: var(--surface);
+	--sidebar: #131316;
+	--sidebar-border: var(--border);
+
+	color-scheme: dark;
+}
+
+body {
+	color: var(--text);
+	background: var(--bg);
+	font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-size: 15px;
+	font-weight: 500;
+	letter-spacing: -0.006em;
+}
+
+/* ── Native form controls ───────────────────────────────────────────────── */
+/* Token-based base styling so any raw <input>/<select>/<textarea> is theme-   */
+/* aware in both light and dark. Tailwind utility classes (e.g. the ui/ kit's  */
+/* token classes) still win on top of these via specificity.                   */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="time"],
+input[type="password"],
+textarea,
+select {
+	background-color: var(--surface);
+	border-color: var(--border-strong);
+	color: var(--text);
+}
+input::placeholder,
+textarea::placeholder {
+	color: var(--text-faint);
+}
+
+/* ── Accessibility: honor reduced-motion ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+		transition-duration: 0.01ms;
+		scroll-behavior: auto;
+	}
+}
+
+/* ── Ambient brand glow in the content area ─────────────────────────────── */
+main#main-content {
+	background-image: radial-gradient(
+		ellipse 90% 50% at 95% -5%,
+		rgba(37, 99, 235, 0.06) 0%,
+		transparent 60%
+	);
+}
+.dark main#main-content {
+	background-image: radial-gradient(
+		ellipse 90% 50% at 95% -5%,
+		rgba(59, 130, 246, 0.1) 0%,
+		transparent 60%
+	);
+}
+
+@layer utilities {
+	.text-balance {
+		text-wrap: balance;
+	}
+	.scrollbar-thin {
+		scrollbar-width: thin;
+		scrollbar-color: var(--border-strong) transparent;
+	}
+	.scrollbar-thin::-webkit-scrollbar {
+		width: 4px;
+		height: 4px;
+	}
+	.scrollbar-thin::-webkit-scrollbar-track {
+		background: transparent;
+	}
+	.scrollbar-thin::-webkit-scrollbar-thumb {
+		background-color: var(--border-strong);
+		border-radius: 2px;
+	}
+}

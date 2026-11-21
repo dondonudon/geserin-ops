@@ -1,0 +1,1496 @@
+{
+	"nav": {
+		"dashboard": "Dasbor",
+		"today": "Hari Ini",
+		"board": "Papan",
+		"pipeline": "Pipeline",
+		"money": "Keuangan",
+		"directory": "Direktori",
+		"leads": "Prospek",
+		"proposals": "Proposal",
+		"jobs": "Pekerjaan",
+		"calendar": "Kalender",
+		"customers": "Pelanggan",
+		"fleet": "Armada",
+		"crew": "Kru",
+		"invoices": "Faktur",
+		"reports": "Laporan",
+		"growth": "Pertumbuhan",
+		"seo": "SEO",
+		"settings": "Pengaturan",
+		"signOut": "Keluar",
+		"groups": {
+			"pipeline": "Pipeline",
+			"operations": "Operasional",
+			"resources": "Sumber Daya",
+			"finance": "Keuangan"
+		},
+		"overview": "Ringkasan",
+		"sections": {
+			"operations": "Operasional"
+		},
+		"expenses": "Biaya"
+	},
+	"topbar": {
+		"searchPlaceholder": "Cari…",
+		"openMenu": "Buka menu",
+		"expandSidebar": "Buka sidebar",
+		"collapseSidebar": "Tutup sidebar",
+		"account": "Akun",
+		"language": "Bahasa"
+	},
+	"field": {
+		"quickAdd": "Tambah cepat",
+		"newLead": "Prospek baru",
+		"newCustomer": "Pelanggan baru",
+		"search": "Cari",
+		"menu": "Menu",
+		"newFleet": "Armada baru",
+		"newCrew": "Kru baru"
+	},
+	"pipeline": {
+		"title": "Pipeline",
+		"subtitle": "{count} transaksi aktif (60 hari terakhir)",
+		"lostCount": "{count} hilang",
+		"wonCount": "{count} terkonversi",
+		"pipelineValue": "Nilai pipeline",
+		"empty": "Belum ada transaksi aktif.",
+		"emptyHint": "Prospek baru akan muncul di sini.",
+		"emptyColumn": "Kosong.",
+		"dropHere": "Lepas di sini",
+		"stages": {
+			"new": "Baru",
+			"survey": "Survei",
+			"estimate": "Estimasi",
+			"proposal": "Proposal",
+			"won": "Menang"
+		},
+		"notices": {
+			"needs_survey": "Jadwalkan survei dari prospek terlebih dahulu.",
+			"needs_proposal": "Buat proposal untuk prospek ini terlebih dahulu.",
+			"error": "Gagal memindahkan transaksi. Coba lagi.",
+			"needs_job": "Konversi proposal yang disetujui menjadi pekerjaan dahulu."
+		}
+	},
+	"today": {
+		"title": "Hari Ini",
+		"subtitleNeeds": "{date} · {count} hal perlu perhatianmu",
+		"subtitleClear": "{date} · semua sudah beres",
+		"openPipeline": "Buka pipeline",
+		"todaysMoves": "Pindahan hari ini",
+		"noMovesToday": "Tidak ada pindahan terjadwal hari ini.",
+		"needsYou": "Perlu perhatianmu",
+		"allClear": "Semua beres",
+		"allClearHint": "Tidak ada yang perlu perhatianmu saat ini.",
+		"money": "Keuangan bulan ini",
+		"revenueTarget": "Pendapatan vs target",
+		"ofTarget": "{pct}% dari target bulanan",
+		"overTarget": "di atas target",
+		"revenue": "Pendapatan",
+		"expenses": "Pengeluaran",
+		"net": "Laba bersih bulan ini",
+		"viewReport": "Lihat laporan lengkap →",
+		"atAGlance": "Ringkasan",
+		"upcoming": "Mendatang",
+		"viewCalendar": "Kalender",
+		"noUpcoming": "Belum ada pindahan mendatang.",
+		"queue": {
+			"surveyDue": "Survei jatuh tempo",
+			"proposalReady": "Proposal siap dikirim",
+			"invoiceOverdue": "Faktur terlambat",
+			"awaitingPayment": "Menunggu pembayaran",
+			"partialPayment": "Dibayar sebagian",
+			"syncFailed": "Sinkronisasi kalender gagal",
+			"review": "Tinjau",
+			"send": "Kirim",
+			"collect": "Tagih",
+			"fix": "Perbaiki"
+		},
+		"kpi": {
+			"activeJobs": "Pekerjaan aktif bulan ini",
+			"activeJobsSub": "{count} pindahan hari ini",
+			"openProposals": "Proposal terbuka",
+			"openProposalsSub": "Menunggu persetujuan",
+			"unpaid": "Faktur belum dibayar",
+			"overdueSub": "{amount} terlambat",
+			"outstandingSub": "{amount} tertunggak",
+			"movesToday": "Pindahan hari ini",
+			"movesTodaySub": "Pemesanan terkonfirmasi"
+		}
+	},
+	"search": {
+		"placeholder": "Cari prospek, pekerjaan, pelanggan, proposal, faktur…",
+		"groups": {
+			"leads": "Prospek",
+			"jobs": "Pekerjaan",
+			"proposals": "Proposal",
+			"customers": "Pelanggan",
+			"fleet": "Armada",
+			"crew": "Kru",
+			"invoices": "Faktur"
+		},
+		"emptyHint": "Ketik untuk mencari di seluruh sistem.",
+		"emptyScope": "Prospek · Pekerjaan · Proposal · Pelanggan · Faktur · Armada · Kru",
+		"noResults": "Tidak ada hasil untuk \"{query}\"",
+		"hintNavigate": "navigasi",
+		"hintOpen": "buka",
+		"hintClose": "tutup",
+		"hintToggle": "untuk membuka",
+		"actionsTitle": "Aksi",
+		"create": "Buat baru",
+		"openPage": "Buka halaman"
+	},
+	"common": {
+		"buttons": {
+			"save": "Simpan",
+			"saving": "Menyimpan…",
+			"saveChanges": "Simpan perubahan",
+			"cancel": "Batal",
+			"edit": "Edit",
+			"delete": "Hapus",
+			"confirm": "Konfirmasi",
+			"back": "Kembali",
+			"close": "Tutup",
+			"create": "Buat",
+			"duplicate": "Duplikat",
+			"duplicating": "Menduplikasi…",
+			"view": "Lihat",
+			"viewAll": "Lihat semua",
+			"loadMore": "Muat lagi",
+			"tryAgain": "Coba lagi",
+			"add": "Tambah",
+			"addAnyway": "Tetap tambahkan",
+			"remove": "Hapus",
+			"filter": "Filter",
+			"all": "Semua",
+			"scheduling": "Menjadwalkan…",
+			"uploading": "Mengunggah…",
+			"deleting": "Menghapus…",
+			"saved": "Tersimpan ✓"
+		},
+		"hints": {
+			"commaSeparated": "(pisahkan dengan koma)",
+			"idr": "(IDR)",
+			"optionalParen": "(opsional)",
+			"select": "Pilih…"
+		},
+		"actions": {
+			"search": "Cari",
+			"filter": "Filter",
+			"sort": "Urutkan",
+			"export": "Ekspor",
+			"download": "Unduh",
+			"downloadPdf": "Unduh PDF",
+			"generatingPdf": "Membuat PDF…",
+			"loadingPdf": "Memuat PDF…",
+			"upload": "Unggah",
+			"share": "Bagikan",
+			"open": "Buka",
+			"manage": "Kelola",
+			"syncCalendar": "Sinkronkan ke Kalender",
+			"reSyncCalendar": "Sinkronkan ulang",
+			"synced": "Tersinkron",
+			"syncAll": "Sinkronkan semua ke Kalender",
+			"syncing": "Menyinkronkan…",
+			"sendViaWhatsapp": "Kirim via WhatsApp"
+		},
+		"labels": {
+			"date": "Tanggal",
+			"time": "Waktu",
+			"status": "Status",
+			"notes": "Catatan",
+			"amount": "Jumlah",
+			"total": "Total",
+			"name": "Nama",
+			"phone": "Telepon",
+			"email": "Email",
+			"address": "Alamat",
+			"customer": "Pelanggan",
+			"loading": "Memuat…",
+			"noData": "Tidak ada data.",
+			"optional": "opsional",
+			"required": "wajib",
+			"createdAt": "Dibuat",
+			"updatedAt": "Diperbarui",
+			"dateTbd": "Tanggal belum ditentukan",
+			"since": "Sejak",
+			"type": "Tipe",
+			"phoneShort": "Telp",
+			"active": "Aktif",
+			"inactive": "Tidak aktif"
+		},
+		"errors": {
+			"generic": "Terjadi kesalahan.",
+			"saveFailed": "Gagal menyimpan.",
+			"loadFailed": "Gagal memuat.",
+			"amountMustBePositive": "Jumlah harus positif.",
+			"networkOffline": "Offline — perubahan akan tersinkron saat online.",
+			"nameRequired": "Nama wajib diisi.",
+			"priceRequired": "Harga wajib diisi.",
+			"dateTimeRequired": "Mohon isi tanggal dan waktu.",
+			"moveDateRequired": "Tanggal pindahan wajib diisi.",
+			"notAnImage": "{name} bukan gambar.",
+			"unsupportedMedia": "{name} bukan gambar atau video yang didukung.",
+			"videoTooLarge": "{name} terlalu besar. Silakan pangkas video lalu coba lagi.",
+			"uploadFailed": "Gagal mengunggah."
+		}
+	},
+	"status": {
+		"lead": {
+			"new": "Baru",
+			"survey_scheduled": "Survei dijadwalkan",
+			"survey_done": "Survei selesai",
+			"estimating": "Estimasi",
+			"proposal_sent": "Proposal terkirim",
+			"converted": "Terkonversi",
+			"closed_lost": "Ditutup — gagal"
+		},
+		"job": {
+			"upcoming": "Mendatang",
+			"today": "Hari ini",
+			"done": "Selesai",
+			"cancelled": "Dibatalkan",
+			"scheduled": "Aktif"
+		},
+		"proposal": {
+			"draft": "Draf",
+			"sent": "Terkirim",
+			"negotiating": "Negosiasi",
+			"approved": "Disetujui",
+			"lost": "Ditolak",
+			"expired": "Kedaluwarsa",
+			"open": "Terbuka"
+		},
+		"invoice": {
+			"sent": "Terkirim",
+			"partially_paid": "Sebagian dibayar",
+			"paid": "Lunas",
+			"overdue": "Jatuh tempo",
+			"cancelled": "Dibatalkan",
+			"unpaid": "Belum lunas"
+		}
+	},
+	"dashboard": {
+		"title": "Dasbor Operasional",
+		"subtitle": "Status real-time per {date}",
+		"kpi": {
+			"totalRevenue": "Total pendapatan",
+			"totalProfit": "Total keuntungan",
+			"leadConversion": "Konversi prospek",
+			"totalLeads": "Total prospek",
+			"outstanding": "Tagihan tertunda",
+			"unpaidInvoices": "Faktur Belum Dibayar",
+			"monthRevenue": "Pendapatan bulan ini",
+			"monthExpenses": "Pengeluaran bulan ini",
+			"activeJobs": "Pekerjaan Aktif",
+			"openProposals": "Proposal Terbuka",
+			"movesToday": "Pindahan Hari Ini",
+			"movesTodayCount": "{count} pindahan hari ini",
+			"amountOverdue": "{amount} jatuh tempo",
+			"pendingApproval": "Menunggu persetujuan",
+			"confirmedBookings": "Pesanan terkonfirmasi",
+			"active": "Aktif",
+			"highValue": "Nilai Tinggi",
+			"actionRequired": "Perlu Tindakan",
+			"scheduledBadge": "Terjadwal",
+			"unpaidInvoicesCount": "{count} faktur belum dibayar"
+		},
+		"tabs": {
+			"overview": "Ringkasan",
+			"dispatch": "Penugasan",
+			"financials": "Keuangan"
+		},
+		"sections": {
+			"upcomingJobs": "Pekerjaan mendatang",
+			"recentPayments": "Pembayaran Terkini",
+			"recentLeads": "Prospek Terbaru",
+			"draftProposals": "Proposal Draf",
+			"priorityActiveJobs": "Pekerjaan Aktif Prioritas",
+			"dispatchBoard": "Papan Penugasan — 7 Hari ke Depan",
+			"financialHealth": "Kesehatan Keuangan",
+			"revenueMonthlyTarget": "Pendapatan (Target Bulanan)",
+			"netThisMonth": "Bersih bulan ini",
+			"netProfit": "Keuntungan Bersih",
+			"monthRevenueLabel": "Pendapatan Bulan Ini",
+			"monthExpensesLabel": "Pengeluaran Bulan Ini",
+			"actionItems": "Item Tindakan",
+			"invoiceStatus": "Status Faktur",
+			"upcoming": "Mendatang"
+		},
+		"columns": {
+			"jobId": "ID Pekerjaan",
+			"customer": "Pelanggan",
+			"revenue": "Pendapatan",
+			"status": "Status",
+			"date": "Tanggal",
+			"pickup": "Penjemputan",
+			"destination": "Tujuan",
+			"crew": "Kru",
+			"notes": "Catatan"
+		},
+		"empty": {
+			"noJobs": "Belum ada pekerjaan mendatang.",
+			"noPayments": "Belum ada pembayaran.",
+			"noLeads": "Belum ada prospek terbaru.",
+			"noDrafts": "Tidak ada proposal draf.",
+			"noActions": "Tidak ada item tindakan.",
+			"noActionsHint": "Tidak ada tugas tertunda saat ini.",
+			"noDispatch": "Tidak ada penugasan dalam 7 hari ke depan.",
+			"noInvoices": "Belum ada faktur."
+		},
+		"actions": {
+			"viewAll": "Lihat semua",
+			"inHomeSurvey": "Survei On-site: {name}",
+			"scheduledAt": "Terjadwal • {address}",
+			"addressTbd": "Alamat belum diisi",
+			"generateProposal": "Buat Proposal: {number}",
+			"draftReady": "Draf siap • Menunggu review",
+			"markSurveyDone": "Tandai Survei Selesai",
+			"generateProposalAction": "Buat Proposal",
+			"viewFullReport": "Lihat Laporan Lengkap →",
+			"manageInvoices": "Kelola Faktur →"
+		},
+		"dispatch": {
+			"noAssignments": "Belum ada kru/armada"
+		},
+		"progress": {
+			"monthlyTargetAria": "Progress pendapatan bulanan: {pct}%",
+			"ofTargetAria": "{pct}% dari target bulanan"
+		},
+		"invoiceLegend": {
+			"sent": "Terkirim",
+			"partiallyPaid": "Sebagian Dibayar",
+			"paid": "Lunas",
+			"overdue": "Jatuh Tempo"
+		}
+	},
+	"pages": {
+		"seo": {
+			"title": "Performa SEO",
+			"subtitle": "Data Google Search Console untuk {site}",
+			"range": {
+				"label": "Rentang tanggal",
+				"28d": "28 hari terakhir",
+				"3m": "3 bulan terakhir"
+			},
+			"kpi": {
+				"clicks": "Klik organik",
+				"impressions": "Tayangan",
+				"ctr": "RKT",
+				"position": "Posisi rata-rata",
+				"vsPrevious": "vs periode sebelumnya",
+				"new": "Baru",
+				"improvedBy": "Naik {value}",
+				"declinedBy": "Turun {value}",
+				"noChange": "Tidak berubah",
+				"noData": "Tidak ada data"
+			},
+			"keywords": {
+				"title": "Kata kunci target",
+				"keyword": "Kata kunci",
+				"targetPage": "Halaman target",
+				"clicks": "Klik",
+				"impressions": "Tayangan",
+				"ctr": "RKT",
+				"position": "Posisi",
+				"change": "Perubahan",
+				"status": "Status",
+				"empty": "Belum ada kata kunci target yang diatur.",
+				"noData": "Tidak ada data"
+			},
+			"status": {
+				"top3": "3 Teratas",
+				"page1": "Halaman 1",
+				"nearPage1": "Mendekati halaman 1",
+				"needsWork": "Perlu perbaikan",
+				"noData": "Tidak ada data"
+			},
+			"sync": {
+				"title": "Sinkronisasi data",
+				"lastUpdated": "Diperbarui {time}",
+				"dataThrough": "Data hingga {date}",
+				"healthy": "Sehat",
+				"running": "Sinkronisasi berjalan…",
+				"partial": "Sinkronisasi sebagian",
+				"failed": "Sinkronisasi terakhir gagal",
+				"failedReason": "Alasan: {code}",
+				"never": "Belum ada data tersinkron. Jalankan backfill atau tunggu sinkronisasi harian.",
+				"historicalNote": "Data yang sudah tersinkron tetap tersedia."
+			},
+			"trend": {
+				"title": "Tren posisi kata kunci",
+				"selectLabel": "Kata kunci",
+				"caption": "Posisi rata-rata Google dari waktu ke waktu — makin rendah makin baik",
+				"pageOne": "Halaman 1",
+				"position": "Posisi",
+				"clicks": "Klik",
+				"impressions": "Tayangan",
+				"empty": "Belum ada data tren untuk kata kunci ini."
+			},
+			"topQueries": {
+				"title": "Kueri teratas",
+				"query": "Kueri",
+				"clicks": "Klik",
+				"impressions": "Tayangan",
+				"ctr": "RKT",
+				"position": "Posisi",
+				"change": "Perubahan",
+				"empty": "Belum ada data kueri."
+			},
+			"refresh": {
+				"button": "Segarkan",
+				"hint": "Data Search Console tertunda ~2 hari; menyegarkan mengambil data yang tersedia saat ini.",
+				"done": "Disegarkan.",
+				"throttled": "Baru saja disinkronkan — coba lagi beberapa menit lagi.",
+				"running": "Sinkronisasi sedang berjalan.",
+				"error": "Gagal menyegarkan. Periksa status sinkronisasi."
+			},
+			"topPages": {
+				"title": "Halaman teratas",
+				"page": "Halaman",
+				"clicks": "Klik",
+				"impressions": "Tayangan",
+				"ctr": "RKT",
+				"position": "Posisi",
+				"queries": "Kueri",
+				"topQuery": "Kueri utama",
+				"empty": "Belum ada data halaman."
+			},
+			"opportunities": {
+				"title": "Peluang SEO",
+				"empty": "Tidak ada peluang terdeteksi pada periode ini.",
+				"priority": {
+					"high": "Tinggi",
+					"medium": "Sedang",
+					"low": "Rendah"
+				},
+				"near_page_one": {
+					"label": "Mendekati halaman satu",
+					"evidence": "Posisi {position} dengan {impressions} tayangan.",
+					"recommendation": "Tingkatkan halaman yang sudah ada sebelum membuat halaman baru."
+				},
+				"low_ctr": {
+					"label": "RKT rendah",
+					"evidence": "Posisi {position}, {impressions} tayangan, RKT {ctr}.",
+					"recommendation": "Perbaiki judul dan deskripsi meta agar sesuai maksud pencarian."
+				},
+				"unexpected_page": {
+					"label": "Halaman tak terduga",
+					"evidence": "Terutama muncul di {page} ({share}), bukan halaman target {targetPage}.",
+					"recommendation": "Pastikan halaman target sudah benar dan perkuat tautan internal."
+				},
+				"cannibalization": {
+					"label": "Kemungkinan tumpang tindih halaman",
+					"evidence": "Terbagi antara {page} ({share}) dan {otherPage} ({otherShare}).",
+					"recommendation": "Pertimbangkan menggabungkan atau membedakan halaman dengan jelas."
+				},
+				"declining_keyword": {
+					"label": "Menurun",
+					"evidence": "Turun {delta} posisi ke {position} ({impressions} tayangan).",
+					"recommendation": "Tinjau konten dan pengindeksan terbaru sebelum menulis ulang."
+				}
+			},
+			"empty": {
+				"noProperty": "Belum ada properti SEO yang diatur. Tambahkan satu untuk mulai melacak data Search Console."
+			}
+		},
+		"leads": {
+			"title": "Prospek",
+			"searchPlaceholder": "Cari pelanggan atau alamat…",
+			"filterAll": "Semua",
+			"empty": "Belum ada prospek.",
+			"emptyFiltered": "Tidak ada prospek yang cocok dengan filter Anda.",
+			"new": "Prospek Baru"
+		},
+		"jobs": {
+			"title": "Pekerjaan",
+			"searchPlaceholder": "Cari no. pekerjaan atau pelanggan…",
+			"filterAll": "Semua status",
+			"columns": {
+				"jobNumber": "No. Pekerjaan",
+				"customer": "Pelanggan",
+				"date": "Tanggal",
+				"revenue": "Pendapatan",
+				"status": "Status"
+			},
+			"empty": "Belum ada pekerjaan.",
+			"emptyFiltered": "Tidak ada pekerjaan yang cocok dengan pencarian.",
+			"viewList": "Daftar",
+			"viewBoard": "Papan",
+			"filterFrom": "Dari",
+			"filterTo": "Sampai",
+			"older": "lainnya"
+		},
+		"proposals": {
+			"title": "Proposal",
+			"searchPlaceholder": "Cari no. proposal atau pelanggan…",
+			"filterAll": "Semua status",
+			"columns": {
+				"proposalNumber": "No. Proposal",
+				"customer": "Pelanggan",
+				"price": "Harga",
+				"status": "Status",
+				"created": "Dibuat"
+			},
+			"empty": "Belum ada proposal.",
+			"emptyFiltered": "Tidak ada proposal yang cocok dengan pencarian."
+		},
+		"customers": {
+			"title": "Pelanggan",
+			"searchPlaceholder": "Cari berdasarkan nama, telepon, atau email…",
+			"columns": {
+				"name": "Nama",
+				"phone": "Telepon",
+				"type": "Tipe",
+				"since": "Sejak"
+			},
+			"empty": "Belum ada pelanggan. Buat yang pertama.",
+			"emptyFiltered": "Tidak ada pelanggan yang cocok dengan pencarian.",
+			"new": "Pelanggan Baru"
+		},
+		"fleet": {
+			"title": "Armada",
+			"searchPlaceholder": "Cari armada…",
+			"columns": {
+				"name": "Nama",
+				"contact": "Kontak",
+				"phone": "Telepon",
+				"vehicles": "Kendaraan",
+				"status": "Status"
+			},
+			"empty": "Tidak ada armada.",
+			"new": "Armada Baru"
+		},
+		"crew": {
+			"title": "Kru",
+			"searchPlaceholder": "Cari kru…",
+			"columns": {
+				"name": "Nama",
+				"phone": "Telepon",
+				"dailyRate": "Tarif harian",
+				"availability": "Ketersediaan"
+			},
+			"empty": "Tidak ada anggota kru.",
+			"new": "Kru Baru"
+		},
+		"invoices": {
+			"title": "Faktur",
+			"filterAll": "Semua status",
+			"columns": {
+				"invoiceNumber": "No. Faktur",
+				"customer": "Pelanggan",
+				"total": "Total",
+				"paid": "Dibayar",
+				"balance": "Sisa",
+				"dueDate": "Jatuh tempo",
+				"status": "Status"
+			},
+			"empty": "Belum ada faktur."
+		},
+		"calendar": {
+			"title": "Kalender",
+			"legend": {
+				"survey": "Survei",
+				"job": "Pekerjaan"
+			}
+		},
+		"reports": {
+			"title": "Laporan",
+			"kpi": {
+				"totalRevenue": "Total pendapatan",
+				"totalProfit": "Total keuntungan",
+				"leadConversion": "Konversi prospek",
+				"totalLeads": "Total prospek",
+				"target": "Target",
+				"overTarget": "di atas target",
+				"ofRevenue": "dari pendapatan"
+			},
+			"profitByJob": {
+				"title": "Keuntungan per pekerjaan",
+				"job": "Pekerjaan",
+				"date": "Tanggal pindah",
+				"revenue": "Pendapatan",
+				"cost": "Biaya",
+				"profit": "Keuntungan",
+				"margin": "Margin"
+			},
+			"expensesThisMonth": "Pengeluaran bulan ini",
+			"noExpensesThisMonth": "Belum ada pengeluaran bulan ini.",
+			"expenseGroups": {
+				"job": "Biaya job",
+				"operational": "Overhead operasional"
+			},
+			"leadFunnel": "Funnel prospek",
+			"noLeads": "Belum ada prospek.",
+			"arAging": {
+				"title": "Umur piutang",
+				"totalLabel": "Total: {amount}",
+				"noOutstanding": "Tidak ada faktur tertunda.",
+				"current": "Lancar",
+				"overdue": "{range} hari lewat"
+			},
+			"lostProposals": {
+				"title": "Proposal gagal — alasan",
+				"totalCount": "{count} total",
+				"empty": "Tidak ada proposal yang gagal atau kedaluwarsa.",
+				"noReason": "Tanpa alasan"
+			},
+			"profitBreakdown": {
+				"title": "Keuntungan per periode",
+				"clickHint": "Ketuk untuk lihat rincian periode",
+				"ariaCard": "Total keuntungan — ketuk untuk lihat rincian periode",
+				"close": "Tutup",
+				"period1": "1–15 {month}",
+				"period2": "16–{lastDay} {month}",
+				"profit": "Keuntungan",
+				"revenue": "Pendapatan",
+				"cost": "Biaya",
+				"jobs": "Pekerjaan",
+				"totalProfit": "Total keuntungan",
+				"grossLessOverhead": "Kotor {gross} − overhead {overhead}",
+				"grossProfit": "Laba kotor job",
+				"overhead": "Overhead operasional",
+				"operatingProfit": "Laba operasional"
+			},
+			"yearlyProfit": {
+				"title": "Keuntungan {year}"
+			}
+		},
+		"settings": {
+			"title": "Pengaturan",
+			"hint": "Edit nilai apa pun dan klik di luar untuk menyimpan. Perubahan langsung berlaku.",
+			"sectionsAria": "Bagian pengaturan",
+			"noSettings": "Tidak ada pengaturan untuk bagian ini.",
+			"groups": {
+				"companyAndDocs": "Perusahaan & Dokumen",
+				"operations": "Operasional",
+				"pricing": "Harga",
+				"billing": "Tagihan",
+				"integrations": "Integrasi"
+			},
+			"descriptions": {
+				"companyAndDocs": "Branding, template PDF, dan blok tanda tangan",
+				"operations": "Tarif kru dan biaya kendaraan",
+				"pricing": "Margin, buffer negosiasi, dan ambang batas keuntungan",
+				"billing": "Default faktur dan target dasbor keuangan",
+				"integrations": "Sinkronisasi Google Calendar dan layanan eksternal"
+			},
+			"sections": {
+				"companyIdentity": "Identitas Perusahaan",
+				"documentTemplates": "Template Dokumen",
+				"crewManpower": "Kru & Tenaga",
+				"pricingMargins": "Harga & Margin",
+				"vehicles": "Kendaraan",
+				"packingMaterials": "Bahan Kemasan",
+				"safetyThresholds": "Keamanan & Ambang Batas",
+				"invoiceSettings": "Pengaturan Faktur",
+				"dashboard": "Dasbor",
+				"googleCalendar": "Google Calendar"
+			},
+			"revenueTargets": {
+				"title": "Target Pendapatan Bulanan",
+				"description": "Atur target pendapatan untuk setiap bulan. Bulan tanpa target spesifik menggunakan nilai default di atas.",
+				"current": "Bulan ini",
+				"defaultHint": "Default: {amount}",
+				"inputLabel": "Target pendapatan untuk {month}",
+				"monthLabel": "Bulan",
+				"yearLabel": "Tahun"
+			},
+			"marginTiers": {
+				"upTo": "Hingga (IDR)",
+				"ratePct": "Rate %",
+				"minProfit": "Profit min (IDR)",
+				"andAbove": "Ke atas",
+				"addTier": "Tambah tier",
+				"remove": "Hapus tier"
+			},
+			"signaturePad": {
+				"saved": "Tersimpan",
+				"saving": "Menyimpan...",
+				"currentLabel": "Tanda tangan saat ini:",
+				"imageAlt": "Tanda tangan tersimpan",
+				"hint": "Gambar tanda tangan di atas, lalu klik Simpan.",
+				"clear": "Bersihkan",
+				"save": "Simpan Tanda Tangan",
+				"uploadFailed": "Gagal mengupload tanda tangan",
+				"editButton": "Ubah Tanda Tangan",
+				"setButton": "Atur Tanda Tangan",
+				"noSignature": "Belum diatur",
+				"cancel": "Batal"
+			},
+			"fieldLabels": {
+				"crew_day_rate": "Biaya kru default per orang per hari (IDR)",
+				"food_per_crew": "Tunjangan makan per anggota kru (IDR)",
+				"travel_cost_per_crew": "Tarif harian default kru asal pada pekerjaan luar kota (IDR)",
+				"spot_hire_cost": "Tarif harian default per helper spot-hire di tujuan (IDR)",
+				"default_margin_pct": "Persentase margin default (cadangan jika tidak ada tier yang cocok)",
+				"negotiation_buffer_pct": "Buffer negosiasi tetap yang ditambahkan ke harga target internal",
+				"operational_buffer_pct": "Buffer operasional yang ditambahkan ke biaya pekerjaan mentah",
+				"margin_tiers": "Tabel margin bertingkat: tarif margin dan profit minimum per kelompok biaya",
+				"price_round_increment": "Bulatkan harga ke kelipatan nilai ini (IDR)",
+				"vehicle_rate_pickup": "Tarif harian pickup (IDR)",
+				"vehicle_rate_box_truck": "Tarif harian box truck (IDR)",
+				"min_target_profit": "Profit minimum yang dapat diterima per pekerjaan (IDR)",
+				"invoice_due_days": "Batas waktu pembayaran faktur default setelah diterbitkan (hari)",
+				"expense_grace_days": "Jendela pencatatan biaya setelah pelunasan (hari)",
+				"gcal_calendar_id": "ID Google Calendar untuk sinkronisasi acara (kosongkan untuk menonaktifkan)",
+				"revenue_target_monthly": "Target pendapatan bulanan yang ditampilkan di dasbor (IDR)",
+				"company_name": "Nama perusahaan yang ditampilkan di proposal dan faktur",
+				"company_tagline": "Tagline yang ditampilkan di bawah logo pada semua PDF",
+				"company_logo_url": "URL gambar logo yang ditampilkan di bagian atas setiap PDF",
+				"company_address": "Alamat perusahaan yang ditampilkan di header PDF",
+				"company_phone": "Nomor telepon yang ditampilkan di header PDF",
+				"company_website": "URL website yang ditampilkan di footer PDF",
+				"company_city": "Nama kota yang digunakan di baris tanggal dokumen",
+				"proposal_included_services": "Layanan yang disertakan dalam badan proposal — satu layanan per baris",
+				"proposal_signature_name": "Nama yang ditampilkan di blok tanda tangan proposal",
+				"proposal_signature_role": "Jabatan yang ditampilkan di blok tanda tangan proposal",
+				"proposal_valid_days": "Masa berlaku penawaran sejak tanggal diterbitkan (hari)",
+				"invoice_bank_name": "Nama bank untuk instruksi transfer pembayaran",
+				"invoice_bank_account_number": "Nomor rekening bank untuk transfer pembayaran",
+				"invoice_bank_account_holder": "Nama pemilik rekening untuk transfer pembayaran",
+				"invoice_signature_name": "Nama yang ditampilkan di blok tanda tangan faktur",
+				"invoice_signature_role": "Jabatan yang ditampilkan di blok tanda tangan faktur"
+			}
+		},
+		"verify": {
+			"notFoundTitle": "Dokumen Tidak Ditemukan",
+			"notFoundDesc": "QR code ini tidak valid atau dokumen tidak tersedia.",
+			"verifiedBadge": "Dokumen Terverifikasi",
+			"issuedBy": "Dokumen ini asli dan diterbitkan oleh",
+			"docType": "Jenis Dokumen",
+			"number": "Nomor",
+			"date": "Tanggal",
+			"signatory": "Ditandatangani oleh",
+			"footer": "Verifikasi otomatis oleh sistem Geserin Operations",
+			"docTypes": {
+				"Proposal": "Proposal",
+				"Invoice": "Invoice",
+				"Kwitansi": "Kwitansi"
+			}
+		},
+		"leadDetail": {
+			"moveDetails": "Detail pindahan",
+			"pickup": "Penjemputan",
+			"destination": "Tujuan",
+			"leadType": "Tipe prospek",
+			"channel": "Kanal",
+			"preferredDate": "Tanggal pilihan",
+			"createdOn": "Dibuat {date}",
+			"lifecycle": "Alur transaksi",
+			"stageIntake": "Prospek masuk",
+			"stageSurvey": "Survei",
+			"stageProposal": "Estimasi & proposal",
+			"stageJob": "Pekerjaan",
+			"surveyScheduledOn": "Dijadwalkan {date}",
+			"surveyCompletedOn": "Selesai {date}",
+			"surveySkipped": "Dilewati (opsional)",
+			"surveyOptional": "Opsional — belum dijadwalkan",
+			"noProposalYet": "Belum dimulai",
+			"openProposal": "Buka",
+			"viewSurvey": "Lihat survei",
+			"viewJob": "Lihat pekerjaan",
+			"noJobYet": "Belum dikonversi",
+			"backToList": "Prospek"
+		},
+		"jobDetail": {
+			"moveSummary": "Ringkasan pindahan",
+			"pickup": "Penjemputan",
+			"destination": "Tujuan",
+			"revenue": "Pendapatan",
+			"expenses": "Pengeluaran",
+			"assignments": "Penugasan",
+			"noAssignments": "Belum ada penugasan.",
+			"addOrViewAll": "Tambah / lihat semua →",
+			"noExpenses": "Belum ada pengeluaran.",
+			"timeline": "Linimasa",
+			"noTimelineEvents": "Belum ada peristiwa. Catat loading, transit, unloading atau peristiwa lain seiring berjalannya pekerjaan.",
+			"profit": "Keuntungan",
+			"logExpense": "Catat Pengeluaran",
+			"invoice": "Faktur",
+			"payments": "Pembayaran",
+			"manageInvoice": "Kelola Faktur →",
+			"assignResources": "Tugaskan Sumber Daya",
+			"expense": "+ Pengeluaran",
+			"backToList": "Pekerjaan",
+			"estimationComparison": "Estimasi vs Aktual",
+			"estimatedCost": "Biaya estimasi",
+			"actualExpenses": "Pengeluaran aktual",
+			"variance": "Selisih",
+			"viewEstimation": "Lihat estimasi →",
+			"noEstimation": "Belum ada estimasi untuk proposal ini.",
+			"createEstimation": "Buat Estimasi →",
+			"underBudget": "Di bawah anggaran",
+			"overBudget": "Melebihi anggaran",
+			"moreExpenses": "+ {count} lainnya"
+		},
+		"jobsTimeline": {
+			"backToJob": "Kembali ke pekerjaan",
+			"title": "Linimasa",
+			"emptyWithHint": "Belum ada peristiwa. Gunakan Catat Peristiwa untuk mencatat loading, transit, unloading, atau catatan khusus selama proses pindahan."
+		},
+		"proposalDetail": {
+			"viewLead": "← Lihat Prospek",
+			"created": "Dibuat {date}",
+			"approved": "Disetujui {date}",
+			"moveSummary": "Ringkasan pindahan",
+			"preferredDate": "Tanggal pilihan",
+			"finalPrice": "Harga final",
+			"estimationBreakdown": "Rincian estimasi",
+			"editEstimation": "Edit →",
+			"negotiationHistory": "Riwayat negosiasi",
+			"noRevisions": "Belum ada revisi.",
+			"breakdown": {
+				"vehicle": "Kendaraan",
+				"crew": "Kru",
+				"manpower": "Tenaga",
+				"food": "Makan",
+				"packing": "Bahan kemasan",
+				"toll": "Tol",
+				"operationalBuffer": "Buffer operasional",
+				"adjustedCost": "Biaya disesuaikan",
+				"finalProfit": "Keuntungan final",
+				"internalTarget": "Target internal",
+				"offerPrice": "Harga penawaran"
+			},
+			"backToList": "Penawaran"
+		},
+		"customerDetail": {
+			"contactInformation": "Informasi kontak",
+			"phone": "Telepon",
+			"email": "Email",
+			"company": "Perusahaan",
+			"since": "Pelanggan sejak",
+			"leads": "Prospek",
+			"newLead": "Prospek Baru",
+			"noLeadsYet": "Belum ada prospek.",
+			"jobs": "Pekerjaan",
+			"noJobsYet": "Belum ada pekerjaan.",
+			"backToList": "Pelanggan"
+		},
+		"fleetDetail": {
+			"contact": "Kontak",
+			"phone": "Telepon",
+			"vehicles": "Kendaraan",
+			"serviceAreas": "Area layanan",
+			"bank": "Bank",
+			"notes": "Catatan",
+			"backToList": "Armada"
+		},
+		"crewDetail": {
+			"phone": "Telepon",
+			"dailyRate": "Tarif harian",
+			"skills": "Keahlian",
+			"availability": "Ketersediaan",
+			"emergency": "Kontak darurat",
+			"notes": "Catatan",
+			"backToList": "Kru"
+		},
+		"invoiceDetail": {
+			"due": "Jatuh tempo {date}",
+			"customer": "Pelanggan",
+			"phone": "Telepon",
+			"email": "Email",
+			"moveDate": "Tanggal pindahan",
+			"invoiceDate": "Tanggal faktur",
+			"dueDate": "Jatuh tempo",
+			"notes": "Catatan",
+			"total": "Total",
+			"downloadInvoicePdf": "Unduh PDF Faktur",
+			"backToList": "Tagihan",
+			"terminBreakdown": "Rincian termin",
+			"belowPaid": "Jumlah tidak boleh di bawah yang sudah dibayar ({paid})."
+		},
+		"estimation": {
+			"newTitle": "Estimasi Baru",
+			"editTitle": "Edit Estimasi"
+		},
+		"surveyDetail": {
+			"backToLead": "Kembali ke Prospek",
+			"completed": "Selesai",
+			"scheduled": "Terjadwal",
+			"inHomeSurvey": "Survei On-site",
+			"scheduledLabel": "Terjadwal",
+			"completedLabel": "Selesai",
+			"pickup": "Penjemputan",
+			"destination": "Tujuan",
+			"accessNotes": "Catatan akses",
+			"specialItems": "Barang khusus",
+			"generalNotes": "Catatan umum",
+			"addItem": "Tambah item",
+			"removeItem": "Hapus item",
+			"saveSurveyNotes": "Simpan catatan survei",
+			"markAsDone": "Tandai Selesai",
+			"markedAsCompleted": "Survei ditandai selesai"
+		},
+		"expenses": {
+			"title": "Biaya operasional",
+			"subtitle": "Overhead yang tidak terkait job tertentu",
+			"operationalTotal": "Operasional",
+			"operationalTotalSub": "{count} entri bulan ini",
+			"jobTotal": "Biaya job",
+			"jobTotalSub": "Dicatat di job",
+			"combinedTotal": "Total pengeluaran",
+			"combinedTotalSub": "Operasional + job"
+		}
+	},
+	"forms": {
+		"lead": {
+			"customer": "Pelanggan",
+			"existingCustomer": "Pelanggan yang ada",
+			"newCustomer": "Pelanggan baru",
+			"name": "Nama",
+			"phone": "Telepon",
+			"pickup": "Alamat penjemputan",
+			"destination": "Alamat tujuan",
+			"preferredDate": "Tanggal pindahan yang diinginkan",
+			"leadType": "Tipe prospek",
+			"originChannel": "Kanal asal",
+			"notes": "Catatan",
+			"createLead": "Buat prospek",
+			"editTitle": "Edit Prospek",
+			"newTitle": "Prospek Baru",
+			"nameRequired": "Nama wajib diisi.",
+			"searchPlaceholder": "Cari berdasarkan nama atau telepon…",
+			"createNamed": "Pelanggan baru: \"{name}\"",
+			"createNewCustomer": "Pelanggan baru",
+			"changeCustomer": "Ganti",
+			"searchInstead": "Cari pelanggan",
+			"addPickup": "Tambah penjemputan",
+			"addDestination": "Tambah tujuan",
+			"removeAddress": "Hapus",
+			"pickupLabel": "Penjemputan",
+			"destinationLabel": "Tujuan"
+		},
+		"customer": {
+			"prefix": "Sebutan",
+			"prefixNone": "— Tidak ada —",
+			"fullName": "Nama lengkap",
+			"phone": "Telepon",
+			"phonePlaceholder": "cth. 08123456789",
+			"email": "Email",
+			"type": "Tipe",
+			"companyName": "Nama perusahaan",
+			"address": "Alamat",
+			"notes": "Catatan",
+			"duplicateCustomer": "Pelanggan yang cocok sudah ada: {customer}. Pilih pelanggan yang sudah ada.",
+			"newTitle": "Pelanggan Baru",
+			"editTitle": "Edit Pelanggan"
+		},
+		"fleet": {
+			"name": "Nama",
+			"contactPerson": "Narahubung",
+			"phone": "Telepon",
+			"vehicleTypes": "Tipe kendaraan",
+			"serviceAreas": "Area layanan",
+			"bankName": "Nama bank",
+			"bankAccount": "Rekening bank",
+			"notes": "Catatan",
+			"active": "Aktif",
+			"newTitle": "Armada Baru",
+			"editTitle": "Edit Armada"
+		},
+		"crew": {
+			"name": "Nama",
+			"phone": "Telepon",
+			"skills": "Keahlian",
+			"dailyRate": "Tarif harian",
+			"availability": "Ketersediaan",
+			"emergencyContact": "Kontak darurat",
+			"emergencyPlaceholder": "Nama — Telepon",
+			"notes": "Catatan",
+			"active": "Aktif",
+			"newTitle": "Kru Baru",
+			"editTitle": "Edit Kru"
+		},
+		"job": {
+			"status": "Status",
+			"schedule": "Jadwal",
+			"startDate": "Tanggal mulai",
+			"startTime": "Waktu mulai",
+			"endDate": "Tanggal selesai",
+			"endTime": "Waktu selesai",
+			"endDateHint": "(kosongkan jika hari yang sama)",
+			"revenue": "Pendapatan (Rp)",
+			"contractedAmount": "Jumlah kontrak (Rp)",
+			"notes": "Catatan",
+			"editTitle": "Edit Pekerjaan",
+			"backToJob": "Kembali ke Pekerjaan",
+			"backToLead": "Kembali ke Prospek",
+			"addresses": "Alamat"
+		},
+		"estimation": {
+			"title": "Estimasi",
+			"inputs": "Input",
+			"vehicle": "Kendaraan",
+			"vehicleType": "Tipe kendaraan",
+			"vehicleCost": "Biaya kendaraan",
+			"distanceKm": "Jarak (km)",
+			"crewCount": "Jumlah kru",
+			"crewDayRate": "Tarif kru per hari",
+			"foodPerCrew": "Makan per kru",
+			"manpowerQty": "Tenaga",
+			"packingCost": "Bahan kemasan",
+			"tollEstimate": "Estimasi tol",
+			"otherCost": "Biaya lain",
+			"outOfTown": "Luar kota",
+			"mealsCount": "Makan per hari",
+			"days": "Hari",
+			"travelCrewCount": "Kru yang ikut ke tujuan",
+			"travelCostPerCrew": "Biaya per kru perjalanan",
+			"spotHireCount": "Jumlah tenaga tambahan",
+			"spotHireCost": "Biaya per tenaga tambahan",
+			"specialItems": "Barang khusus",
+			"manualOverride": "Override manual",
+			"overridePrice": "Override harga final",
+			"overridePriceLabel": "Harga override",
+			"overrideReason": "Alasan override",
+			"breakdownTitle": "Rincian",
+			"saveEstimation": "Simpan Estimasi",
+			"lockedNotice": "Estimasi ini terkunci dan hanya bisa dilihat karena proposal sudah bukan draf.",
+			"creating": "Menyimpan…",
+			"summary": "Ringkasan biaya",
+			"breakdown": {
+				"other": "Lainnya",
+				"jobCost": "Biaya pekerjaan",
+				"margin": "Margin ({pct}%)",
+				"minimumProfitFloor": "Profit minimum",
+				"negotiationBuffer": "Buffer negosiasi ({pct}%)"
+			},
+			"engineFooter": "Engine v{version} · snapshot pengaturan diambil saat simpan"
+		},
+		"expense": {
+			"title": "Catat Pengeluaran",
+			"amount": "Jumlah",
+			"amountIdr": "Jumlah (IDR)",
+			"category": "Kategori",
+			"note": "Catatan",
+			"date": "Tanggal",
+			"receipt": "Foto resi",
+			"viewReceipt": "Lihat foto resi",
+			"replaceReceipt": "Ganti foto",
+			"receiptMarkedForRemoval": "Resi akan dihapus",
+			"saveExpense": "Simpan Pengeluaran",
+			"editTitle": "Edit Pengeluaran",
+			"deleteConfirm": "Hapus pengeluaran ini?",
+			"lockedJobClosed": "Pengeluaran dikunci — pekerjaan ini sudah ditutup.",
+			"lockedJobCancelled": "Pengeluaran dikunci — pekerjaan ini dibatalkan.",
+			"lockedInvoicePaid": "Pengeluaran dikunci — faktur sudah lunas.",
+			"lockedFullyPaid": "Pengeluaran dikunci — pembayaran sudah lunas.",
+			"graceWindow": "Catatan biaya ditutup pada {date} ({days} hari setelah pelunasan).",
+			"moreOptions": "Catatan / tanggal / resi",
+			"hideOptions": "Sembunyikan opsi"
+		},
+		"payment": {
+			"type": "Tipe",
+			"method": "Metode",
+			"amountIdr": "Jumlah (IDR)",
+			"date": "Tanggal",
+			"notes": "Catatan",
+			"savePayment": "Simpan Pembayaran"
+		},
+		"survey": {
+			"accessNotes": "Catatan akses",
+			"accessNotesPlaceholder": "cth. Kode gerbang 1234…",
+			"generalNotes": "Catatan umum",
+			"generalNotesPlaceholder": "Catatan tambahan…",
+			"specialItems": "Barang khusus",
+			"noSpecialItems": "Belum ada barang khusus tercatat.",
+			"itemType": "Tipe barang",
+			"qty": "Jumlah",
+			"itemNote": "Catatan",
+			"addItem": "Tambah item",
+			"removeItem": "Hapus item",
+			"saveSurveyNotes": "Simpan catatan survei",
+			"markAsDone": "Tandai Selesai",
+			"markDoneFailed": "Gagal menandai selesai.",
+			"markedAsCompleted": "Survei ditandai selesai",
+			"media": "Foto & video",
+			"uploadMedia": "Unggah media",
+			"noMedia": "Belum ada media.",
+			"photoAlt": "Foto survei"
+		}
+	},
+	"panels": {
+		"leadActions": {
+			"title": "Aksi",
+			"scheduleSurvey": "Jadwalkan Survei",
+			"skipToEstimate": "Lewati → Estimasi",
+			"surveyScheduled": "Survei dijadwalkan",
+			"viewSurvey": "Lihat Survei",
+			"editSurvey": "Edit Survei",
+			"markDone": "Tandai Selesai",
+			"surveyCompleted": "Survei selesai",
+			"createEstimation": "Buat Estimasi →",
+			"estimationInProgress": "Estimasi sedang berjalan",
+			"openProposal": "Buka Proposal →",
+			"convertedToJob": "✓ Sudah jadi pekerjaan",
+			"closedLost": "Ditutup — gagal"
+		},
+		"proposalActions": {
+			"title": "Aksi",
+			"createEstimation": "Buat Estimasi",
+			"editEstimation": "Edit Estimasi",
+			"markAsSent": "Tandai Terkirim",
+			"sendViaWhatsapp": "Kirim via WhatsApp",
+			"recordCounterOffer": "Catat Penawaran Balik",
+			"markApproved": "Tandai Disetujui ✓",
+			"markLost": "Tandai Gagal",
+			"approved": "Disetujui",
+			"convertToJob": "Konversi ke Pekerjaan →",
+			"jobCreated": "Pekerjaan dibuat",
+			"viewJob": "Lihat Pekerjaan →",
+			"viewJobWith": "Lihat Pekerjaan {number} →",
+			"revenueLockedAmount": "Pendapatan terkunci di: {amount}",
+			"noFurtherActions": "Tidak ada aksi lanjutan."
+		},
+		"negotiation": {
+			"title": "Riwayat negosiasi",
+			"empty": "Belum ada revisi."
+		},
+		"assignments": {
+			"title": "Penugasan",
+			"add": "Tambah",
+			"addAssignment": "Tambah Penugasan",
+			"empty": "Belum ada penugasan.",
+			"manage": "Kelola →",
+			"type": "Tipe",
+			"role": "Peran",
+			"rolePlaceholder": "Sopir, Loader, Supervisor…",
+			"fleet": "Armada",
+			"crewMember": "Anggota kru",
+			"fleetLabel": "Armada",
+			"crewLabel": "Kru",
+			"overlapWarning": "⚠ {type} ini sudah ditugaskan pada {date}. Tetap tambahkan?",
+			"remove": "Hapus",
+			"removeAria": "Hapus {name}"
+		},
+		"payments": {
+			"total": "Total",
+			"paid": "Dibayar",
+			"outstanding": "Tertunda",
+			"recordPayment": "+ Catat Pembayaran",
+			"history": "Riwayat",
+			"noPayments": "Belum ada pembayaran.",
+			"via": "via {method}",
+			"printReceipt": "Cetak Kwitansi",
+			"applyTo": "Terapkan ke",
+			"jobLevel": "Tingkat pekerjaan (tanpa faktur)",
+			"appliesTo": "Diterapkan ke: {target}",
+			"attachExisting": "Lampirkan pembayaran",
+			"attach": "Lampirkan"
+		},
+		"photos": {
+			"title": "Foto",
+			"titleCount": "Foto ({count})",
+			"upload": "Unggah",
+			"uploading": "Mengunggah…",
+			"empty": "Belum ada foto.",
+			"viewPhoto": "Lihat foto {n} dari {total}",
+			"deletePhoto": "Hapus foto",
+			"sectionAria": "Foto prospek",
+			"listAria": "Foto terunggah",
+			"fallbackAlt": "Foto prospek"
+		},
+		"timeline": {
+			"logEvent": "Catat Peristiwa"
+		},
+		"intakeReference": {
+			"title": "Catatan Awal",
+			"viewLead": "Lihat prospek →",
+			"empty": "Belum ada foto atau data survei yang tercatat.",
+			"leadPhotos": "Foto dari prospek ({count})",
+			"surveySection": "Survei",
+			"surveyConducted": "selesai {date}",
+			"specialItems": "Barang khusus",
+			"noSpecialItems": "Belum ada barang khusus yang dicatat.",
+			"surveyPhotos": "Foto survei ({count})",
+			"photoAlt": "Foto prospek",
+			"viewPhoto": "Lihat foto {n} dari {total}",
+			"showMore": "Tampilkan {count} lainnya",
+			"showLess": "Tampilkan lebih sedikit"
+		},
+		"jobMedia": {
+			"title": "Dokumentasi",
+			"titleCount": "Dokumentasi ({count})",
+			"upload": "Unggah",
+			"uploading": "Mengunggah…",
+			"empty": "Belum ada dokumentasi.",
+			"photos": "Foto pekerjaan",
+			"documents": "Dokumen pekerjaan",
+			"photoAlt": "Foto pekerjaan",
+			"document": "Dokumen",
+			"viewPhoto": "Lihat foto {n} dari {total}",
+			"deleteFile": "Hapus file",
+			"showMore": "Tampilkan {count} lainnya",
+			"showLess": "Tampilkan lebih sedikit",
+			"unsupportedFile": "{name} bukan tipe file yang didukung.",
+			"videoTooLarge": "{name} terlalu besar. Silakan pangkas video lalu coba lagi."
+		},
+		"adjustments": {
+			"title": "Biaya & penyesuaian",
+			"contractedAmount": "Jumlah kontrak",
+			"currentTotal": "Total terkini",
+			"add": "+ Tambah biaya/penyesuaian",
+			"kind": "Jenis",
+			"charge": "Biaya (+)",
+			"discount": "Diskon (−)",
+			"amount": "Jumlah",
+			"reason": "Alasan",
+			"issuedWarning": "Job ini punya {count} faktur belum lunas. Penyesuaian mengubah total job, tetapi tidak memperbarui faktur yang sudah terbit. Untuk menagih perubahan atau diskon ini, edit jumlah termin pada faktur."
+		},
+		"jobInvoices": {
+			"title": "Faktur",
+			"createMaster": "Buat faktur total",
+			"addTermin": "+ Tambah termin",
+			"master": "Master",
+			"termin": "Termin",
+			"labelField": "Label",
+			"amount": "Jumlah",
+			"dueDate": "Jatuh tempo",
+			"sumWarning": "Jumlah termin ({sum}) ≠ total master ({total})",
+			"belowPaid": "Jumlah tidak boleh di bawah yang sudah dibayar ({paid})."
+		},
+		"operationalExpenses": {
+			"title": "Biaya operasional",
+			"add": "+ Tambah biaya",
+			"amount": "Jumlah",
+			"date": "Tanggal",
+			"category": "Kategori",
+			"description": "Keterangan",
+			"descriptionPlaceholder": "mis. Beli bubble wrap borongan",
+			"receipt": "Struk",
+			"receiptHint": "Opsional. Foto dikecilkan sebelum diunggah.",
+			"receiptMarkedForRemoval": "Struk akan dihapus",
+			"viewReceipt": "Lihat struk",
+			"total": "Total",
+			"empty": "Belum ada biaya operasional bulan ini"
+		}
+	},
+	"modals": {
+		"scheduleSurvey": {
+			"title": "Jadwalkan Survei",
+			"dateTime": "Tanggal & waktu",
+			"notes": "Catatan"
+		},
+		"editSurvey": {
+			"title": "Edit Survei",
+			"dateTime": "Tanggal & waktu",
+			"notes": "Catatan"
+		},
+		"counterOffer": {
+			"title": "Catat Penawaran Balik",
+			"proposedBy": "Diajukan oleh",
+			"customer": "Pelanggan",
+			"operator": "Operator",
+			"newPrice": "Harga baru (IDR)",
+			"note": "Catatan"
+		},
+		"markLost": {
+			"title": "Tandai Gagal",
+			"reason": "Alasan",
+			"note": "Catatan",
+			"confirm": "Konfirmasi Gagal",
+			"reasons": {
+				"priceTooHigh": "Harga terlalu tinggi",
+				"wentWithCompetitor": "Memilih kompetitor",
+				"noResponse": "Tidak ada respon",
+				"other": "Lainnya"
+			}
+		},
+		"convertToJob": {
+			"title": "Buat Pekerjaan untuk {name}",
+			"startDate": "Tanggal mulai",
+			"startTime": "Waktu mulai",
+			"endDate": "Tanggal selesai",
+			"endDateHint": "(kosongkan jika hari yang sama)",
+			"endTime": "Waktu selesai",
+			"revenueLockedAt": "Pendapatan terkunci di: {amount}",
+			"createJob": "Buat Pekerjaan",
+			"creating": "Membuat…"
+		},
+		"logEvent": {
+			"title": "Catat peristiwa linimasa",
+			"event": "Peristiwa",
+			"when": "Kapan",
+			"note": "Catatan",
+			"saveEvent": "Simpan peristiwa"
+		},
+		"confirmations": {
+			"duplicateLead": "Duplikat prospek ini sebagai yang baru?",
+			"duplicateProposal": "Duplikat proposal ini sebagai draf baru?",
+			"syncAll": "Sinkronkan ulang pekerjaan dan survei mendatang ke Google Calendar?"
+		},
+		"cancelJob": {
+			"title": "Batalkan pekerjaan ini?",
+			"body": "Tindakan ini permanen dan tidak dapat dibatalkan.",
+			"warningTitle": "Pekerjaan ini sudah ada pembayaran",
+			"warningBody": "Total dibayar: {amount}. Pembatalan tidak otomatis mengembalikan pembayaran ini.",
+			"confirm": "Ya, batalkan pekerjaan ini",
+			"back": "Kembali"
+		}
+	},
+	"actions": {
+		"newLead": "Prospek Baru",
+		"newJob": "Pekerjaan Baru",
+		"newProposal": "Proposal Baru",
+		"newCustomer": "Pelanggan Baru",
+		"newFleet": "Armada Baru",
+		"newCrew": "Kru Baru",
+		"newInvoice": "Faktur Baru",
+		"createCustomer": "Buat pelanggan",
+		"addFleet": "Tambah armada",
+		"addCrewMember": "Tambah anggota",
+		"generateInvoice": "Buat Faktur",
+		"generating": "Membuat…",
+		"markAsSent": "Tandai Terkirim",
+		"markApproved": "Tandai Disetujui",
+		"markLost": "Tandai Gagal",
+		"markDone": "Tandai Selesai",
+		"startJob": "Mulai Pekerjaan",
+		"cancelJob": "Batalkan Pekerjaan",
+		"starting": "Memulai…",
+		"convertToJob": "Konversi ke Pekerjaan",
+		"addItem": "Tambah item",
+		"removeItem": "Hapus item",
+		"uploadPhoto": "Unggah Foto"
+	},
+	"entity": {
+		"leadType": {
+			"whatsapp": "WhatsApp",
+			"onsite": "On-site",
+			"returning": "Pelanggan kembali",
+			"corporate": "Korporat"
+		},
+		"originChannel": {
+			"whatsapp": "WhatsApp",
+			"call": "Telepon",
+			"referral": "Referensi",
+			"walkin": "Walk-in"
+		},
+		"customerType": {
+			"individual": "Individu",
+			"corporate": "Korporat"
+		},
+		"availability": {
+			"available": "Tersedia",
+			"on_job": "Sedang bekerja",
+			"unavailable": "Tidak tersedia"
+		},
+		"vehicleType": {
+			"box_small": "Box (Kecil)",
+			"box_medium": "Box (Sedang)",
+			"box_large": "Box (Besar)",
+			"truck_l300": "Truk L300",
+			"fuso": "Fuso",
+			"cde": "CDE",
+			"cdd": "CDD",
+			"wingbox": "Wingbox",
+			"pickup": "Pickup",
+			"box_truck": "Truk"
+		},
+		"skill": {
+			"loading": "Loading",
+			"unloading": "Unloading",
+			"packing": "Packing",
+			"assembly": "Perakitan",
+			"driving": "Mengemudi",
+			"supervision": "Supervisi"
+		},
+		"paymentType": {
+			"down_payment": "Uang muka",
+			"partial": "Sebagian",
+			"final": "Pelunasan",
+			"refund": "Refund"
+		},
+		"paymentMethod": {
+			"cash": "Tunai",
+			"transfer": "Transfer"
+		},
+		"expenseCategory": {
+			"fuel": "BBM",
+			"toll": "Tol",
+			"food": "Makan",
+			"labor": "Tenaga",
+			"packing_materials": "Bahan kemasan",
+			"transport": "Transport",
+			"parking": "Parkir",
+			"other": "Lainnya",
+			"vehicle_rental": "Sewa kendaraan",
+			"crew_payment": "Bayar kru",
+			"miscellaneous": "Lain-lain",
+			"marketing": "Marketing",
+			"utilities": "Utilitas",
+			"office_supplies": "Perlengkapan kantor"
+		},
+		"eventType": {
+			"job_started": "Pekerjaan dimulai",
+			"loading_start": "Loading dimulai",
+			"loading_done": "Loading selesai",
+			"transit_start": "Dalam perjalanan",
+			"transit_done": "Tiba di tujuan",
+			"unloading_start": "Unloading dimulai",
+			"unloading_done": "Unloading selesai",
+			"overtime_approved": "Lembur disetujui",
+			"overnight_approved": "Diperpanjang ke menginap",
+			"crew_added": "Kru tambahan",
+			"job_completed": "Pekerjaan selesai",
+			"custom": "Catatan",
+			"note": "Catatan",
+			"revenue_adjusted": "Penyesuaian pendapatan",
+			"invoice_total_edited": "Total faktur diubah"
+		}
+	},
+	"offline": {
+		"savedOffline": "Tersimpan offline — akan tersinkron saat online.",
+		"removeReceiptToSave": "Offline: hapus foto resi untuk menyimpan sekarang, atau tunggu koneksi.",
+		"syncedCount": "{count} pengeluaran tersinkron.",
+		"pendingSync": "{count} menunggu sinkron",
+		"pending": "menunggu sinkron"
+	},
+	"syncAll": {
+		"nothing": "Tidak ada yang perlu disinkron (jendela: sejak {date}).",
+		"jobsLabel": "Pekerjaan {ok}/{total}",
+		"surveysLabel": "Survei {ok}/{total}",
+		"failedSuffix": "{count} gagal"
+	},
+	"photoLightbox": {
+		"close": "Tutup penampil foto"
+	},
+	"money": {
+		"title": "Keuangan",
+		"subtitle": "Posisi kas",
+		"outstanding": "Tertunggak",
+		"overdue": "Terlambat",
+		"cashIn": "Kas masuk (bulan)",
+		"net": "Bersih (bulan)",
+		"outstandingSub": "{count} faktur belum dibayar",
+		"overdueSub": "perlu ditagih",
+		"cashInSub": "pembayaran diterima",
+		"netSub": "pendapatan − pengeluaran",
+		"arAging": "Umur piutang",
+		"recentPayments": "Pembayaran terbaru",
+		"recentExpenses": "Pengeluaran terbaru",
+		"invoiceStatus": "Faktur per status",
+		"noOutstanding": "Tidak ada faktur tertunggak.",
+		"noPayments": "Belum ada pembayaran.",
+		"noExpenses": "Belum ada pengeluaran.",
+		"noInvoices": "Belum ada faktur.",
+		"viewExpenses": "Semua pengeluaran",
+		"agingCurrent": "Belum jatuh tempo",
+		"aging1": "1–30 hari",
+		"aging31": "31–60 hari",
+		"aging60": "60+ hari",
+		"viewInvoices": "Semua faktur",
+		"viewReports": "Laporan lengkap →",
+		"jobGrossProfit": "Laba kotor job",
+		"jobGrossProfitSub": "Pendapatan dikurangi biaya job",
+		"operatingProfit": "Laba operasional",
+		"operatingProfitSub": "Setelah overhead {amount}"
+	},
+	"pagination": {
+		"showing": "{from}–{to} dari {total}",
+		"prev": "Sebelumnya",
+		"next": "Berikutnya"
+	}
+}

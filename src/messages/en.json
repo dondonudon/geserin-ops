@@ -1,0 +1,1496 @@
+{
+	"nav": {
+		"dashboard": "Dashboard",
+		"today": "Today",
+		"board": "Board",
+		"pipeline": "Pipeline",
+		"money": "Money",
+		"directory": "Directory",
+		"leads": "Leads",
+		"proposals": "Proposals",
+		"jobs": "Jobs",
+		"calendar": "Calendar",
+		"customers": "Customers",
+		"fleet": "Fleet",
+		"crew": "Crew",
+		"invoices": "Invoices",
+		"reports": "Reports",
+		"growth": "Growth",
+		"seo": "SEO",
+		"settings": "Settings",
+		"signOut": "Sign out",
+		"groups": {
+			"pipeline": "Pipeline",
+			"operations": "Operations",
+			"resources": "Resources",
+			"finance": "Finance"
+		},
+		"overview": "Overview",
+		"sections": {
+			"operations": "Operations"
+		},
+		"expenses": "Expenses"
+	},
+	"topbar": {
+		"searchPlaceholder": "Search…",
+		"openMenu": "Open menu",
+		"expandSidebar": "Expand sidebar",
+		"collapseSidebar": "Collapse sidebar",
+		"account": "Account",
+		"language": "Language"
+	},
+	"field": {
+		"quickAdd": "Quick add",
+		"newLead": "New lead",
+		"newCustomer": "New customer",
+		"search": "Search",
+		"menu": "Menu",
+		"newFleet": "New fleet",
+		"newCrew": "New crew"
+	},
+	"pipeline": {
+		"title": "Pipeline",
+		"subtitle": "{count} active deal(s) in the last 60 days",
+		"lostCount": "{count} lost",
+		"wonCount": "{count} converted",
+		"pipelineValue": "Pipeline value",
+		"empty": "No active deals.",
+		"emptyHint": "New leads will appear here as they come in.",
+		"emptyColumn": "Nothing here.",
+		"dropHere": "Drop here",
+		"stages": {
+			"new": "New",
+			"survey": "Survey",
+			"estimate": "Estimate",
+			"proposal": "Proposal",
+			"won": "Won"
+		},
+		"notices": {
+			"needs_survey": "Schedule a survey from the lead first.",
+			"needs_proposal": "Create a proposal for this lead first.",
+			"error": "Couldn't move that deal. Please try again.",
+			"needs_job": "Convert the approved proposal to a job first."
+		}
+	},
+	"today": {
+		"title": "Today",
+		"subtitleNeeds": "{date} · {count} thing(s) need you",
+		"subtitleClear": "{date} · you're all caught up",
+		"openPipeline": "Open pipeline",
+		"todaysMoves": "Today's moves",
+		"noMovesToday": "No moves scheduled today.",
+		"needsYou": "Needs you",
+		"allClear": "All clear",
+		"allClearHint": "Nothing needs your attention right now.",
+		"money": "Money this month",
+		"revenueTarget": "Revenue vs target",
+		"ofTarget": "{pct}% of monthly target",
+		"overTarget": "over target",
+		"revenue": "Revenue",
+		"expenses": "Expenses",
+		"net": "Net this month",
+		"viewReport": "View full report →",
+		"atAGlance": "At a glance",
+		"upcoming": "Upcoming",
+		"viewCalendar": "Calendar",
+		"noUpcoming": "No upcoming moves.",
+		"queue": {
+			"surveyDue": "Survey due",
+			"proposalReady": "Proposal ready to send",
+			"invoiceOverdue": "Invoice overdue",
+			"awaitingPayment": "Awaiting payment",
+			"partialPayment": "Partially paid",
+			"syncFailed": "Calendar sync failed",
+			"review": "Review",
+			"send": "Send",
+			"collect": "Collect",
+			"fix": "Fix"
+		},
+		"kpi": {
+			"activeJobs": "Active jobs this month",
+			"activeJobsSub": "{count} move(s) today",
+			"openProposals": "Open proposals",
+			"openProposalsSub": "Awaiting approval",
+			"unpaid": "Unpaid invoices",
+			"overdueSub": "{amount} overdue",
+			"outstandingSub": "{amount} outstanding",
+			"movesToday": "Moves today",
+			"movesTodaySub": "Confirmed bookings"
+		}
+	},
+	"search": {
+		"placeholder": "Search leads, jobs, customers, proposals, invoices…",
+		"groups": {
+			"leads": "Leads",
+			"jobs": "Jobs",
+			"proposals": "Proposals",
+			"customers": "Customers",
+			"fleet": "Fleet",
+			"crew": "Crew",
+			"invoices": "Invoices"
+		},
+		"emptyHint": "Type to search across the whole system.",
+		"emptyScope": "Leads · Jobs · Proposals · Customers · Invoices · Fleet · Crew",
+		"noResults": "No results for \"{query}\"",
+		"hintNavigate": "navigate",
+		"hintOpen": "open",
+		"hintClose": "close",
+		"hintToggle": "to toggle",
+		"actionsTitle": "Actions",
+		"create": "Create",
+		"openPage": "Go to page"
+	},
+	"common": {
+		"buttons": {
+			"save": "Save",
+			"saving": "Saving…",
+			"saveChanges": "Save changes",
+			"cancel": "Cancel",
+			"edit": "Edit",
+			"delete": "Delete",
+			"confirm": "Confirm",
+			"back": "Back",
+			"close": "Close",
+			"create": "Create",
+			"duplicate": "Duplicate",
+			"duplicating": "Duplicating…",
+			"view": "View",
+			"viewAll": "View all",
+			"loadMore": "Load more",
+			"tryAgain": "Try again",
+			"add": "Add",
+			"addAnyway": "Add anyway",
+			"remove": "Remove",
+			"filter": "Filter",
+			"all": "All",
+			"scheduling": "Scheduling…",
+			"uploading": "Uploading…",
+			"deleting": "Deleting…",
+			"saved": "Saved ✓"
+		},
+		"hints": {
+			"commaSeparated": "(comma-separated)",
+			"idr": "(IDR)",
+			"optionalParen": "(optional)",
+			"select": "Select…"
+		},
+		"actions": {
+			"search": "Search",
+			"filter": "Filter",
+			"sort": "Sort",
+			"export": "Export",
+			"download": "Download",
+			"downloadPdf": "Download PDF",
+			"generatingPdf": "Generating PDF…",
+			"loadingPdf": "Loading PDF…",
+			"upload": "Upload",
+			"share": "Share",
+			"open": "Open",
+			"manage": "Manage",
+			"syncCalendar": "Sync to Calendar",
+			"reSyncCalendar": "Re-sync to Calendar",
+			"synced": "Synced",
+			"syncAll": "Sync all to Calendar",
+			"syncing": "Syncing…",
+			"sendViaWhatsapp": "Send via WhatsApp"
+		},
+		"labels": {
+			"date": "Date",
+			"time": "Time",
+			"status": "Status",
+			"notes": "Notes",
+			"amount": "Amount",
+			"total": "Total",
+			"name": "Name",
+			"phone": "Phone",
+			"email": "Email",
+			"address": "Address",
+			"customer": "Customer",
+			"loading": "Loading…",
+			"noData": "No data.",
+			"optional": "optional",
+			"required": "required",
+			"createdAt": "Created",
+			"updatedAt": "Updated",
+			"dateTbd": "Date TBD",
+			"since": "Since",
+			"type": "Type",
+			"phoneShort": "Tel",
+			"active": "Active",
+			"inactive": "Inactive"
+		},
+		"errors": {
+			"generic": "Something went wrong.",
+			"saveFailed": "Save failed.",
+			"loadFailed": "Failed to load.",
+			"amountMustBePositive": "Amount must be positive.",
+			"networkOffline": "Offline — changes will sync when back online.",
+			"nameRequired": "Name is required.",
+			"priceRequired": "Price is required.",
+			"dateTimeRequired": "Please set a date and time.",
+			"moveDateRequired": "Move date is required.",
+			"notAnImage": "{name} is not an image.",
+			"unsupportedMedia": "{name} is not a supported image or video.",
+			"videoTooLarge": "{name} is too large. Please trim the video and try again.",
+			"uploadFailed": "Upload failed."
+		}
+	},
+	"status": {
+		"lead": {
+			"new": "New",
+			"survey_scheduled": "Survey scheduled",
+			"survey_done": "Survey done",
+			"estimating": "Estimating",
+			"proposal_sent": "Proposal sent",
+			"converted": "Converted",
+			"closed_lost": "Closed — lost"
+		},
+		"job": {
+			"upcoming": "Upcoming",
+			"today": "Today",
+			"done": "Done",
+			"cancelled": "Cancelled",
+			"scheduled": "Active"
+		},
+		"proposal": {
+			"draft": "Draft",
+			"sent": "Sent",
+			"negotiating": "Negotiating",
+			"approved": "Approved",
+			"lost": "Lost",
+			"expired": "Expired",
+			"open": "Open"
+		},
+		"invoice": {
+			"sent": "Sent",
+			"partially_paid": "Partially paid",
+			"paid": "Paid",
+			"overdue": "Overdue",
+			"cancelled": "Cancelled",
+			"unpaid": "Unpaid"
+		}
+	},
+	"dashboard": {
+		"title": "Operations Dashboard",
+		"subtitle": "Real-time status for {date}",
+		"kpi": {
+			"totalRevenue": "Total revenue",
+			"totalProfit": "Total profit",
+			"leadConversion": "Lead conversion",
+			"totalLeads": "Total leads",
+			"outstanding": "Outstanding",
+			"unpaidInvoices": "Unpaid Invoices",
+			"monthRevenue": "Revenue this month",
+			"monthExpenses": "Expenses this month",
+			"activeJobs": "Active Jobs",
+			"openProposals": "Open Proposals",
+			"movesToday": "Moves Today",
+			"movesTodayCount": "{count} moves today",
+			"amountOverdue": "{amount} overdue",
+			"pendingApproval": "Pending approval",
+			"confirmedBookings": "Confirmed bookings",
+			"active": "Active",
+			"highValue": "High Value",
+			"actionRequired": "Action Req",
+			"scheduledBadge": "Scheduled",
+			"unpaidInvoicesCount": "{count} unpaid invoice(s)"
+		},
+		"tabs": {
+			"overview": "Overview",
+			"dispatch": "Dispatch",
+			"financials": "Financials"
+		},
+		"sections": {
+			"upcomingJobs": "Upcoming jobs",
+			"recentPayments": "Recent Payments",
+			"recentLeads": "Recent Leads",
+			"draftProposals": "Draft Proposals",
+			"priorityActiveJobs": "Priority Active Jobs",
+			"dispatchBoard": "Dispatch Board — Next 7 Days",
+			"financialHealth": "Financial Health",
+			"revenueMonthlyTarget": "Revenue (Monthly Target)",
+			"netThisMonth": "Net this month",
+			"netProfit": "Net Profit",
+			"monthRevenueLabel": "Month Revenue",
+			"monthExpensesLabel": "Month Expenses",
+			"actionItems": "Action Items",
+			"invoiceStatus": "Invoice Status",
+			"upcoming": "Upcoming"
+		},
+		"columns": {
+			"jobId": "Job ID",
+			"customer": "Customer",
+			"revenue": "Revenue",
+			"status": "Status",
+			"date": "Date",
+			"pickup": "Pickup",
+			"destination": "Destination",
+			"crew": "Crew",
+			"notes": "Notes"
+		},
+		"empty": {
+			"noJobs": "No upcoming jobs.",
+			"noPayments": "No payments recorded.",
+			"noLeads": "No recent leads.",
+			"noDrafts": "No draft proposals.",
+			"noActions": "No action items.",
+			"noActionsHint": "No pending tasks right now.",
+			"noDispatch": "Nothing dispatched in the next 7 days.",
+			"noInvoices": "No invoices yet."
+		},
+		"actions": {
+			"viewAll": "View all",
+			"inHomeSurvey": "In-Home Survey: {name}",
+			"scheduledAt": "Scheduled • {address}",
+			"addressTbd": "Address TBD",
+			"generateProposal": "Generate Proposal: {number}",
+			"draftReady": "Draft ready • Pending review",
+			"markSurveyDone": "Mark Survey Done",
+			"generateProposalAction": "Generate Proposal",
+			"viewFullReport": "View Full Report →",
+			"manageInvoices": "Manage Invoices →"
+		},
+		"dispatch": {
+			"noAssignments": "No crew/fleet assigned yet"
+		},
+		"progress": {
+			"monthlyTargetAria": "Monthly revenue progress: {pct}%",
+			"ofTargetAria": "{pct}% of monthly target"
+		},
+		"invoiceLegend": {
+			"sent": "Sent",
+			"partiallyPaid": "Partially Paid",
+			"paid": "Paid",
+			"overdue": "Overdue"
+		}
+	},
+	"pages": {
+		"seo": {
+			"title": "SEO Performance",
+			"subtitle": "Google Search Console data for {site}",
+			"range": {
+				"label": "Date range",
+				"28d": "Last 28 days",
+				"3m": "Last 3 months"
+			},
+			"kpi": {
+				"clicks": "Organic clicks",
+				"impressions": "Impressions",
+				"ctr": "CTR",
+				"position": "Avg position",
+				"vsPrevious": "vs previous period",
+				"new": "New",
+				"improvedBy": "Improved {value}",
+				"declinedBy": "Declined {value}",
+				"noChange": "No change",
+				"noData": "No data"
+			},
+			"keywords": {
+				"title": "Target keywords",
+				"keyword": "Keyword",
+				"targetPage": "Target page",
+				"clicks": "Clicks",
+				"impressions": "Impressions",
+				"ctr": "CTR",
+				"position": "Position",
+				"change": "Change",
+				"status": "Status",
+				"empty": "No target keywords configured yet.",
+				"noData": "No data"
+			},
+			"status": {
+				"top3": "Top 3",
+				"page1": "Page 1",
+				"nearPage1": "Near page 1",
+				"needsWork": "Needs work",
+				"noData": "No data"
+			},
+			"sync": {
+				"title": "Data sync",
+				"lastUpdated": "Last updated {time}",
+				"dataThrough": "Data through {date}",
+				"healthy": "Healthy",
+				"running": "Sync running…",
+				"partial": "Partial sync",
+				"failed": "Last sync failed",
+				"failedReason": "Reason: {code}",
+				"never": "No data synced yet. Run the backfill or wait for the daily sync.",
+				"historicalNote": "Previously synced data remains available."
+			},
+			"trend": {
+				"title": "Keyword position trend",
+				"selectLabel": "Keyword",
+				"caption": "Average Google position over time — lower is better",
+				"pageOne": "Page 1",
+				"position": "Position",
+				"clicks": "Clicks",
+				"impressions": "Impressions",
+				"empty": "No trend data for this keyword yet."
+			},
+			"topQueries": {
+				"title": "Top queries",
+				"query": "Query",
+				"clicks": "Clicks",
+				"impressions": "Impressions",
+				"ctr": "CTR",
+				"position": "Position",
+				"change": "Change",
+				"empty": "No query data yet."
+			},
+			"refresh": {
+				"button": "Refresh",
+				"hint": "Search Console data lags ~2 days; refresh fetches what's currently available.",
+				"done": "Refreshed.",
+				"throttled": "Just synced — try again in a few minutes.",
+				"running": "A sync is already running.",
+				"error": "Refresh failed. Check the sync status."
+			},
+			"topPages": {
+				"title": "Top pages",
+				"page": "Page",
+				"clicks": "Clicks",
+				"impressions": "Impressions",
+				"ctr": "CTR",
+				"position": "Position",
+				"queries": "Queries",
+				"topQuery": "Top query",
+				"empty": "No page data yet."
+			},
+			"opportunities": {
+				"title": "SEO opportunities",
+				"empty": "No opportunities detected in this period.",
+				"priority": {
+					"high": "High",
+					"medium": "Medium",
+					"low": "Low"
+				},
+				"near_page_one": {
+					"label": "Near page one",
+					"evidence": "Position {position} with {impressions} impressions.",
+					"recommendation": "Improve the existing ranking page before creating a new one."
+				},
+				"low_ctr": {
+					"label": "Low CTR",
+					"evidence": "Position {position}, {impressions} impressions, CTR {ctr}.",
+					"recommendation": "Refine the page title and meta description to match search intent."
+				},
+				"unexpected_page": {
+					"label": "Unexpected page",
+					"evidence": "Ranks mainly on {page} ({share}), not the target page {targetPage}.",
+					"recommendation": "Confirm the intended target page and strengthen internal links."
+				},
+				"cannibalization": {
+					"label": "Possible page overlap",
+					"evidence": "Split between {page} ({share}) and {otherPage} ({otherShare}).",
+					"recommendation": "Consider consolidating or clearly differentiating the pages."
+				},
+				"declining_keyword": {
+					"label": "Declining",
+					"evidence": "Dropped {delta} positions to {position} ({impressions} impressions).",
+					"recommendation": "Review recent content and indexing before rewriting."
+				}
+			},
+			"empty": {
+				"noProperty": "No SEO property configured yet. Seed one to start tracking Search Console data."
+			}
+		},
+		"leads": {
+			"title": "Leads",
+			"searchPlaceholder": "Search customer or address…",
+			"filterAll": "All",
+			"empty": "No leads yet.",
+			"emptyFiltered": "No leads match your filters.",
+			"new": "New Lead"
+		},
+		"jobs": {
+			"title": "Jobs",
+			"searchPlaceholder": "Search job no. or customer…",
+			"filterAll": "All statuses",
+			"columns": {
+				"jobNumber": "Job No.",
+				"customer": "Customer",
+				"date": "Date",
+				"revenue": "Revenue",
+				"status": "Status"
+			},
+			"empty": "No jobs.",
+			"emptyFiltered": "No jobs match your search.",
+			"viewList": "List",
+			"viewBoard": "Board",
+			"filterFrom": "From",
+			"filterTo": "To",
+			"older": "older"
+		},
+		"proposals": {
+			"title": "Proposals",
+			"searchPlaceholder": "Search proposal no. or customer…",
+			"filterAll": "All statuses",
+			"columns": {
+				"proposalNumber": "Proposal No.",
+				"customer": "Customer",
+				"price": "Price",
+				"status": "Status",
+				"created": "Created"
+			},
+			"empty": "No proposals.",
+			"emptyFiltered": "No proposals match your search."
+		},
+		"customers": {
+			"title": "Customers",
+			"searchPlaceholder": "Search by name, phone or email…",
+			"columns": {
+				"name": "Name",
+				"phone": "Phone",
+				"type": "Type",
+				"since": "Since"
+			},
+			"empty": "No customers yet. Create the first one.",
+			"emptyFiltered": "No customers match your search.",
+			"new": "New Customer"
+		},
+		"fleet": {
+			"title": "Fleet",
+			"searchPlaceholder": "Search fleet…",
+			"columns": {
+				"name": "Name",
+				"contact": "Contact",
+				"phone": "Phone",
+				"vehicles": "Vehicles",
+				"status": "Status"
+			},
+			"empty": "No fleet members found.",
+			"new": "New Fleet"
+		},
+		"crew": {
+			"title": "Crew",
+			"searchPlaceholder": "Search crew…",
+			"columns": {
+				"name": "Name",
+				"phone": "Phone",
+				"dailyRate": "Daily rate",
+				"availability": "Availability"
+			},
+			"empty": "No crew members found.",
+			"new": "New Crew Member"
+		},
+		"invoices": {
+			"title": "Invoices",
+			"filterAll": "All statuses",
+			"columns": {
+				"invoiceNumber": "Invoice No.",
+				"customer": "Customer",
+				"total": "Total",
+				"paid": "Paid",
+				"balance": "Balance",
+				"dueDate": "Due date",
+				"status": "Status"
+			},
+			"empty": "No invoices."
+		},
+		"calendar": {
+			"title": "Calendar",
+			"legend": {
+				"survey": "Survey",
+				"job": "Job"
+			}
+		},
+		"reports": {
+			"title": "Reports",
+			"kpi": {
+				"totalRevenue": "Total revenue",
+				"totalProfit": "Total profit",
+				"leadConversion": "Lead conversion",
+				"totalLeads": "Total leads",
+				"target": "Target",
+				"overTarget": "over target",
+				"ofRevenue": "of revenue"
+			},
+			"profitByJob": {
+				"title": "Profit by job",
+				"job": "Job",
+				"date": "Move date",
+				"revenue": "Revenue",
+				"cost": "Cost",
+				"profit": "Profit",
+				"margin": "Margin"
+			},
+			"expensesThisMonth": "Expenses this month",
+			"noExpensesThisMonth": "No expenses this month.",
+			"expenseGroups": {
+				"job": "Job expenses",
+				"operational": "Operational overhead"
+			},
+			"leadFunnel": "Lead funnel",
+			"noLeads": "No leads.",
+			"arAging": {
+				"title": "AR aging",
+				"totalLabel": "Total: {amount}",
+				"noOutstanding": "No outstanding invoices.",
+				"current": "Current",
+				"overdue": "{range} days overdue"
+			},
+			"lostProposals": {
+				"title": "Lost proposals — why",
+				"totalCount": "{count} total",
+				"empty": "No lost or expired proposals.",
+				"noReason": "No reason given"
+			},
+			"profitBreakdown": {
+				"title": "Profit by period",
+				"clickHint": "Tap to see period breakdown",
+				"ariaCard": "Total profit — tap to see period breakdown",
+				"close": "Close",
+				"period1": "1–15 {month}",
+				"period2": "16–{lastDay} {month}",
+				"profit": "Profit",
+				"revenue": "Revenue",
+				"cost": "Cost",
+				"jobs": "Jobs",
+				"totalProfit": "Total profit",
+				"grossLessOverhead": "Gross {gross} − overhead {overhead}",
+				"grossProfit": "Job gross profit",
+				"overhead": "Operational overhead",
+				"operatingProfit": "Operating profit"
+			},
+			"yearlyProfit": {
+				"title": "Profit {year}"
+			}
+		},
+		"settings": {
+			"title": "Settings",
+			"hint": "Edit any value and click away to save. Changes take effect immediately.",
+			"sectionsAria": "Settings sections",
+			"noSettings": "No settings configured for this section.",
+			"groups": {
+				"companyAndDocs": "Company & Documents",
+				"operations": "Operations",
+				"pricing": "Pricing",
+				"billing": "Billing",
+				"integrations": "Integrations"
+			},
+			"descriptions": {
+				"companyAndDocs": "Branding, PDF templates, and signature blocks",
+				"operations": "Crew rates and vehicle costs",
+				"pricing": "Margins, negotiation buffers, and profit thresholds",
+				"billing": "Invoice defaults and financial dashboard targets",
+				"integrations": "Google Calendar sync and external service configuration"
+			},
+			"sections": {
+				"companyIdentity": "Company Identity",
+				"documentTemplates": "Document Templates",
+				"crewManpower": "Crew & Manpower",
+				"pricingMargins": "Pricing & Margins",
+				"vehicles": "Vehicles",
+				"packingMaterials": "Packing Materials",
+				"safetyThresholds": "Safety & Thresholds",
+				"invoiceSettings": "Invoice Settings",
+				"dashboard": "Dashboard",
+				"googleCalendar": "Google Calendar"
+			},
+			"revenueTargets": {
+				"title": "Monthly Revenue Targets",
+				"description": "Set a revenue target for each month. Months without a specific target use the default above.",
+				"current": "This month",
+				"defaultHint": "Default: {amount}",
+				"inputLabel": "Revenue target for {month}",
+				"monthLabel": "Month",
+				"yearLabel": "Year"
+			},
+			"marginTiers": {
+				"upTo": "Up to (IDR)",
+				"ratePct": "Rate %",
+				"minProfit": "Min profit (IDR)",
+				"andAbove": "And above",
+				"addTier": "Add tier",
+				"remove": "Remove tier"
+			},
+			"signaturePad": {
+				"saved": "Saved",
+				"saving": "Saving...",
+				"currentLabel": "Current signature:",
+				"imageAlt": "Saved signature",
+				"hint": "Draw your signature above, then click Save.",
+				"clear": "Clear",
+				"save": "Save Signature",
+				"uploadFailed": "Failed to upload signature",
+				"editButton": "Edit Signature",
+				"setButton": "Set Signature",
+				"noSignature": "Not set",
+				"cancel": "Cancel"
+			},
+			"fieldLabels": {
+				"crew_day_rate": "Default crew cost per person per day (IDR)",
+				"food_per_crew": "Default food allowance per crew member (IDR)",
+				"travel_cost_per_crew": "Default day rate for origin crew on out-of-town jobs (IDR)",
+				"spot_hire_cost": "Default day rate per spot-hire helper at destination (IDR)",
+				"default_margin_pct": "Default margin percentage (fallback when no tier matches)",
+				"negotiation_buffer_pct": "Fixed negotiation buffer added to internal target price",
+				"operational_buffer_pct": "Operational buffer added to raw job cost",
+				"margin_tiers": "Tiered margin table: margin rate and minimum profit by adjusted-cost bracket",
+				"price_round_increment": "Round prices up to the nearest this many IDR",
+				"vehicle_rate_pickup": "Pickup truck daily rate (IDR)",
+				"vehicle_rate_box_truck": "Box truck daily rate (IDR)",
+				"min_target_profit": "Minimum acceptable profit per job (IDR)",
+				"invoice_due_days": "Default invoice due days after issue",
+				"expense_grace_days": "Expense logging window after full payment (days)",
+				"gcal_calendar_id": "Google Calendar ID for event sync (leave blank to disable)",
+				"revenue_target_monthly": "Monthly revenue target shown on the dashboard (IDR)",
+				"company_name": "Company name shown on proposals and invoices",
+				"company_tagline": "Tagline shown below the logo on all PDFs",
+				"company_logo_url": "Logo image URL shown at the top of every PDF",
+				"company_address": "Company address shown in the PDF header",
+				"company_phone": "Phone number shown in the PDF header",
+				"company_website": "Website URL shown in the PDF footer",
+				"company_city": "City name used in the document date line",
+				"proposal_included_services": "Included services listed in the proposal body — one service per line",
+				"proposal_signature_name": "Name shown on the proposal signature block",
+				"proposal_signature_role": "Role/title shown on the proposal signature block",
+				"proposal_valid_days": "Number of days a proposal stays valid from its issue date",
+				"invoice_bank_name": "Bank name for payment transfer instructions",
+				"invoice_bank_account_number": "Bank account number for payment transfer",
+				"invoice_bank_account_holder": "Account holder name for payment transfer",
+				"invoice_signature_name": "Name shown on the invoice signature block",
+				"invoice_signature_role": "Role/title shown on the invoice signature block"
+			}
+		},
+		"verify": {
+			"notFoundTitle": "Document Not Found",
+			"notFoundDesc": "This QR code is invalid or the document is not available.",
+			"verifiedBadge": "Document Verified",
+			"issuedBy": "This document is authentic and issued by",
+			"docType": "Document Type",
+			"number": "Number",
+			"date": "Date",
+			"signatory": "Signed by",
+			"footer": "Automatically verified by the Geserin Operations system",
+			"docTypes": {
+				"Proposal": "Proposal",
+				"Invoice": "Invoice",
+				"Kwitansi": "Receipt"
+			}
+		},
+		"leadDetail": {
+			"moveDetails": "Move details",
+			"pickup": "Pickup",
+			"destination": "Destination",
+			"leadType": "Lead type",
+			"channel": "Channel",
+			"preferredDate": "Preferred date",
+			"createdOn": "Created {date}",
+			"lifecycle": "Deal lifecycle",
+			"stageIntake": "Lead intake",
+			"stageSurvey": "Survey",
+			"stageProposal": "Estimate & proposal",
+			"stageJob": "Job",
+			"surveyScheduledOn": "Scheduled {date}",
+			"surveyCompletedOn": "Completed {date}",
+			"surveySkipped": "Skipped (optional)",
+			"surveyOptional": "Optional — not scheduled",
+			"noProposalYet": "Not started yet",
+			"openProposal": "Open",
+			"viewSurvey": "View survey",
+			"viewJob": "View job",
+			"noJobYet": "Not converted yet",
+			"backToList": "Leads"
+		},
+		"jobDetail": {
+			"moveSummary": "Move summary",
+			"pickup": "Pickup",
+			"destination": "Destination",
+			"revenue": "Revenue",
+			"expenses": "Expenses",
+			"assignments": "Assignments",
+			"noAssignments": "No assignments yet.",
+			"addOrViewAll": "Add / view all →",
+			"noExpenses": "No expenses logged.",
+			"timeline": "Timeline",
+			"noTimelineEvents": "No events yet. Log loading, transit, unloading or custom events as the job progresses.",
+			"profit": "Profit",
+			"logExpense": "Log Expense",
+			"invoice": "Invoice",
+			"payments": "Payments",
+			"manageInvoice": "Manage Invoice →",
+			"assignResources": "Assign Resources",
+			"expense": "+ Expense",
+			"backToList": "Jobs",
+			"estimationComparison": "Estimation vs Actual",
+			"estimatedCost": "Estimated cost",
+			"actualExpenses": "Actual expenses",
+			"variance": "Variance",
+			"viewEstimation": "View estimation →",
+			"noEstimation": "No estimation for this proposal yet.",
+			"createEstimation": "Create Estimation →",
+			"underBudget": "Under budget",
+			"overBudget": "Over budget",
+			"moreExpenses": "+ {count} more"
+		},
+		"jobsTimeline": {
+			"backToJob": "Back to job",
+			"title": "Timeline",
+			"emptyWithHint": "No events yet. Use Log Event to record loading, transit, unloading, or any custom note during the move."
+		},
+		"proposalDetail": {
+			"viewLead": "← View Lead",
+			"created": "Created {date}",
+			"approved": "Approved {date}",
+			"moveSummary": "Move summary",
+			"preferredDate": "Preferred date",
+			"finalPrice": "Final price",
+			"estimationBreakdown": "Estimation breakdown",
+			"editEstimation": "Edit →",
+			"negotiationHistory": "Negotiation history",
+			"noRevisions": "No revisions yet.",
+			"breakdown": {
+				"vehicle": "Vehicle",
+				"crew": "Crew",
+				"manpower": "Manpower",
+				"food": "Food",
+				"packing": "Packing materials",
+				"toll": "Toll",
+				"operationalBuffer": "Operational buffer",
+				"adjustedCost": "Adjusted cost",
+				"finalProfit": "Final profit",
+				"internalTarget": "Internal target",
+				"offerPrice": "Offer price"
+			},
+			"backToList": "Proposals"
+		},
+		"customerDetail": {
+			"contactInformation": "Contact information",
+			"phone": "Phone",
+			"email": "Email",
+			"company": "Company",
+			"since": "Customer since",
+			"leads": "Leads",
+			"newLead": "New Lead",
+			"noLeadsYet": "No leads yet.",
+			"jobs": "Jobs",
+			"noJobsYet": "No jobs yet.",
+			"backToList": "Customers"
+		},
+		"fleetDetail": {
+			"contact": "Contact",
+			"phone": "Phone",
+			"vehicles": "Vehicles",
+			"serviceAreas": "Service areas",
+			"bank": "Bank",
+			"notes": "Notes",
+			"backToList": "Fleet"
+		},
+		"crewDetail": {
+			"phone": "Phone",
+			"dailyRate": "Daily rate",
+			"skills": "Skills",
+			"availability": "Availability",
+			"emergency": "Emergency",
+			"notes": "Notes",
+			"backToList": "Crew"
+		},
+		"invoiceDetail": {
+			"due": "Due {date}",
+			"customer": "Customer",
+			"phone": "Phone",
+			"email": "Email",
+			"moveDate": "Move date",
+			"invoiceDate": "Invoice date",
+			"dueDate": "Due date",
+			"notes": "Notes",
+			"total": "Total",
+			"downloadInvoicePdf": "Download Invoice PDF",
+			"backToList": "Invoices",
+			"terminBreakdown": "Termin breakdown",
+			"belowPaid": "Amount can't be below what's already paid ({paid})."
+		},
+		"estimation": {
+			"newTitle": "New Estimation",
+			"editTitle": "Edit Estimation"
+		},
+		"surveyDetail": {
+			"backToLead": "Back to Lead",
+			"completed": "Completed",
+			"scheduled": "Scheduled",
+			"inHomeSurvey": "In-Home Survey",
+			"scheduledLabel": "Scheduled",
+			"completedLabel": "Completed",
+			"pickup": "Pickup",
+			"destination": "Destination",
+			"accessNotes": "Access notes",
+			"specialItems": "Special items",
+			"generalNotes": "General notes",
+			"addItem": "Add item",
+			"removeItem": "Remove item",
+			"saveSurveyNotes": "Save survey notes",
+			"markAsDone": "Mark as Done",
+			"markedAsCompleted": "Survey marked as completed"
+		},
+		"expenses": {
+			"title": "Operational expenses",
+			"subtitle": "Overhead not tied to any single job",
+			"operationalTotal": "Operational",
+			"operationalTotalSub": "{count} entries this month",
+			"jobTotal": "Job expenses",
+			"jobTotalSub": "Logged on jobs",
+			"combinedTotal": "Total spend",
+			"combinedTotalSub": "Operational + job"
+		}
+	},
+	"forms": {
+		"lead": {
+			"customer": "Customer",
+			"existingCustomer": "Existing customer",
+			"newCustomer": "New customer",
+			"name": "Name",
+			"phone": "Phone",
+			"pickup": "Pickup address",
+			"destination": "Destination address",
+			"preferredDate": "Preferred move date",
+			"leadType": "Lead type",
+			"originChannel": "Origin channel",
+			"notes": "Notes",
+			"createLead": "Create lead",
+			"editTitle": "Edit Lead",
+			"newTitle": "New Lead",
+			"nameRequired": "Name is required.",
+			"searchPlaceholder": "Search by name or phone…",
+			"createNamed": "New customer: \"{name}\"",
+			"createNewCustomer": "New customer",
+			"changeCustomer": "Change",
+			"searchInstead": "Search instead",
+			"addPickup": "Add pickup",
+			"addDestination": "Add destination",
+			"removeAddress": "Remove",
+			"pickupLabel": "Pickup",
+			"destinationLabel": "Destination"
+		},
+		"customer": {
+			"prefix": "Prefix",
+			"prefixNone": "— None —",
+			"fullName": "Full name",
+			"phone": "Phone",
+			"phonePlaceholder": "e.g. 08123456789",
+			"email": "Email",
+			"type": "Type",
+			"companyName": "Company name",
+			"address": "Address",
+			"notes": "Notes",
+			"duplicateCustomer": "A matching customer already exists: {customer}. Select the existing customer instead.",
+			"newTitle": "New Customer",
+			"editTitle": "Edit Customer"
+		},
+		"fleet": {
+			"name": "Name",
+			"contactPerson": "Contact person",
+			"phone": "Phone",
+			"vehicleTypes": "Vehicle types",
+			"serviceAreas": "Service areas",
+			"bankName": "Bank name",
+			"bankAccount": "Bank account",
+			"notes": "Notes",
+			"active": "Active",
+			"newTitle": "New Fleet",
+			"editTitle": "Edit Fleet"
+		},
+		"crew": {
+			"name": "Name",
+			"phone": "Phone",
+			"skills": "Skills",
+			"dailyRate": "Daily rate",
+			"availability": "Availability",
+			"emergencyContact": "Emergency contact",
+			"emergencyPlaceholder": "Name — Phone",
+			"notes": "Notes",
+			"active": "Active",
+			"newTitle": "New Crew Member",
+			"editTitle": "Edit Crew Member"
+		},
+		"job": {
+			"status": "Status",
+			"schedule": "Schedule",
+			"startDate": "Start date",
+			"startTime": "Start time",
+			"endDate": "End date",
+			"endTime": "End time",
+			"endDateHint": "(blank = same day)",
+			"revenue": "Revenue (Rp)",
+			"contractedAmount": "Contracted amount (Rp)",
+			"notes": "Notes",
+			"editTitle": "Edit Job",
+			"backToJob": "Back to Job",
+			"backToLead": "Back to Lead",
+			"addresses": "Addresses"
+		},
+		"estimation": {
+			"title": "Estimation",
+			"inputs": "Inputs",
+			"vehicle": "Vehicle",
+			"vehicleType": "Vehicle type",
+			"vehicleCost": "Vehicle cost",
+			"distanceKm": "Distance (km)",
+			"crewCount": "Crew count",
+			"crewDayRate": "Crew day rate",
+			"foodPerCrew": "Meal per crew",
+			"manpowerQty": "Manpower",
+			"packingCost": "Packing materials",
+			"tollEstimate": "Toll estimate",
+			"otherCost": "Other cost",
+			"outOfTown": "Out of town",
+			"mealsCount": "Meals per day",
+			"days": "Days",
+			"travelCrewCount": "Crew going to destination",
+			"travelCostPerCrew": "Cost per traveling crew",
+			"spotHireCount": "Spot hire count",
+			"spotHireCost": "Cost per spot hire",
+			"specialItems": "Special items",
+			"manualOverride": "Manual override",
+			"overridePrice": "Override final price",
+			"overridePriceLabel": "Override price",
+			"overrideReason": "Override reason",
+			"breakdownTitle": "Breakdown",
+			"saveEstimation": "Save Estimation",
+			"lockedNotice": "This estimation is locked and view-only because the proposal is no longer a draft.",
+			"creating": "Saving…",
+			"summary": "Cost summary",
+			"breakdown": {
+				"other": "Other",
+				"jobCost": "Job cost",
+				"margin": "Margin ({pct}%)",
+				"minimumProfitFloor": "Minimum profit floor",
+				"negotiationBuffer": "Negotiation buffer ({pct}%)"
+			},
+			"engineFooter": "Engine v{version} · settings snapshot taken at save"
+		},
+		"expense": {
+			"title": "Log Expense",
+			"amount": "Amount",
+			"amountIdr": "Amount (IDR)",
+			"category": "Category",
+			"note": "Note",
+			"date": "Date",
+			"receipt": "Receipt photo",
+			"viewReceipt": "View receipt",
+			"replaceReceipt": "Replace photo",
+			"receiptMarkedForRemoval": "Receipt will be removed",
+			"saveExpense": "Save Expense",
+			"editTitle": "Edit Expense",
+			"deleteConfirm": "Delete this expense?",
+			"lockedJobClosed": "Expenses are locked — this job is closed.",
+			"lockedJobCancelled": "Expenses are locked — this job is cancelled.",
+			"lockedInvoicePaid": "Expenses are locked — invoice is fully paid.",
+			"lockedFullyPaid": "Expenses are locked — payment is complete.",
+			"graceWindow": "Expense window closes {date} ({days, plural, one {# day} other {# days}} after final payment).",
+			"moreOptions": "Note / date / receipt",
+			"hideOptions": "Hide options"
+		},
+		"payment": {
+			"type": "Type",
+			"method": "Method",
+			"amountIdr": "Amount (IDR)",
+			"date": "Date",
+			"notes": "Notes",
+			"savePayment": "Save Payment"
+		},
+		"survey": {
+			"accessNotes": "Access notes",
+			"accessNotesPlaceholder": "e.g. Gate code is 1234…",
+			"generalNotes": "General notes",
+			"generalNotesPlaceholder": "Anything else to note…",
+			"specialItems": "Special items",
+			"noSpecialItems": "No special items recorded.",
+			"itemType": "Item type",
+			"qty": "Qty",
+			"itemNote": "Note",
+			"addItem": "Add item",
+			"removeItem": "Remove item",
+			"saveSurveyNotes": "Save survey notes",
+			"markAsDone": "Mark as Done",
+			"markDoneFailed": "Failed to mark done.",
+			"markedAsCompleted": "Survey marked as completed",
+			"media": "Photos & videos",
+			"uploadMedia": "Upload media",
+			"noMedia": "No media yet.",
+			"photoAlt": "Survey photo"
+		}
+	},
+	"panels": {
+		"leadActions": {
+			"title": "Actions",
+			"scheduleSurvey": "Schedule Survey",
+			"skipToEstimate": "Skip → Estimate",
+			"surveyScheduled": "Survey scheduled",
+			"viewSurvey": "View Survey",
+			"editSurvey": "Edit Survey",
+			"markDone": "Mark Done",
+			"surveyCompleted": "Survey completed",
+			"createEstimation": "Create Estimation →",
+			"estimationInProgress": "Estimation in progress",
+			"openProposal": "Open Proposal →",
+			"convertedToJob": "✓ Converted to job",
+			"closedLost": "Closed — lost"
+		},
+		"proposalActions": {
+			"title": "Actions",
+			"createEstimation": "Create Estimation",
+			"editEstimation": "Edit Estimation",
+			"markAsSent": "Mark as Sent",
+			"sendViaWhatsapp": "Send via WhatsApp",
+			"recordCounterOffer": "Record Counter-Offer",
+			"markApproved": "Mark Approved ✓",
+			"markLost": "Mark Lost",
+			"approved": "Approved",
+			"convertToJob": "Convert to Job →",
+			"jobCreated": "Job created",
+			"viewJob": "View Job →",
+			"viewJobWith": "View Job {number} →",
+			"revenueLockedAmount": "Revenue locked at: {amount}",
+			"noFurtherActions": "No further actions."
+		},
+		"negotiation": {
+			"title": "Negotiation history",
+			"empty": "No revisions yet."
+		},
+		"assignments": {
+			"title": "Assignments",
+			"add": "Add",
+			"addAssignment": "Add Assignment",
+			"empty": "No assignments yet.",
+			"manage": "Manage →",
+			"type": "Type",
+			"role": "Role",
+			"rolePlaceholder": "Driver, Loader, Supervisor…",
+			"fleet": "Fleet",
+			"crewMember": "Crew member",
+			"fleetLabel": "Fleet",
+			"crewLabel": "Crew",
+			"overlapWarning": "⚠ This {type} is already assigned on {date}. Add anyway?",
+			"remove": "Remove",
+			"removeAria": "Remove {name}"
+		},
+		"payments": {
+			"total": "Total",
+			"paid": "Paid",
+			"outstanding": "Outstanding",
+			"recordPayment": "+ Record Payment",
+			"history": "History",
+			"noPayments": "No payments yet.",
+			"via": "via {method}",
+			"printReceipt": "Print Receipt",
+			"applyTo": "Apply to",
+			"jobLevel": "Job-level (no invoice)",
+			"appliesTo": "Applies to: {target}",
+			"attachExisting": "Attach existing payment",
+			"attach": "Attach"
+		},
+		"photos": {
+			"title": "Photos",
+			"titleCount": "Photos ({count})",
+			"upload": "Upload",
+			"uploading": "Uploading…",
+			"empty": "No photos yet.",
+			"viewPhoto": "View photo {n} of {total}",
+			"deletePhoto": "Delete photo",
+			"sectionAria": "Lead photos",
+			"listAria": "Uploaded photos",
+			"fallbackAlt": "Lead photo"
+		},
+		"timeline": {
+			"logEvent": "Log Event"
+		},
+		"intakeReference": {
+			"title": "Intake Reference",
+			"viewLead": "View lead →",
+			"empty": "No intake photos or survey data for this job.",
+			"leadPhotos": "Lead intake photos ({count})",
+			"surveySection": "Survey",
+			"surveyConducted": "conducted {date}",
+			"specialItems": "Special items",
+			"noSpecialItems": "No special items recorded.",
+			"surveyPhotos": "Survey photos ({count})",
+			"photoAlt": "Intake photo",
+			"viewPhoto": "View photo {n} of {total}",
+			"showMore": "Show {count} more",
+			"showLess": "Show less"
+		},
+		"jobMedia": {
+			"title": "Documentation",
+			"titleCount": "Documentation ({count})",
+			"upload": "Upload",
+			"uploading": "Uploading…",
+			"empty": "No documentation yet.",
+			"photos": "Job photos",
+			"documents": "Job documents",
+			"photoAlt": "Job photo",
+			"document": "Document",
+			"viewPhoto": "View photo {n} of {total}",
+			"deleteFile": "Delete file",
+			"showMore": "Show {count} more",
+			"showLess": "Show less",
+			"unsupportedFile": "{name} is not a supported file type.",
+			"videoTooLarge": "{name} is too large. Please trim the video and try again."
+		},
+		"adjustments": {
+			"title": "Charges & adjustments",
+			"contractedAmount": "Contracted amount",
+			"currentTotal": "Current total",
+			"add": "+ Add charge/adjustment",
+			"kind": "Type",
+			"charge": "Charge (+)",
+			"discount": "Discount (−)",
+			"amount": "Amount",
+			"reason": "Reason",
+			"issuedWarning": "This job has {count} unpaid invoice(s). Adjustments change the job total but do not update invoices already issued. To bill this change or discount, edit the termin amount on the invoice instead."
+		},
+		"jobInvoices": {
+			"title": "Invoices",
+			"createMaster": "Create grand-total invoice",
+			"addTermin": "+ Add termin",
+			"master": "Master",
+			"termin": "Termin",
+			"labelField": "Label",
+			"amount": "Amount",
+			"dueDate": "Due date",
+			"sumWarning": "Termin total ({sum}) ≠ master total ({total})",
+			"belowPaid": "Amount can't be below what's already paid ({paid})."
+		},
+		"operationalExpenses": {
+			"title": "Operational expenses",
+			"add": "+ Add expense",
+			"amount": "Amount",
+			"date": "Date",
+			"category": "Category",
+			"description": "Description",
+			"descriptionPlaceholder": "e.g. Bubble wrap bulk buy",
+			"receipt": "Receipt",
+			"receiptHint": "Optional. Photo is resized before upload.",
+			"receiptMarkedForRemoval": "Receipt will be removed",
+			"viewReceipt": "View receipt",
+			"total": "Total",
+			"empty": "No operational expenses this month"
+		}
+	},
+	"modals": {
+		"scheduleSurvey": {
+			"title": "Schedule Survey",
+			"dateTime": "Date & time",
+			"notes": "Notes"
+		},
+		"editSurvey": {
+			"title": "Edit Survey",
+			"dateTime": "Date & time",
+			"notes": "Notes"
+		},
+		"counterOffer": {
+			"title": "Record Counter-Offer",
+			"proposedBy": "Proposed by",
+			"customer": "Customer",
+			"operator": "Operator",
+			"newPrice": "New price (IDR)",
+			"note": "Note"
+		},
+		"markLost": {
+			"title": "Mark as Lost",
+			"reason": "Reason",
+			"note": "Note",
+			"confirm": "Confirm Lost",
+			"reasons": {
+				"priceTooHigh": "Price too high",
+				"wentWithCompetitor": "Went with competitor",
+				"noResponse": "No response",
+				"other": "Other"
+			}
+		},
+		"convertToJob": {
+			"title": "Create Job for {name}",
+			"startDate": "Start date",
+			"startTime": "Start time",
+			"endDate": "End date",
+			"endDateHint": "(blank = same day)",
+			"endTime": "End time",
+			"revenueLockedAt": "Revenue locked at: {amount}",
+			"createJob": "Create Job",
+			"creating": "Creating…"
+		},
+		"logEvent": {
+			"title": "Log timeline event",
+			"event": "Event",
+			"when": "When",
+			"note": "Note",
+			"saveEvent": "Save event"
+		},
+		"confirmations": {
+			"duplicateLead": "Duplicate this lead as a new one?",
+			"duplicateProposal": "Duplicate this proposal as a new draft?",
+			"syncAll": "Re-push recent + upcoming jobs and surveys to Google Calendar?"
+		},
+		"cancelJob": {
+			"title": "Cancel this job?",
+			"body": "This action is permanent and cannot be undone.",
+			"warningTitle": "This job has recorded payments",
+			"warningBody": "Total paid: {amount}. Cancelling will not automatically refund these payments.",
+			"confirm": "Yes, cancel this job",
+			"back": "Go back"
+		}
+	},
+	"actions": {
+		"newLead": "New Lead",
+		"newJob": "New Job",
+		"newProposal": "New Proposal",
+		"newCustomer": "New Customer",
+		"newFleet": "New Fleet",
+		"newCrew": "New Crew Member",
+		"newInvoice": "New Invoice",
+		"createCustomer": "Create customer",
+		"addFleet": "Add fleet",
+		"addCrewMember": "Add member",
+		"generateInvoice": "Generate Invoice",
+		"generating": "Creating…",
+		"markAsSent": "Mark as Sent",
+		"markApproved": "Mark Approved",
+		"markLost": "Mark Lost",
+		"markDone": "Mark Done",
+		"startJob": "Start Job",
+		"cancelJob": "Cancel Job",
+		"starting": "Starting…",
+		"convertToJob": "Convert to Job",
+		"addItem": "Add item",
+		"removeItem": "Remove item",
+		"uploadPhoto": "Upload Photo"
+	},
+	"entity": {
+		"leadType": {
+			"whatsapp": "WhatsApp",
+			"onsite": "On-site",
+			"returning": "Returning",
+			"corporate": "Corporate"
+		},
+		"originChannel": {
+			"whatsapp": "WhatsApp",
+			"call": "Call",
+			"referral": "Referral",
+			"walkin": "Walk-in"
+		},
+		"customerType": {
+			"individual": "Individual",
+			"corporate": "Corporate"
+		},
+		"availability": {
+			"available": "Available",
+			"on_job": "On job",
+			"unavailable": "Unavailable"
+		},
+		"vehicleType": {
+			"box_small": "Box (Small)",
+			"box_medium": "Box (Medium)",
+			"box_large": "Box (Large)",
+			"truck_l300": "Truck L300",
+			"fuso": "Fuso",
+			"cde": "CDE",
+			"cdd": "CDD",
+			"wingbox": "Wingbox",
+			"pickup": "Pickup",
+			"box_truck": "Truck"
+		},
+		"skill": {
+			"loading": "Loading",
+			"unloading": "Unloading",
+			"packing": "Packing",
+			"assembly": "Assembly",
+			"driving": "Driving",
+			"supervision": "Supervision"
+		},
+		"paymentType": {
+			"down_payment": "Down payment",
+			"partial": "Partial",
+			"final": "Final",
+			"refund": "Refund"
+		},
+		"paymentMethod": {
+			"cash": "Cash",
+			"transfer": "Transfer"
+		},
+		"expenseCategory": {
+			"fuel": "Fuel",
+			"toll": "Toll",
+			"food": "Food",
+			"labor": "Labor",
+			"packing_materials": "Packing materials",
+			"transport": "Transport",
+			"parking": "Parking",
+			"other": "Other",
+			"vehicle_rental": "Vehicle rental",
+			"crew_payment": "Crew payment",
+			"miscellaneous": "Miscellaneous",
+			"marketing": "Marketing",
+			"utilities": "Utilities",
+			"office_supplies": "Office supplies"
+		},
+		"eventType": {
+			"job_started": "Job started",
+			"loading_start": "Loading started",
+			"loading_done": "Loading done",
+			"transit_start": "In transit",
+			"transit_done": "Arrived at destination",
+			"unloading_start": "Unloading started",
+			"unloading_done": "Unloading complete",
+			"overtime_approved": "Overtime approved",
+			"overnight_approved": "Extended to overnight",
+			"crew_added": "Additional crew added",
+			"job_completed": "Job completed",
+			"custom": "Custom note",
+			"note": "Note",
+			"revenue_adjusted": "Revenue adjusted",
+			"invoice_total_edited": "Invoice total edited"
+		}
+	},
+	"offline": {
+		"savedOffline": "Saved offline — will sync when back online.",
+		"removeReceiptToSave": "Offline: remove the receipt photo to save now, or wait for connectivity.",
+		"syncedCount": "Synced {count} pending expense(s).",
+		"pendingSync": "{count} pending sync",
+		"pending": "pending sync"
+	},
+	"syncAll": {
+		"nothing": "Nothing to sync (window: since {date}).",
+		"jobsLabel": "Jobs {ok}/{total}",
+		"surveysLabel": "Surveys {ok}/{total}",
+		"failedSuffix": "{count} failed"
+	},
+	"photoLightbox": {
+		"close": "Close photo viewer"
+	},
+	"money": {
+		"title": "Money",
+		"subtitle": "Where the cash is",
+		"outstanding": "Outstanding",
+		"overdue": "Overdue",
+		"cashIn": "Cash in (month)",
+		"net": "Net (month)",
+		"outstandingSub": "{count} unpaid invoice(s)",
+		"overdueSub": "needs collecting",
+		"cashInSub": "payments received",
+		"netSub": "revenue − expenses",
+		"arAging": "AR aging",
+		"recentPayments": "Recent payments",
+		"recentExpenses": "Recent expenses",
+		"invoiceStatus": "Invoices by status",
+		"noOutstanding": "No outstanding invoices.",
+		"noPayments": "No payments yet.",
+		"noExpenses": "No expenses yet.",
+		"noInvoices": "No invoices yet.",
+		"viewExpenses": "All expenses",
+		"agingCurrent": "Not due yet",
+		"aging1": "1–30 days",
+		"aging31": "31–60 days",
+		"aging60": "60+ days",
+		"viewInvoices": "All invoices",
+		"viewReports": "Full report →",
+		"jobGrossProfit": "Job gross profit",
+		"jobGrossProfitSub": "Revenue less job costs",
+		"operatingProfit": "Operating profit",
+		"operatingProfitSub": "After {amount} overhead"
+	},
+	"pagination": {
+		"showing": "{from}–{to} of {total}",
+		"prev": "Previous",
+		"next": "Next"
+	}
+}
