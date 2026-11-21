@@ -29,7 +29,7 @@ sequenceDiagram
   V->>L: taps "Kunci Harga & Jadwal via WhatsApp"
   L->>D: POST /api/leads/intake (text/plain, keepalive)
   Note over L: analytics (Meta/GA4/Ads) fire
-  D->>D: origin check, honeypot, rate limit, payload parse
+  D->>D: origin check, rate limit, payload parse
   D->>S: find customer by normalised phone
   D->>S: insert customer (if new) + lead
   D-->>L: { ok: true }
@@ -56,7 +56,6 @@ row and nothing else — the WhatsApp flow is unaffected by design.
 | `pageUrl` | no | http(s) only |
 | `utm` | no | only `utm_*`, `gclid`, `fbclid`; everything else dropped |
 | `sessionId` | no | per-tab id, used for de-duplication |
-| `website` | no | **honeypot** — any value rejects the request |
 
 Responses: `200 {ok:true}`, `400` bad JSON, `403` origin not allowed, `413` body
 too large, `422` validation failure, `429` rate limited, `500` server error.
@@ -83,7 +82,6 @@ the only gates:
 | Control | Purpose |
 |---|---|
 | Origin allow-list (`LEAD_INTAKE_ORIGINS`) | only the landing page's origins may POST |
-| Honeypot field | rejects naive bots |
 | Per-IP sliding window (10 / 10 min, in-memory) | cost guard; per-instance, not a security boundary |
 | Phone de-dupe (2-minute window) | double-tap does not create two leads |
 | Bounded payload (≤16 KB, every field capped) | no oversized writes |
@@ -102,6 +100,5 @@ Never log the payload: it is personal data.
 - [ ] `LEAD_INTAKE_ORIGINS` set to the real production origins
 - [ ] Landing page: `NEXT_PUBLIC_DASHBOARD_URL=https://dashboard.geserin.com`
 - [ ] CORS smoke test from the browser console on geserin.com:
-      `fetch('https://dashboard.geserin.com/api/leads/intake', {method:'POST', headers:{'content-type':'text/plain'}, body:'{"name":"Test","phone":"08123456789","website":""}'})`
+      `fetch('https://dashboard.geserin.com/api/leads/intake', {method:'POST', headers:{'content-type':'text/plain'}, body:'{"name":"Test","phone":"08123456789"}'})`
       → expect `{ok:true}` and one lead in the dashboard
-- [ ] Confirm the honeypot path returns 422 with `website` filled

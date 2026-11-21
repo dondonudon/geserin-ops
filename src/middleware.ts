@@ -104,7 +104,7 @@ export async function middleware(request: NextRequest) {
 	// because it is invoked by Vercel Cron (no user session) and enforces its own
 	// CRON_SECRET bearer check inside the route handler. `/api/leads/intake` is
 	// exempt because it is called by anonymous visitors on geserin.com; it
-	// enforces its own origin allow-list, honeypot and rate limit.
+	// enforces its own origin allow-list and rate limit.
 	if (
 		pathname === "/" ||
 		pathname.startsWith("/login") ||

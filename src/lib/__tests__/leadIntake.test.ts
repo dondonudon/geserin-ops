@@ -105,10 +105,6 @@ describe("parseIntakePayload", () => {
 		expect(parseIntakePayload([]).ok).toBe(false);
 	});
 
-	it("rejects a filled honeypot", () => {
-		expect(parseIntakePayload(validPayload({ website: "https://spam.example" })).ok).toBe(false);
-	});
-
 	it("requires a name of at least two characters", () => {
 		expect(parseIntakePayload(validPayload({ name: "B" })).ok).toBe(false);
 		expect(parseIntakePayload(validPayload({ name: "   " })).ok).toBe(false);

@@ -41,8 +41,7 @@ const DEDUPE_WINDOW_MS = 2 * 60 * 1000;
 /**
  * Per-instance sliding window. Serverless instances are per-region and
  * short-lived, so this is a cost guard, not a security boundary — the origin
- * allow-list, the honeypot and the phone dedupe are what actually protect the
- * table.
+ * allow-list and the phone dedupe are what actually protect the table.
  */
 const hits = new Map<string, number[]>();
 

@@ -132,16 +132,11 @@ function cleanUtm(value: unknown): IntakeUtm {
 /**
  * Validate an untrusted intake payload.
  *
- * The honeypot (`website`) is checked here rather than in the route so a bot
- * fill is rejected with the same 200-looking failure path everywhere; callers
- * must treat `ok: false` as "silently drop".
+ * Callers must treat `ok: false` as "silently drop": the landing page ignores
+ * the response, so the reason is only ever useful in logs.
  */
 export function parseIntakePayload(body: unknown): IntakeParseResult {
 	if (!isRecord(body)) return { ok: false, error: "Body must be a JSON object." };
-
-	// Honeypot — a real visitor never fills a hidden "website" field.
-	const honeypot = cleanText(body.website, MAX_TEXT);
-	if (honeypot) return { ok: false, error: "Rejected." };
 
 	const name = cleanText(body.name, MAX_NAME);
 	if (!name || name.length < 2) return { ok: false, error: "Name is required." };
