@@ -72,7 +72,7 @@ the geserin-www site + lead-intake fields) — still a separate cross-system pro
 ## 3. Architecture
 
 ```
-geserin-www (Vite landing, separate repo)          im-ops (this repo)
+geserin.com (Next.js static landing, separate repo)          geserin-ops (this repo)
 ────────────────────────────────────             ─────────────────────────────────────
   Google Ads ◄──┐   daily cron (01:00 UTC)        ads_campaign_daily   (new, 016)
   GA4       ◄───┤   same service-account /        ga4_daily            (new, 016)
@@ -278,9 +278,9 @@ Ops business data (leads, jobs, invoices).
 Impressions (GSC organic + Ads paid)   ← sum of the two, labeled separately
   → Clicks   (GSC clicks + Ads clicks)
   → Sessions (GA4)
-  → Leads    (GA4 conversions AND/OR im-ops leads table)
-  → Jobs     (im-ops)
-  → Revenue  (im-ops trigger-derived invoice revenue — same math as /reports)
+  → Leads    (GA4 conversions AND/OR geserin-ops leads table)
+  → Jobs     (geserin-ops)
+  → Revenue  (geserin-ops trigger-derived invoice revenue — same math as /reports)
 ```
 
 Honest framing: this is a **period funnel**, not per-user attribution (§12b of
@@ -427,13 +427,13 @@ PR 7 is unblocked after PR 6 and needs only `GEMINI_API_KEY`.
 - **GA4 conversions require a key event to exist** (e.g. WhatsApp-click or
   form-submit marked as key event in GA4). Verify during Phase 0; without it,
   GA4 shows sessions but no conversions, and the funnel's Leads stage falls
-  back to im-ops lead counts.
+  back to geserin-ops lead counts.
 - **Funnel semantics are period totals, not attribution** — the UI must keep
   saying so (copy + docs) to avoid the owner over-reading joins.
 - **Gemini free-tier quota:** fine for manual + weekly; if throttle errors
   appear, enable billing on the GCP project (Flash pricing is negligible at
   this volume).
 - **Open question (owner, before PR 6):** should Leads count GA4 conversions,
-  im-ops leads, or both side-by-side? Default plan: GA4 conversions for the
-  marketing funnel, im-ops leads shown as a separate business row — avoids
+  geserin-ops leads, or both side-by-side? Default plan: GA4 conversions for the
+  marketing funnel, geserin-ops leads shown as a separate business row — avoids
   double counting until attribution exists.

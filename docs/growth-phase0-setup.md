@@ -4,15 +4,17 @@
 > `docs/growth-dashboard-plan.md`. Work through it top to bottom; each step
 > lists which PR it unblocks. Last updated: 2026-11-10.
 
-> **Progress so far:**
-> - ✅ Google Ads developer token — **Basic access approved**
-> - ✅ OAuth brand (app name, logo, homepage `ops.geserin.com`, privacy
->   policy) configured; expanded privacy policy deployed to production
-> - ✅ Search Console ownership confirmed — `alvianto.prasetyoeko@gmail.com` is
+> **Progress so far — inherited, not re-verified.** Everything below was true for
+> Indo Mover's Google accounts. Treat it as a list of *steps that exist*, not as
+> Geserin's current state: Geserin needs its own Cloud project, service accounts,
+> Ads account and Search Console property before any of it applies.
+> - ⬜ Google Ads developer token — apply for Basic access on Geserin's Ads account
+> - ⬜ OAuth brand (app name, logo, homepage `dashboard.geserin.com`, privacy
+>   policy) configured
+> - ⬜ Search Console ownership confirmed — a Geserin Google account must be
 >   Owner (Verified) on `sc-domain:geserin.com`
-> - ⚠️ If the branding page still shows "not verified": after the ~24 h
->   propagation window, Branding → View issues → "I have fixed the issues" →
->   Proceed. Only needed if it still complains.
+> - ⚠️ If the branding page shows "not verified": after the ~24 h propagation
+>   window, Branding → View issues → "I have fixed the issues" → Proceed.
 
 ---
 
@@ -32,7 +34,7 @@
 6. While here — **Admin → Events**: check whether any event is flagged as a
    **key event** (WhatsApp click / form submit / call click). Write down what
    you find: without a key event, GA4 has no "Leads" metric for the funnel and
-   the dashboard will fall back to im-ops lead counts.
+   the dashboard will fall back to geserin-ops lead counts.
 7. If the geserin-www landing page does **not** have the GA4 gtag snippet
    installed yet, that's a separate task in the `geserin-www` repo — flag it.
 

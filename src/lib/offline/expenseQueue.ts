@@ -21,7 +21,7 @@ export type QueuedExpense = {
 	queued_at: number;
 };
 
-const STORAGE_KEY = "im-ops:offline-expense-queue:v1";
+const STORAGE_KEY = "geserin-ops:offline-expense-queue:v1";
 
 function safeStorage(): Storage | null {
 	if (typeof window === "undefined") return null;
