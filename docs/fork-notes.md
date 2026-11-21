@@ -42,10 +42,16 @@ means *action*; green in a status pill only ever means *success*.
 
 ## Shared database
 
-**Decision (2026-11-21): one shared book and one document identity.** Indo Mover and
-Geserin are operated as a single business against a single Supabase project. The
-table below lists the consequences of that — they are accepted on purpose, not
-defects to fix.
+**Decision (2026-11-21): Indo Mover is being decommissioned and Geserin is its
+successor on the same Supabase project.** This is a succession, not two brands
+sharing infrastructure: the rows stay, the brand, documents and marketing change.
+The table below lists what that means — they are accepted consequences, not defects
+to fix.
+
+See [indo-mover-decommission.md](indo-mover-decommission.md) for the runbook,
+including the one thing that genuinely loses value if done wrong: the
+`ops.indo-mover.com` hostname must keep resolving, because issued PDFs have
+`/verify/<token>` links baked into their QR codes.
 
 | Area | Consequence |
 |---|---|
@@ -80,10 +86,11 @@ while both brands shared a pipeline carry no tag to back-fill from.
   grant the read-only service account access to it, and set `GSC_SITE_URL` on the
   Geserin deployment — otherwise that dashboard falls back to the oldest property,
   which is Indo Mover's.
-- **Document identity is a single setting, set it once.** Every PDF from either
-  dashboard prints `company_name`, `company_logo_url`, the signature block,
-  `company_city` and `invoice_bank_account_number`. Decide once which legal entity
-  issues documents for both brands; the app UI stays Geserin-branded regardless.
+- **Document identity is a single setting, and it moves once.** Every PDF prints
+  `company_name`, `company_logo_url`, the signature block, `company_city` and
+  `invoice_bank_account_number`. During the cutover these change from Indo Mover to
+  Geserin — see [indo-mover-decommission.md](indo-mover-decommission.md) § 4. The app
+  UI brand is independent of it.
 - **Pricing is shared by design.** `system_settings` holds the one live set of rates
   (crew day rate, vehicle rates, margin tiers) — correct for a single cost structure.
 - **Google Calendar is a single calendar by design.** `gcal_calendar_id` is global,

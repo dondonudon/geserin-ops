@@ -5,10 +5,11 @@ Internal operational platform for Geserin's moving/logistics business. Captures 
 Built around workflows, not modules.
 
 > **Fork note.** This repo started as a copy of `im-ops` (Indo Mover's ops platform)
-> and was rebranded for Geserin. The domain model, estimation engine and design
-> tokens are inherited; see [docs/fork-notes.md](docs/fork-notes.md) for exactly
-> what was changed, what was added, and which inherited docs still contain
-> Indo Mover references that have not been re-validated.
+> and became the successor deployment when Indo Mover is decommissioned: same
+> Supabase project, same rows, Geserin brand. See
+> [docs/fork-notes.md](docs/fork-notes.md) for what changed and
+> [docs/indo-mover-decommission.md](docs/indo-mover-decommission.md) for the
+> cutover runbook — **read the runbook before deleting the old domain or project**.
 
 ## Stack
 

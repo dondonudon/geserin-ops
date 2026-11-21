@@ -10,13 +10,14 @@ Agent-facing reference for this codebase. Read this before touching anything.
 
 **Geserin Ops** is a single-org internal ops platform for a moving/logistics company. It captures leads, runs them through estimation → proposal → job → invoice → payment. Every operator in the org uses a single Supabase project; there are no multi-tenant concerns. All routes are auth-gated (Google OAuth only).
 
-> ⚠️ **This deployment shares its Supabase project with IM Ops — one shared book,
-> by decision (2026-11-21).** There is no tenant column and every table's RLS policy
-> is `USING (true)`, so both dashboards see the same rows, users and settings —
-> including the company identity and bank account printed on PDFs. The UI is
-> Geserin-branded; the data and documents are not brand-scoped. Read
-> [docs/fork-notes.md § Shared database](docs/fork-notes.md#shared-database) before
-> assuming any data here is brand-specific.
+> ⚠️ **This deployment is Indo Mover's successor on the same Supabase project.**
+> Indo Mover is being decommissioned; the rows, users and settings carry over
+> unchanged. There is no tenant column and every table's RLS policy is
+> `USING (true)`, so expectation-setting matters: the UI is Geserin-branded, while
+> the data — including the company identity and bank account printed on PDFs — is the
+> shared archive until it is migrated. Read
+> [docs/indo-mover-decommission.md](docs/indo-mover-decommission.md) before changing
+> the old domain, DNS or Vercel project.
 
 ---
 
