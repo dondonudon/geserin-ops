@@ -1,4 +1,4 @@
--- Geserin Ops — SEO page↔query grain (second slice)
+-- IM Ops — SEO page↔query grain (second slice)
 -- Adds daily metrics for the (page, query) relationship, powering the top-pages
 -- table, ranking-page mismatch, and cannibalization signals. Deferred from 003
 -- to keep the first release small (docs/seo-dashboard-plan.md §13).

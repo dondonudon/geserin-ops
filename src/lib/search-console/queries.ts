@@ -21,17 +21,37 @@ const PAGE_SIZE = 1000;
 
 export type SeoProperty = { id: string; site_url: string; display_name: string };
 
-/** The single active property (schema supports many; today there is one). */
+/**
+ * Choose which Search Console property this deployment reports on.
+ *
+ * The schema has always supported many properties, but until now there was
+ * exactly one. Geserin Ops and IM Ops share a database, so "the only active
+ * property" is no longer a safe assumption — `GSC_SITE_URL` (already required by
+ * the backfill script) pins a deployment to its own site. When it is unset or
+ * matches nothing we fall back to the oldest active property, which keeps
+ * single-property installs working unchanged.
+ */
+export function pickActiveProperty(
+	properties: SeoProperty[],
+	preferredSiteUrl: string | undefined,
+): SeoProperty | null {
+	const preferred = preferredSiteUrl?.trim();
+	if (preferred) {
+		const match = properties.find((property) => property.site_url === preferred);
+		if (match) return match;
+	}
+	return properties[0] ?? null;
+}
+
+/** The active property this deployment reports on (see `pickActiveProperty`). */
 export async function getActiveProperty(db: Db): Promise<SeoProperty | null> {
 	const { data, error } = await db
 		.from("seo_properties")
 		.select("id, site_url, display_name")
 		.eq("is_active", true)
-		.order("created_at", { ascending: true })
-		.limit(1)
-		.maybeSingle();
+		.order("created_at", { ascending: true });
 	if (error) throw error;
-	return data;
+	return pickActiveProperty(data ?? [], process.env.GSC_SITE_URL);
 }
 
 /** Fetch all metric rows in a window, paging past the 1000-row cap. */

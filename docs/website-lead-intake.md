@@ -95,7 +95,8 @@ Never log the payload: it is personal data.
 
 ## Provisioning checklist
 
-- [ ] New Supabase project; migrations `001`–`016` applied in order
+- [ ] Shared Supabase project: migrations `001`–`015` are already applied — run
+      **only** `016_website_lead_intake.sql`
 - [ ] `SUPABASE_SERVICE_ROLE_KEY` set in Vercel (server-only, never `NEXT_PUBLIC_`)
 - [ ] `LEAD_INTAKE_ORIGINS` set to the real production origins
 - [ ] Landing page: `NEXT_PUBLIC_DASHBOARD_URL=https://dashboard.geserin.com`

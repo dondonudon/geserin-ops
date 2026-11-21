@@ -49,7 +49,10 @@ Built around workflows, not modules.
 
    Optional (Growth › SEO — Google Search Console dashboard):
    - `GSC_SERVICE_ACCOUNT_KEY` — read-only GSC service account JSON (single line)
-   - `GSC_SITE_URL` — the property to query, e.g. `sc-domain:geserin.com`
+   - `GSC_SITE_URL` — the property this deployment reports on, e.g.
+     `sc-domain:geserin.com`. The database holds one row per measured site, so on a
+     shared database this is what selects **your** property instead of whichever
+     was created first.
    - `SUPABASE_SERVICE_ROLE_KEY` — **server-only**; the SEO sync **and the website lead-intake route** use it to bypass RLS. Never expose to the client.
    - `CRON_SECRET` — bearer secret for the daily Vercel cron (`/api/cron/seo-sync`)
 
@@ -58,7 +61,12 @@ Built around workflows, not modules.
      `/api/leads/intake`. Defaults to `https://geserin.com,https://www.geserin.com`;
      `http://localhost:3000` is added automatically outside production.
 
-3. Apply the schema via the Supabase SQL Editor — run the SQL files in `supabase/migrations/` in numeric order (the first is the consolidated base schema)
+3. Apply the schema. **Geserin Ops and IM Ops share one Supabase project**, so the
+   live database already has migrations `001`–`015` applied. Only `016`
+   (`website lead intake`) is new — apply that one file. Re-running `001`–`015`
+   against the live database is unnecessary and will rewrite the SEO property
+   seed. See [docs/fork-notes.md](docs/fork-notes.md#shared-database) for what a
+   shared database means for two brands.
 
 4. In Supabase Auth, enable the **Google** provider and add `http://localhost:3001/auth/callback` and `https://dashboard.geserin.com/auth/callback` as redirect URLs.
 

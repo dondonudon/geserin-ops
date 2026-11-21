@@ -1,4 +1,4 @@
--- Geserin Ops — SEO Reporting (Google Search Console)
+-- IM Ops — SEO Reporting (Google Search Console)
 -- Adds the Growth › SEO dashboard's storage: a property registry, business
 -- target keywords, daily query metrics, and a sync-run log.
 --
@@ -15,11 +15,11 @@
 -- TABLES
 -- ============================================================
 
--- Registry of measured web properties. One row today (geserin.com); the
+-- Registry of measured web properties. One row today (indo-mover.com); the
 -- property_id FK on every other table avoids single-property assumptions later.
 CREATE TABLE IF NOT EXISTS seo_properties (
   id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  site_url     TEXT NOT NULL UNIQUE,          -- e.g. 'sc-domain:geserin.com'
+  site_url     TEXT NOT NULL UNIQUE,          -- e.g. 'sc-domain:indo-mover.com'
   display_name TEXT NOT NULL,
   is_active    BOOLEAN NOT NULL DEFAULT TRUE,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -122,7 +122,7 @@ CREATE POLICY "authenticated_select_seo_sync_runs"
 -- ============================================================
 
 INSERT INTO seo_properties (site_url, display_name)
-VALUES ('sc-domain:geserin.com', 'Geserin')
+VALUES ('sc-domain:indo-mover.com', 'Indo Mover')
 ON CONFLICT (site_url) DO NOTHING;
 
 INSERT INTO seo_target_keywords (property_id, keyword, target_page, priority)
@@ -136,5 +136,5 @@ CROSS JOIN (
     ('jasa pindah rumah',          '/jasa-pindah-rumah-semarang/',  2),
     ('jasa pindah',                '/',                             2)
 ) AS seed(keyword, target_page, priority)
-WHERE p.site_url = 'sc-domain:geserin.com'
+WHERE p.site_url = 'sc-domain:indo-mover.com'
 ON CONFLICT (property_id, keyword) DO NOTHING;

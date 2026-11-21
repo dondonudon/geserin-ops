@@ -1,4 +1,4 @@
--- Geserin Ops — Full Database Schema (consolidated from migrations 001–026)
+-- IM Ops — Full Database Schema (consolidated from migrations 001–026)
 -- Run on a fresh Supabase project to reproduce the complete schema.
 -- All statements are guarded (IF NOT EXISTS / OR REPLACE / ON CONFLICT) for idempotency.
 
@@ -598,7 +598,7 @@ BEGIN
     'doc_number',     p.proposal_number,
     'issued_at',      p.created_at,
     'signatory_name', COALESCE(v_prop_sig, ''),
-    'company_name',   COALESCE(v_company, 'Geserin Operations')
+    'company_name',   COALESCE(v_company, 'IM Operations')
   ) INTO v_result FROM proposals p WHERE p.verification_token = p_token;
   IF v_result IS NOT NULL THEN RETURN v_result; END IF;
 
@@ -607,7 +607,7 @@ BEGIN
     'doc_number',     i.invoice_number,
     'issued_at',      i.created_at,
     'signatory_name', COALESCE(v_inv_sig, ''),
-    'company_name',   COALESCE(v_company, 'Geserin Operations')
+    'company_name',   COALESCE(v_company, 'IM Operations')
   ) INTO v_result FROM invoices i WHERE i.verification_token = p_token;
   IF v_result IS NOT NULL THEN RETURN v_result; END IF;
 
@@ -616,7 +616,7 @@ BEGIN
     'doc_number',     j.job_number,
     'issued_at',      pay.paid_at,
     'signatory_name', COALESCE(v_inv_sig, ''),
-    'company_name',   COALESCE(v_company, 'Geserin Operations')
+    'company_name',   COALESCE(v_company, 'IM Operations')
   ) INTO v_result
   FROM payments pay
   JOIN jobs j ON j.id = pay.job_id

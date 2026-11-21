@@ -10,6 +10,13 @@ Agent-facing reference for this codebase. Read this before touching anything.
 
 **Geserin Ops** is a single-org internal ops platform for a moving/logistics company. It captures leads, runs them through estimation → proposal → job → invoice → payment. Every operator in the org uses a single Supabase project; there are no multi-tenant concerns. All routes are auth-gated (Google OAuth only).
 
+> ⚠️ **This deployment shares its Supabase project with IM Ops.** There is no
+> tenant column and every table's RLS policy is `USING (true)`, so both dashboards
+> see the same rows, users and settings — including the company identity and bank
+> account printed on PDFs. Read
+> [docs/fork-notes.md § Shared database](docs/fork-notes.md#shared-database) before
+> assuming any data here is brand-specific.
+
 ---
 
 ## Architecture

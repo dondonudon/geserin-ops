@@ -40,6 +40,30 @@ means *action*; green in a status pill only ever means *success*.
   fire-and-forget hand-off to this endpoint; see the `geserin` repo's
   `src/lib/lead-intake.ts`. Without a contact the WhatsApp flow is unchanged.
 
+## Shared database
+
+Geserin Ops points at the **same Supabase project as IM Ops**. That was a deliberate
+decision, so this section records what it actually implies rather than pretending the
+two deployments are isolated. Nothing below is a bug — it is the shape of a
+single-tenant schema serving two brands.
+
+| Area | Consequence |
+|---|---|
+| Row access | Every table's RLS policy is `FOR ALL TO authenticated USING (true)`. Any Google account that can sign into either dashboard reads and writes **all** rows. There is no per-brand access control. |
+| Auth users | Shared `auth.users`. One login works on both dashboards; there is no "Geserin staff only" boundary. |
+| Pipeline | `customers`, `leads`, `jobs`, `proposals`, `invoices` have **no brand column**. Both dashboards list the same book of business. |
+| Document identity | `system_settings` holds one value per key, so `company_name`, logo, tagline, signature, city and the **invoice bank account** are global. A proposal or invoice generated from Geserin Ops prints whichever identity is configured — there is only one. |
+| Public verification | `verify_document_by_token` (granted to `anon`) resolves the company name from that same global setting, so both brands' verification pages show one name. |
+| Numbering | Proposal/invoice/job numbers come from shared sequences and will interleave across brands. |
+| Growth › SEO | `seo_properties` supports many sites and the cron syncs all active ones. The dashboard used to pick the oldest regardless of deployment; it now honours `GSC_SITE_URL` (see `pickActiveProperty`). Set it per deployment. |
+| Google Calendar | `gcal_calendar_id` is a single global setting, so both brands push into one calendar. |
+| Pricing | Cost rates, margin tiers and buffers are global — correct if both brands share a cost structure, wrong if they don't. |
+
+If the two brands must keep separate books, the minimal change is a `brand` column on
+`leads` (with jobs/invoices inheriting through it) plus brand-scoped settings rows;
+that is **not implemented** and should be decided before the first Geserin job is
+entered, because retrofitting it means back-filling rows that were never tagged.
+
 ## Still needs a human
 
 - **Legal pages.** `src/app/privacy/page.tsx` and `src/app/terms/page.tsx` were
@@ -51,13 +75,18 @@ means *action*; green in a status pill only ever means *success*.
   renamed mechanically. They describe Indo Mover's GSC property, Ads account and
   marketing-site repo — treat their checklists as history, not as current state.
   Nothing in them has been re-verified against Geserin's accounts.
-- **GSC still says "verified".** `docs/seo-dashboard-plan.md` §16 was written
-  against Indo Mover's property. Geserin needs its own read-only service account
-  granted access to `sc-domain:geserin.com` before Growth › SEO will return data.
-- **Pricing defaults.** `system_settings` seeds Indo Mover's rates (crew day rate,
-  vehicle rates, margin tiers). Review them under Settings against Geserin's real
-  cost structure before quoting.
-- **Google Calendar + Maps.** Both need new service accounts / API keys bound to
-  the Geserin projects.
+- **Growth › SEO needs a Geserin property row.** The shared database currently has
+  only `sc-domain:indo-mover.com`. Add `sc-domain:geserin.com` to `seo_properties`,
+  grant the read-only service account access to it, and set `GSC_SITE_URL` on the
+  Geserin deployment — otherwise that dashboard falls back to the oldest property,
+  which is Indo Mover's.
+- **Pricing is shared, not seeded.** `system_settings` holds IM Ops' live rates
+  (crew day rate, vehicle rates, margin tiers). If Geserin's cost structure differs,
+  there is currently no way to keep both — see [Shared database](#shared-database).
+- **Google Calendar is a single calendar.** `gcal_calendar_id` is global, so both
+  brands' surveys and jobs land in the same calendar. Splitting it needs the same
+  brand-scoping work as pricing.
+- **Maps** needs a new API key bound to a Geserin Cloud project
+  (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`), independent of the database.
 - **`CLAUDE.md`** — the agent handover was rebranded, but its sections on
   deployment topology and integrations still describe the Indo Mover setup.
