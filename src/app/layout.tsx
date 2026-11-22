@@ -25,10 +25,9 @@ export const metadata: Metadata = {
 	title: "Geserin Operations",
 	description: "Operational platform for moving and logistics coordination",
 	manifest: "/manifest.json",
-	icons: {
-		icon: "/favicon.png",
-		apple: "/apple-touch-icon.png",
-	},
+	// Favicon and apple-touch icon come from the file conventions:
+	// src/app/icon.svg and src/app/apple-icon.png. Do not add an explicit
+	// `icons` override here — it shadows them.
 	appleWebApp: {
 		capable: true,
 		title: "Geserin Operations",
