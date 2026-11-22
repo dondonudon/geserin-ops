@@ -129,5 +129,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-	matcher: ["/((?!_next/static|_next/image|favicon.ico|manifest.json|icons).*)"],
+	// Icon and manifest routes are excluded here rather than allow-listed in the
+	// auth gate: browsers request them on the public login page, without a
+	// session, and must not be redirected to HTML.
+	matcher: [
+		"/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.json|icons).*)",
+	],
 };
