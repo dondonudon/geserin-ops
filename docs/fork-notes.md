@@ -81,11 +81,21 @@ while both brands shared a pipeline carry no tag to back-fill from.
   renamed mechanically. They describe Indo Mover's GSC property, Ads account and
   marketing-site repo — treat their checklists as history, not as current state.
   Nothing in them has been re-verified against Geserin's accounts.
-- **Growth › SEO needs a Geserin property row.** The shared database currently has
-  only `sc-domain:indo-mover.com`. Add `sc-domain:geserin.com` to `seo_properties`,
-  grant the read-only service account access to it, and set `GSC_SITE_URL` on the
-  Geserin deployment — otherwise that dashboard falls back to the oldest property,
-  which is Indo Mover's.
+- **Growth › SEO property switch — done 2026-11-22.** `sc-domain:geserin.com` is
+  the active property (row `a61dbfa7`), `sc-domain:indo-mover.com` is inactive, the
+  five Semarang target keywords were copied across, and `GSC_SITE_URL` is set on
+  the Geserin deployment. The 3,107 historical `seo_query_daily` rows stay attached
+  to the inactive Indo Mover property — nothing was moved or deleted.
+  Still outstanding: paste `GSC_SERVICE_ACCOUNT_KEY` into this deployment and add
+  `gsc-869@indo-mover.iam.gserviceaccount.com` as a **user inside Search Console**
+  (read-only is enough) on the new property. Until then the SEO page renders empty
+  and the nightly cron records a failed run.
+- **Two crons now sync the same property.** Both deployments call
+  `runScheduledSync`, which enumerates *all active* properties; with Indo Mover
+  inactive, the old im-ops cron now targets the Geserin property too. The sync has a
+  conflict guard so the second one records `skipped` rather than double-writing, but
+  it is still redundant work — remove im-ops' cron (or its `CRON_SECRET`) at
+  decommission.
 - **Document identity is a single setting, and it moves once.** Every PDF prints
   `company_name`, `company_logo_url`, the signature block, `company_city` and
   `invoice_bank_account_number`. During the cutover these change from Indo Mover to

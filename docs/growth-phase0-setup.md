@@ -6,8 +6,17 @@
 
 > **Progress so far — inherited, not re-verified.** Everything below was true for
 > Indo Mover's Google accounts. Treat it as a list of *steps that exist*, not as
-> Geserin's current state: Geserin needs its own Cloud project, service accounts,
-> Ads account and Search Console property before any of it applies.
+> Geserin's current state.
+>
+> **What is reused vs. what is new.** Because Geserin succeeds Indo Mover on the
+> same database (see `docs/fork-notes.md`), the Google *credentials* are reused
+> rather than re-created — there is no new Cloud project and no new service
+> account. What is genuinely new is where those credentials are *granted*:
+> a `sc-domain:geserin.com` Search Console property and a GA4 property for
+> geserin.com. Concretely, the one live service account
+> (`gsc-869@indo-mover.iam.gserviceaccount.com`, named for the old brand) is
+> pasted verbatim into this deployment's `GSC_SERVICE_ACCOUNT_KEY`, and is then
+> added as a **user inside Search Console and GA4** — not a new key.
 > - ⬜ Google Ads developer token — apply for Basic access on Geserin's Ads account
 > - ⬜ OAuth brand (app name, logo, homepage `dashboard.geserin.com`, privacy
 >   policy) configured
@@ -21,8 +30,13 @@
 ## A. GA4 service account access — 5 min → unblocks PR 2 (GA4 sync)
 
 1. Open the project's `.env.local` and copy the `"client_email"` value from
-   `GSC_SERVICE_ACCOUNT_KEY` (looks like
-   `geserin-dashboard-search-console@geserin.iam.gserviceaccount.com`).
+   `GSC_SERVICE_ACCOUNT_KEY`. This deployment reuses the inherited account, so
+   it is still named for the old brand —
+   `gsc-869@indo-mover.iam.gserviceaccount.com`. That name is expected: the
+   Cloud project it lives in does not matter to Google's APIs, only the grant
+   on the property does. (Do not invent a `@geserin.iam.gserviceaccount.com`
+   address — that account does not exist and the Add-user dialog will reject
+   it.)
 2. [analytics.google.com](https://analytics.google.com) → select the GA4
    property for geserin.com.
 3. **Admin** (gear, bottom-left) → Property → **Property Access Management**.
