@@ -129,10 +129,10 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-	// Icon and manifest routes are excluded here rather than allow-listed in the
-	// auth gate: browsers request them on the public login page, without a
-	// session, and must not be redirected to HTML.
+	// Static assets are excluded here rather than allow-listed in the auth gate:
+	// browsers (and Vercel itself, which reads /favicon.png to derive the project
+	// icon) request them without a session and must not be redirected to HTML.
 	matcher: [
-		"/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.json|icons).*)",
+		"/((?!_next/static|_next/image|_next/media|manifest\\.json|.*\\.(?:svg|png|ico|webp|jpg|jpeg|gif|txt|xml)$).*)",
 	],
 };
