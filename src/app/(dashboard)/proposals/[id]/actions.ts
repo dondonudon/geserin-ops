@@ -4,13 +4,21 @@ import type { ProposalCustomFields } from "@/lib/proposalCustomFields";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 
-const ALLOWED_KEYS = new Set<string>(["price_suffix", "custom_conditions", "override_services"]);
+const ALLOWED_KEYS = new Set<string>([
+	"price_suffix",
+	"custom_conditions",
+	"override_services",
+	"include_bank_details",
+]);
+/** Keys whose value is a flag rather than free text. */
+const BOOLEAN_KEYS = new Set<string>(["include_bank_details"]);
 
 function isValidCustomFields(fields: unknown): fields is ProposalCustomFields {
 	if (!fields || typeof fields !== "object" || Array.isArray(fields)) return false;
 	for (const [k, v] of Object.entries(fields)) {
 		if (!ALLOWED_KEYS.has(k)) return false;
-		if (v !== undefined && typeof v !== "string") return false;
+		if (v === undefined) continue;
+		if (BOOLEAN_KEYS.has(k) ? typeof v !== "boolean" : typeof v !== "string") return false;
 	}
 	return true;
 }

@@ -5,10 +5,28 @@ import { useState } from "react";
 import { getPdfAssets } from "@/app/actions/getPdfAssets";
 import { Button } from "@/components/ui";
 import { renderPdfToFit } from "@/lib/pdfFit";
+import { hasBankDetails } from "@/lib/pdfSettings";
+import { wantsBankDetailsPage } from "@/lib/proposalCustomFields";
 import type { ProposalPDFProps } from "./ProposalPDF";
 
 function buildProposalFilename(proposalNumber: string) {
 	return `Proposal_${proposalNumber.replace(/\//g, "-")}.pdf`;
+}
+
+/**
+ * How many pages this proposal is meant to have. The bank-details attachment is a
+ * real second page, so the fit loop must budget for it — otherwise it would shrink
+ * a correctly-sized two-pager down to the smallest scale every time.
+ */
+function expectedProposalPages(pdfProps: {
+	bank?: ProposalPDFProps["bank"];
+	customFields?: ProposalPDFProps["customFields"];
+}): number {
+	const showsBankPage =
+		pdfProps.customFields !== undefined &&
+		wantsBankDetailsPage(pdfProps.customFields) &&
+		hasBankDetails(pdfProps.bank);
+	return showsBankPage ? 2 : 1;
 }
 
 export function ProposalPDFDownloadButton({
@@ -43,8 +61,9 @@ export function ProposalPDFDownloadButton({
 				company: { ...pdfProps.company, logo: logoDataUrl },
 				template: { ...pdfProps.template, verificationQrUrl, verificationUrl },
 			};
-			const blob = await renderPdfToFit((scale) =>
-				pdf(<ProposalPDF {...fullProps} fitScale={scale} />).toBlob(),
+			const blob = await renderPdfToFit(
+				(scale) => pdf(<ProposalPDF {...fullProps} fitScale={scale} />).toBlob(),
+				{ maxPages: expectedProposalPages(fullProps) },
 			);
 			const url = URL.createObjectURL(blob);
 			const a = document.createElement("a");

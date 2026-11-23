@@ -175,6 +175,11 @@ export function buildBankDetails(map: Record<string, string>): BankDetails {
 	};
 }
 
+/** True when at least one bank field is configured for payment instructions. */
+export function hasBankDetails(bank?: BankDetails | null): boolean {
+	return Boolean(bank && (bank.bankName || bank.bankAccountNumber || bank.bankAccountHolder));
+}
+
 /** Build invoice template settings from the raw key→value map. */
 export function buildInvoiceTemplateSettings(map: Record<string, string>): InvoiceTemplateSettings {
 	return {

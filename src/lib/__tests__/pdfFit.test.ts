@@ -49,4 +49,20 @@ describe("renderPdfToFit", () => {
 		expect(makeBlob).toHaveBeenLastCalledWith(FIT_SCALES[FIT_SCALES.length - 1]);
 		expect(await countPdfPages(result)).toBe(2);
 	});
+
+	it("keeps scale 1 when the document is meant to be two pages", async () => {
+		// e.g. a proposal with the bank-details attachment page.
+		const makeBlob = vi.fn(async () => fakePdfBlob(2));
+		await renderPdfToFit(makeBlob, { maxPages: 2 });
+		expect(makeBlob).toHaveBeenCalledTimes(1);
+		expect(makeBlob).toHaveBeenCalledWith(1);
+	});
+
+	it("still compacts when a two-page document overshoots its budget", async () => {
+		// 3 pages until the content shrinks to the intended 2 at scale 0.9.
+		const makeBlob = vi.fn(async (scale: number) => fakePdfBlob(scale <= 0.9 ? 2 : 3));
+		await renderPdfToFit(makeBlob, { maxPages: 2 });
+		expect(makeBlob).toHaveBeenCalledTimes(3);
+		expect(makeBlob).toHaveBeenLastCalledWith(0.9);
+	});
 });

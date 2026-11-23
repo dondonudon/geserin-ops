@@ -1,9 +1,10 @@
 "use client";
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { Fragment } from "react";
-import { CompanyHeader, DocFooter, type PdfBank, SignatureSeal } from "@/components/pdf/PdfChrome";
+import { CompanyHeader, DocFooter, SignatureSeal } from "@/components/pdf/PdfChrome";
 import { PDF_COLOR, PDF_PAGE_PAD, registerPdfFonts } from "@/lib/pdf/theme";
-import type { ProposalCustomFields } from "@/lib/proposalCustomFields";
+import type { BankDetails } from "@/lib/pdfSettings";
+import { type ProposalCustomFields, wantsBankDetailsPage } from "@/lib/proposalCustomFields";
 import {
 	formatCustomerName,
 	formatIndonesianDate,
@@ -83,6 +84,33 @@ function makeStyles(s: number) {
 			marginTop: 2 * s,
 			marginBottom: 4 * s,
 		},
+		// ── Bank details attachment page ────────────────────────────────────────
+		// A page of its own so the letter stays a letter. Corporate AP teams copy
+		// these three fields one at a time, hence labelled rows rather than prose.
+		bankTitle: {
+			fontSize: 16 * s,
+			fontWeight: 700,
+			color: PDF_COLOR.ink,
+			letterSpacing: 0.2,
+			marginTop: 20 * s,
+		},
+		bankSubtitle: {
+			fontSize: 9 * s,
+			color: PDF_COLOR.inkMuted,
+			marginTop: 3 * s,
+			marginBottom: 16 * s,
+		},
+		bankCard: {
+			backgroundColor: PDF_COLOR.surfaceSunken,
+			borderLeftWidth: 3,
+			borderLeftColor: PDF_COLOR.brand,
+			borderRadius: 5,
+			paddingVertical: 13 * s,
+			paddingHorizontal: 16 * s,
+		},
+		bankRow: { flexDirection: "row", marginBottom: 3 * s },
+		bankKey: { width: 104, fontSize: 9.5 * s, color: PDF_COLOR.inkMuted },
+		bankVal: { flex: 1, fontSize: 10.5 * s, fontWeight: 600, color: PDF_COLOR.ink },
 	});
 }
 
@@ -125,8 +153,11 @@ export interface ProposalPDFProps {
 		verificationQrUrl: string;
 		verificationUrl: string;
 	};
-	/** Payment details printed in the header (corporate recipients ask for them up front). */
-	bank?: PdfBank;
+	/**
+	 * Bank account for the optional payment-details attachment page. Only printed
+	 * when the proposal opts in via `customFields.include_bank_details`.
+	 */
+	bank?: BankDetails;
 	customFields?: ProposalCustomFields;
 	/** Fit-to-one-page scale (1 = default). Set by the download button's fit loop. */
 	fitScale?: number;
@@ -167,10 +198,19 @@ export function ProposalPDF({
 				.filter(Boolean)
 		: template.includedServices;
 
+	// The attachment page is opt-in per proposal, and only makes sense when there
+	// is something to print.
+	const bankRows = [
+		{ key: "Bank", value: bank?.bankName ?? "" },
+		{ key: "No. Rekening", value: bank?.bankAccountNumber ?? "" },
+		{ key: "Atas Nama", value: bank?.bankAccountHolder ?? "" },
+	].filter((row) => row.value);
+	const showBankPage = wantsBankDetailsPage(customFields) && bankRows.length > 0;
+
 	return (
 		<Document title={`Proposal ${proposal.proposal_number}`} author={company.name}>
 			<Page size="A4" style={styles.page}>
-				<CompanyHeader company={company} bank={bank} scale={fitScale} />
+				<CompanyHeader company={company} scale={fitScale} />
 
 				{/* Date */}
 				<Text style={styles.date}>{displayDate}</Text>
@@ -322,6 +362,36 @@ export function ProposalPDF({
 					scale={fitScale}
 				/>
 			</Page>
+
+			{/* Optional payment-details attachment — header + footer chrome, one card of bank rows. */}
+			{showBankPage ? (
+				<Page size="A4" style={styles.page}>
+					<CompanyHeader company={company} scale={fitScale} />
+
+					<Text style={styles.bankTitle}>Informasi Pembayaran</Text>
+					<Text style={styles.bankSubtitle}>
+						Penawaran {proposal.proposal_number}
+						{customer.type === "corporate" && customer.company_name
+							? ` untuk ${customer.company_name}`
+							: ""}
+					</Text>
+
+					<View style={styles.bankCard}>
+						{bankRows.map((row) => (
+							<View key={row.key} style={styles.bankRow}>
+								<Text style={styles.bankKey}>{row.key}</Text>
+								<Text style={styles.bankVal}>{row.value}</Text>
+							</View>
+						))}
+					</View>
+
+					<DocFooter
+						docNumber={proposal.proposal_number}
+						website={company.website}
+						scale={fitScale}
+					/>
+				</Page>
+			) : null}
 		</Document>
 	);
 }
