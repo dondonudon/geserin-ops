@@ -103,7 +103,7 @@ These are enforced at the DB level and in app logic:
 1. **Lead status mirrors reality.** `converted` ⟺ a job exists; `proposal_sent` ⟺ at least one non-terminal proposal.
 2. **Proposals lock on approval.** `final_price`, `proposal_number`, and the estimation snapshot become immutable once `status = 'approved'`.
 3. **Job base revenue locked at conversion.** `jobs.base_revenue` is copied from `proposal.final_price` at job creation and never touched again. `jobs.revenue` is derived by a BEFORE trigger: `base_revenue + Σ job_adjustments.amount` (signed — charges positive, discounts negative). Write `base_revenue`; read `revenue` for totals.
-4. **One active master invoice per job.** Enforced by a partial unique index on `invoices(job_id) WHERE parent_invoice_id IS NULL AND status <> 'cancelled'`. A job may have one master (grand total) plus N children (termin — DP, Pelunasan, …). Children carry `parent_invoice_id = master.id`. Payments attach to **leaf** invoices only (children when any exist, else the master itself). Master `paid_amount` is derived by trigger rollup — never paid directly. Views and AR functions must use leaf-only filters to avoid double-counting master + children; the `invoice_outstanding` view and `get_invoice_status_breakdown()` / `get_ar_totals()` RPCs already do this.
+4. **One active master invoice per job.** Enforced by a partial unique index on `invoices(job_id) WHERE parent_invoice_id IS NULL AND status <> 'cancelled'`. A job may have one master (grand total) plus N children (termin — DP, Pelunasan, …). Children carry `parent_invoice_id = master.id`. Payments attach to **leaf** invoices only (children when any exist, else the master itself). Master `paid_amount` is derived by trigger rollup — never paid directly. A master that has live children is a **container**: its `total_amount` is derived from `jobs.revenue` (migration `017`), so a job adjustment never leaves it stale, and Σ live termins must never exceed it (under-allocation is legal — an unsplit or partially billed split is a normal resting state). Views and AR functions must use leaf-only filters to avoid double-counting master + children; the `invoice_outstanding` view and `get_invoice_status_breakdown()` / `get_ar_totals()` RPCs already do this.
 
 5. **One job per proposal.** `jobs.proposal_id` has a unique constraint.
 6. **Estimations store a `settings_snapshot`.** The JSONB snapshot captures `system_settings` at estimation time so historical pricing stays explainable.
@@ -436,6 +436,33 @@ Images resized client-side to ≤1600px before upload via `resizeImage` from `li
 ---
 
 ## Active development context (as of 2026-08)
+
+- **Invoice integrity guards** (migration `017` + UI): closes the two drift classes found
+  in production. (a) **Payment mis-targeting** — the job-level recorder defaulted to
+  `leaves[0]`, i.e. the oldest termin, which is usually the settled DP; a final payment
+  recorded without touching the "Apply to" picker over-applied the DP and left the
+  Pelunasan looking unpaid. Fixed in the UI by `payableLeaves()` (`src/lib/invoices.ts`):
+  while any leaf owes money, settled leaves are not offered (when nothing owes they stay
+  selectable, so a late/rounding payment still has a home); the amount field now prefills
+  the **selected termin's** remainder instead of 30% of the job total, and the target
+  defaults to the earliest due. (b) **Container total drift** — a job adjustment changes
+  `jobs.revenue` without touching invoices, so a split master's grand total went stale
+  (`InvoiceTotalEditor` now shows a "sync to revenue" action instead of a free edit when
+  the master has live children; standalone invoices keep the pencil). Migration `017`
+  adds the DB layer: Invariant-A payment guard (extended `assert_payment_on_leaf_invoice`,
+  refunds exempt), Invariant-B over-allocation guard on termin writes (under-allocation
+  stays legal, and it deliberately does not fire on `status` writes so `recompute_invoice_paid`
+  can never be blocked by a legitimate master<termins resting state), `sync_split_master_total()`
+  + an `AFTER UPDATE ON jobs` trigger (no column list — `jobs.revenue` is written by two
+  different paths), `payment_reassigned` audit rows in `job_timeline`, and the
+  `invoice_integrity_issues` view (invariants A+B only — it is deliberately silent about
+  jobs without invoices, unsplit invoices, ratios, and under-allocation). Both termin
+  panels now exclude **cancelled** children from the sum check and the "remaining"
+  prefill (they used to understate the next termin's balance after a cancel/re-issue).
+  **Apply migration `017` to Supabase before deploying**, and only after existing drift is
+  cleaned — the over-allocation guard is a hard error. Known asymmetry left alone:
+  `assert_payment_on_leaf_invoice` counts cancelled children when deciding "has children",
+  so a master whose termins were all cancelled is still not payable.
 
 - **Configurable expense grace period** (migration `015`): `expense_grace_days` added to `system_settings` (default 7). `is_job_expenses_locked()` now honours a grace window — expenses remain editable for N days after full payment before locking. Surfaced in `ExpensePanel` via a `graceDays` prop passed from `expenses/page.tsx`; the grace-window banner uses ICU plural in English (`{days, plural, one {# day} other {# days}}`). **Apply migration `015` to Supabase before deploying.**
 

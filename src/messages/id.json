@@ -104,7 +104,12 @@
 			"review": "Tinjau",
 			"send": "Kirim",
 			"collect": "Tagih",
-			"fix": "Perbaiki"
+			"fix": "Perbaiki",
+			"integrityOverpaid": "Termin kelebihan bayar",
+			"integrityOverAllocation": "Total termin melebihi master",
+			"integrityStaleStatus": "Status faktur tidak sinkron",
+			"integrityMismatch": "Pembayaran di faktur job lain",
+			"integrityGeneric": "Data faktur perlu ditinjau"
 		},
 		"kpi": {
 			"activeJobs": "Pekerjaan aktif bulan ini",
@@ -899,7 +904,8 @@
 			"downloadInvoicePdf": "Unduh PDF Faktur",
 			"backToList": "Tagihan",
 			"terminBreakdown": "Rincian termin",
-			"belowPaid": "Jumlah tidak boleh di bawah yang sudah dibayar ({paid})."
+			"belowPaid": "Jumlah tidak boleh di bawah yang sudah dibayar ({paid}).",
+			"syncToRevenue": "Sinkronkan ke {revenue}"
 		},
 		"estimation": {
 			"newTitle": "Estimasi Baru",
@@ -1177,6 +1183,7 @@
 			"applyTo": "Terapkan ke",
 			"jobLevel": "Tingkat pekerjaan (tanpa faktur)",
 			"appliesTo": "Diterapkan ke: {target}",
+			"terminRemaining": "Sisa pada termin ini: {amount}",
 			"attachExisting": "Lampirkan pembayaran",
 			"attach": "Lampirkan"
 		},

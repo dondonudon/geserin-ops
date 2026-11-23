@@ -53,8 +53,12 @@ export function JobInvoicesPanel({
 
 	const master = invoices.find((i) => i.parent_invoice_id === null && i.status !== "cancelled");
 	const children = master ? invoices.filter((i) => i.parent_invoice_id === master.id) : [];
+	// Cancelled termins still list (with their badge) but allocate nothing: they must
+	// be out of both the sum check and the "remaining" prefill, or a cancel/re-issue
+	// cycle understates the balance of the next termin.
+	const liveChildren = children.filter((c) => c.status !== "cancelled");
 	const sum = splitSumStatus(
-		children.map((c) => c.total_amount),
+		liveChildren.map((c) => c.total_amount),
 		master?.total_amount ?? 0,
 	);
 
@@ -111,13 +115,13 @@ export function JobInvoicesPanel({
 	 */
 	function openTerminForm() {
 		const total = master?.total_amount ?? 0;
-		const alreadySplit = children.reduce((s, c) => s + c.total_amount, 0);
+		const alreadySplit = liveChildren.reduce((s, c) => s + c.total_amount, 0);
 		const outstanding = Math.max(total - alreadySplit, 0);
 		// Client component: browser runs in Jakarta time, so local date is correct.
 		const due = new Date();
 		due.setDate(due.getDate() + dueDays);
 		const dueDate = due.toLocaleDateString("en-CA");
-		if (children.length === 0) {
+		if (liveChildren.length === 0) {
 			setForm({ amount: String(Math.round(total * 0.3)), label: "DP", due_date: dueDate });
 		} else {
 			setForm({ amount: String(outstanding), label: "Pelunasan", due_date: dueDate });
@@ -180,10 +184,10 @@ export function JobInvoicesPanel({
 					)}
 
 					{/* Split-sum warning */}
-					{children.length > 0 && sum !== "ok" && (
+					{liveChildren.length > 0 && sum !== "ok" && (
 						<Badge tone="pending">
 							{t("sumWarning", {
-								sum: formatShort(children.reduce((s, c) => s + c.total_amount, 0)),
+								sum: formatShort(liveChildren.reduce((s, c) => s + c.total_amount, 0)),
 								total: formatShort(master.total_amount),
 							})}
 						</Badge>

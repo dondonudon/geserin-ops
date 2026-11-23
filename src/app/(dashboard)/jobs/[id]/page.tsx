@@ -13,7 +13,7 @@ import { AddressLink } from "@/components/shared/AddressLink";
 import { BackLink } from "@/components/shared/BackLink";
 import { GCalRetryButton } from "@/components/shared/GCalRetryButton";
 import { Badge, buttonStyles, Card, CardHeader, PageHeader, toneFor } from "@/components/ui";
-import { billableLeaves } from "@/lib/invoices";
+import { billableLeaves, payableLeaves } from "@/lib/invoices";
 import { groupLeadAddresses, type LeadAddressRow } from "@/lib/leadAddresses";
 import { buildCompanySettings, buildInvoiceTemplateSettings } from "@/lib/pdfSettings";
 import { createClient } from "@/lib/supabase/server";
@@ -191,16 +191,22 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 	// never a master that already has children (payments must land on a leaf).
 	// Issued leaves still owed on — drives the adjustment guard (editing a termin
 	// is the right way to bill a post-issue change, not a job-level adjustment).
-	const openInvoiceCount = billableLeaves(invoiceList).filter(
-		(i) => i.status !== "cancelled" && i.status !== "paid",
-	).length;
-	const leafInvoices = billableLeaves(invoiceList)
-		.filter((i) => i.status !== "cancelled")
+	const liveLeaves = billableLeaves(invoiceList).filter((i) => i.status !== "cancelled");
+	const openInvoiceCount = liveLeaves.filter((i) => i.status !== "paid").length;
+	// Invariant A (see payableLeaves): while a termin still owes, a settled termin
+	// must not be offered as the payment target.
+	const leafInvoices = payableLeaves(liveLeaves)
+		// Earliest due first: the termin that has been owed longest is the sensible
+		// default target. The query already ordered by created_at, so ties keep
+		// creation order.
+		.sort((a, b) => (a.due_date ?? "9999-12-31").localeCompare(b.due_date ?? "9999-12-31"))
 		.map((i) => ({
 			id: i.id,
 			invoice_number: i.invoice_number,
 			label: i.label,
 			total_amount: i.total_amount,
+			paid_amount: i.paid_amount,
+			due_date: i.due_date,
 		}));
 
 	return (

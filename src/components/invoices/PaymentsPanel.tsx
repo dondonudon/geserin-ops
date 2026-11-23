@@ -25,6 +25,10 @@ export type LeafInvoice = {
 	invoice_number: string;
 	label: string | null;
 	total_amount: number;
+	/** Already collected on this termin — drives the amount prefill. */
+	paid_amount: number;
+	/** Caller-ordered (earliest due first); the first entry is the default target. */
+	due_date?: string | null;
 };
 
 const PAYMENT_TYPES = ["down_payment", "partial", "final", "refund"];
@@ -87,21 +91,13 @@ export function PaymentsPanel({
 	const [payments, setPayments] = useState(initial);
 	const [showForm, setShowForm] = useState(false);
 	const leaves = leafInvoices ?? [];
-	// Smart target: fixed invoiceId wins; else auto-select the sole leaf; else the
-	// first leaf when a picker is shown; else "" = job-level (invoice_id NULL).
+	// Smart target: fixed invoiceId wins; else the first leaf the caller offered.
+	// The job page orders them by due date and drops settled leaves while another
+	// termin still owes (Invariant A), so its first entry is the right default.
 	const initialTarget = invoiceId ?? (leaves.length >= 1 ? leaves[0].id : "");
 	const [targetId, setTargetId] = useState<string>(initialTarget);
 	const showPicker = !invoiceId && leaves.length >= 2;
 	const soleLeaf = !invoiceId && leaves.length === 1 ? leaves[0] : null;
-	const [form, setForm] = useState({
-		payment_type: "down_payment",
-		method: "transfer",
-		amount: String(Math.round(totalAmount * 0.3)),
-		paid_at: todayISO(),
-		notes: "",
-	});
-	const [saving, setSaving] = useState(false);
-	const [error, setError] = useState<string | null>(null);
 
 	const totalPaid = payments.reduce(
 		(s, p) => s + (p.payment_type === "refund" ? -p.amount : p.amount),
@@ -109,6 +105,23 @@ export function PaymentsPanel({
 	);
 	const outstanding = totalAmount - totalPaid;
 	const isFullyPaid = outstanding <= 0;
+
+	// Amount defaults to what the targeted termin still owes, so splits that are
+	// not 30/70 — or a termin that is already partially paid — prefill correctly.
+	const targetLeaf = leaves.find((l) => l.id === targetId) ?? null;
+	const targetRemaining = targetLeaf
+		? Math.max(targetLeaf.total_amount - targetLeaf.paid_amount, 0)
+		: null;
+
+	const [form, setForm] = useState({
+		payment_type: "down_payment",
+		method: "transfer",
+		amount: defaultAmountForType("down_payment", totalAmount, outstanding, targetRemaining),
+		paid_at: todayISO(),
+		notes: "",
+	});
+	const [saving, setSaving] = useState(false);
+	const [error, setError] = useState<string | null>(null);
 
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();
@@ -143,7 +156,7 @@ export function PaymentsPanel({
 			setForm({
 				payment_type: "down_payment",
 				method: "transfer",
-				amount: String(Math.round(totalAmount * 0.3)),
+				amount: defaultAmountForType("down_payment", totalAmount, outstanding, targetRemaining),
 				paid_at: todayISO(),
 				notes: "",
 			});
@@ -205,7 +218,29 @@ export function PaymentsPanel({
 					{/* Smart target: picker for 2+ leaves, read-only line for the sole leaf */}
 					{showPicker && (
 						<Field label={tPanel("applyTo")} htmlFor="pt-target">
-							<Select id="pt-target" value={targetId} onChange={(e) => setTargetId(e.target.value)}>
+							<Select
+								id="pt-target"
+								value={targetId}
+								onChange={(e) => {
+									const next = e.target.value;
+									setTargetId(next);
+									const leaf = leaves.find((l) => l.id === next) ?? null;
+									const nextRemaining = leaf
+										? Math.max(leaf.total_amount - leaf.paid_amount, 0)
+										: null;
+									// Re-prefill from the newly chosen termin: the amount is a
+									// property of the termin, not of the job total.
+									setForm((p) => ({
+										...p,
+										amount: defaultAmountForType(
+											p.payment_type,
+											totalAmount,
+											outstanding,
+											nextRemaining,
+										),
+									}));
+								}}
+							>
 								{leaves.map((l) => (
 									<option key={l.id} value={l.id}>
 										{l.label ? `${l.label} — ${l.invoice_number}` : l.invoice_number}
@@ -224,6 +259,11 @@ export function PaymentsPanel({
 							})}
 						</p>
 					)}
+					{targetRemaining != null && (
+						<p className="text-xs text-ink-muted">
+							{tPanel("terminRemaining", { amount: formatRupiah(targetRemaining) })}
+						</p>
+					)}
 					<div className="grid grid-cols-2 gap-3">
 						<Field label={tForm("type")} htmlFor="pt-type">
 							<Select
@@ -234,7 +274,7 @@ export function PaymentsPanel({
 									setForm((p) => ({
 										...p,
 										payment_type: t,
-										amount: defaultAmountForType(t, totalAmount, outstanding),
+										amount: defaultAmountForType(t, totalAmount, outstanding, targetRemaining),
 									}));
 								}}
 							>
@@ -364,8 +404,20 @@ function todayISO() {
 	return new Date().toLocaleDateString("en-CA");
 }
 
-function defaultAmountForType(type: string, total: number, outstanding: number): string {
+/**
+ * Prefill for the amount field. A targeted termin owns the default: it is what
+ * that termin still owes, whatever the split ratio or partial payments. With no
+ * termin target we fall back to the job-level conventions (30% DP / full
+ * outstanding) — the pre-invoice DP path. Refunds and partials start blank.
+ */
+function defaultAmountForType(
+	type: string,
+	total: number,
+	outstanding: number,
+	targetRemaining: number | null = null,
+): string {
+	if (type === "refund" || type === "partial") return "";
+	if (targetRemaining != null) return String(targetRemaining);
 	if (type === "down_payment") return String(Math.round(total * 0.3));
-	if (type === "final") return String(Math.max(0, outstanding));
-	return "";
+	return String(Math.max(0, outstanding));
 }
