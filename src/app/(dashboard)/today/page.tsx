@@ -28,6 +28,7 @@ import {
 	toneFor,
 } from "@/components/ui";
 import { type LeadAddressRow, routePoints } from "@/lib/leadAddresses";
+import { summarizeProfit } from "@/lib/profit";
 import { createClient } from "@/lib/supabase/server";
 import { deriveJobStatus, formatDate, formatRupiah } from "@/lib/utils";
 
@@ -414,23 +415,30 @@ async function MoneyCardSection() {
 	const supabase = await createClient();
 	const monthStart = startOfMonth();
 	const monthEnd = startOfNextMonth();
+	const todayStr = todayISO();
 
 	const [
 		{ data: monthJobs },
-		{ data: monthlyExp },
+		{ data: operationalExp },
 		{ data: revenueTargetRow },
 		{ data: defaultTargetRow },
 	] = await Promise.all([
 		supabase
 			.from("jobs")
-			.select("revenue, move_date")
+			.select("id, revenue, move_date")
 			// Cancelled jobs keep their revenue value; exclude them from the KPI.
 			.neq("status", "cancelled")
 			.gte("move_date", monthStart)
 			.lt("move_date", monthEnd),
+		// Only OPERATIONAL overhead buckets by incurred_at — it has no job to accrue
+		// to. Job expenses accrue to their job's move_date month (via
+		// job_profit_summary), which is why this is no longer "every expense logged
+		// this month": an expense logged 1 Feb against a 31 Jan move belongs to Jan.
+		// See src/lib/profit.ts — the shared basis for /today, /money and /reports.
 		supabase
 			.from("expenses")
 			.select("amount")
+			.eq("expense_type", "operational")
 			.gte("incurred_at", monthStart)
 			.lt("incurred_at", monthEnd),
 		supabase
@@ -446,13 +454,28 @@ async function MoneyCardSection() {
 			.maybeSingle(),
 	]);
 
-	const todayStr = todayISO();
-	const monthRevenue = (monthJobs ?? []).reduce((s, j) => s + (j.revenue ?? 0), 0);
-	const monthExpenses = (monthlyExp ?? []).reduce((s, i) => s + (i.amount ?? 0), 0);
-	const completedRevenue = (monthJobs ?? [])
+	// Job cost is accrued per job, and only for jobs that have already moved —
+	// the same basis /reports uses for its headline profit.
+	const completedJobIds = (monthJobs ?? [])
 		.filter((j) => (j.move_date ?? "") <= todayStr)
-		.reduce((s, j) => s + (j.revenue ?? 0), 0);
-	const net = completedRevenue - monthExpenses;
+		.map((j) => j.id);
+	const { data: profitRows } =
+		completedJobIds.length > 0
+			? await supabase
+					.from("job_profit_summary")
+					.select("job_id, job_number, revenue, actual_spend, current_profit")
+					.in("job_id", completedJobIds)
+			: { data: [] };
+
+	const operationalTotal = (operationalExp ?? []).reduce((s, e) => s + (e.amount ?? 0), 0);
+	const summary = summarizeProfit(profitRows ?? [], operationalTotal);
+
+	const monthRevenue = (monthJobs ?? []).reduce((s, j) => s + (j.revenue ?? 0), 0);
+	// Expenses = job cost of this month's completed jobs + this month's overhead, and
+	// net = operating profit, so the card reconciles with /reports instead of mixing
+	// a move_date revenue with an incurred_at cost base.
+	const monthExpenses = summary.totalCost;
+	const net = summary.operatingProfit;
 	const revenueTarget =
 		revenueTargetRow?.target_amount ??
 		(defaultTargetRow?.value ? Number(defaultTargetRow.value) : 50_000_000);
