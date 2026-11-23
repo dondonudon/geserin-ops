@@ -54,7 +54,7 @@ export function MonthPicker({ value }: { value: string }) {
 
 	return (
 		<div
-			className={`flex items-center gap-1 transition-opacity ${isPending ? "opacity-50 pointer-events-none" : ""}`}
+			className={`flex items-center gap-1 transition-opacity print:hidden ${isPending ? "opacity-50 pointer-events-none" : ""}`}
 		>
 			<button
 				type="button"

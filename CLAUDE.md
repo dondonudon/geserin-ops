@@ -135,6 +135,8 @@ These are enforced at the DB level and in app logic:
 | `src/lib/constants.ts` | `PAGE_SIZE` (10), `CUSTOMER_PREFIX_OPTIONS` |
 | `src/lib/month.ts` | `parseMonth(raw?)` — falls back to Jakarta month; `monthRange(ym)` — half-open `[start, end)`; `formatMonthLabel(ym, locale)` — used by `/money`, `/expenses`, `/reports` |
 | `src/lib/profit.ts` | `summarizeProfit(rows, operationalTotal)` — single source of truth for gross/operating profit and margins on `/money` and `/reports` |
+| `src/lib/pnl.ts` | P&L statement model for `/reports/pl` + `/reports/yearly` (`buildPnl`, `buildPnlForMonth`, `aggregatePnl`); totals delegate to `summarizeProfit`. Documents the accrual basis — read before adding any statement line |
+| `src/lib/reporting-data.ts` | `fetchPnlSource(supabase, window)` — paginated, chunked read for the statement pages (PostgREST 1000-row cap); date helpers `previousMonth`, `priorYearMonth`, `windowForMonths` |
 | `src/lib/expenseCategories.ts` | `JOB_EXPENSE_CATEGORIES` and `OPERATIONAL_EXPENSE_CATEGORIES` — app-level vocabulary for `expenses.category`; DB stores free text so renderers must fall back to the raw value for historical rows |
 | `src/lib/customerDuplicates.ts` | Phone + name normalisation for duplicate customer detection |
 | `src/lib/leadAddresses.ts` | `groupLeadAddresses`, `routePoints`, `replaceLeadAddresses`, `routePointsFromText` — read/write helpers for the `lead_addresses` child table |
@@ -342,6 +344,10 @@ function, so the divider signals "secondary" without a misleading label.
 - **TypeScript**: strict mode, path alias `@/*` → `./src/*`
 - Run `npm run check:fix` to auto-fix Biome issues before committing
 - CI runs: `tsc --noEmit` → `biome check .` → `vitest run` → `next build`
+- **Never run `next build` (or `rm -rf .next`) while `npm run dev` is running.** Dev and build
+  share the `.next` directory: a build wipes the dev server's chunks and leaves it serving 404s
+  until restarted. `tsc`, `biome` and `vitest` touch none of it — use those to verify while a
+  dev server is up, and build only when it is stopped.
 
 ---
 
@@ -432,10 +438,57 @@ Images resized client-side to ≤1600px before upload via `resizeImage` from `li
 - `/estimations/[id]` (edit existing) — only `/estimations/new` exists
 - `next-pwa` installed but service worker + offline expense queue not wired
 - Reports missing: avg discount, lost-reason breakdown, AR aging detail, fleet/crew utilization
+- **No balance sheet, and none can be produced honestly yet.** The system has no cash/bank
+  accounts (`payments.method` is `cash|transfer`, a kind not an account), no fixed-asset
+  register or depreciation, no accounts payable, no loans, no equity and no tax ledger.
+  A balance sheet today would have one real line (AR, via `invoice_outstanding`) and a
+  plugged equity figure. The prerequisite is a cash-accounts register (assign payments and
+  expenses to an account), which also unlocks a cash-flow statement. Full sequencing, schema
+  sketch, and the reporting traps to avoid are in `docs/balance-sheet-plan.md` — read it before
+  writing any cash or equity code.
 
 ---
 
 ## Active development context (as of 2026-08)
+
+- **Profit & loss + yearly report shipped** (2026-11, no migration): `/reports` gained a
+  second-level tab bar (`Overview · P&L · Yearly`, mounted by `reports/layout.tsx`).
+  `/reports/pl` is a comparative income statement — selected month vs prior month vs the
+  same month last year, with job-cost and overhead category lines. `/reports/yearly` shows
+  the 12 months of a year, a totals row, a year-over-year card and reuses
+  `YearlyProfitChart`. Both are driven by `src/lib/pnl.ts`.
+  Two decisions encoded there and worth not undoing: (a) **COGS is attributed by job, not
+  by `incurred_at`** — `job_profit_summary.actual_spend` sums a job's expenses regardless of
+  date, so bucketing those rows by incurred_at would make the category lines disagree with
+  the gross-profit line; each job's whole cost lands in its move-date month. (b) **The
+  statement ends at operating profit** — there is no tax/interest/depreciation/other-income
+  data, so a "net profit" line would be a fiction. `fetchPnlSource` paginates and chunks
+  every read (PostgREST returns >1000 rows silently truncated), and the category rollup
+  emits an `__unallocated__` line if rows ever fail to sum to the authoritative total
+  rather than understating cost.
+  Not verified against live data locally — the anon key returns 0 rows without a session
+  (RLS), so the first real check is the deployed page against `/reports` / `/money`.
+
+- **Reports print to PDF through the browser**, not react-pdf. All three report pages
+  (`/reports`, `/reports/pl`, `/reports/yearly`) carry a `PrintButton`
+  (`src/components/reports/PrintButton.tsx`) that swaps `document.title` to the desired
+  filename and calls `window.print()`; `ReportPrintHeader` bakes the period + generation
+  stamp into the page so a detached sheet is self-describing. The real work is the print
+  block at the bottom of `globals.css`, and three of its rules are load-bearing:
+  (a) `[data-app-shell]` / `[data-app-content]` / `#main-content` must be forced static and
+  `overflow: visible` — the shell is a full-height flex layout whose `<main>` is the scroll
+  container, and a browser prints only the visible slice of one; (b) the dark palette must be
+  reset to the light tokens, or `text-ink` prints near-white on white; (c) table wrappers
+  (`overflow-x-auto`) must stop clipping, with type forced to 10px so a 12-month table fits
+  A4. `MonthPicker`/`YearPicker` carry `print:hidden`. A new report page gets print support
+  by using `PageHeader` + `ReportPrintHeader` + `PrintButton` and nothing else — do not add a
+  react-pdf twin, which would be a second implementation of the same statement free to drift.
+  **Charts never print.** `YearlyProfitChart` exposes exact values only through hover
+  (and keyboard focus), so it carries `print:hidden` on its own Card. The deeper reason is
+  scope, not legibility: every report here is period-scoped, and an annual chart on a printed
+  month's pack puts a year of figures under a header that claims one month. If a future page
+  genuinely needs a series on paper, print it as values (a table), never as an unlabelled
+  chart — and never print both a chart and the table of the same series.
 
 - **Invoice integrity guards** (migration `017` + UI): closes the two drift classes found
   in production. (a) **Payment mis-targeting** — the job-level recorder defaulted to

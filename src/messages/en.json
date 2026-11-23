@@ -186,6 +186,7 @@
 			"export": "Export",
 			"download": "Download",
 			"downloadPdf": "Download PDF",
+			"printPdf": "Print / PDF",
 			"generatingPdf": "Generating PDF…",
 			"loadingPdf": "Loading PDF…",
 			"upload": "Upload",
@@ -601,6 +602,8 @@
 		},
 		"reports": {
 			"title": "Reports",
+			"periodLabel": "Period",
+			"generated": "Generated {date}",
 			"kpi": {
 				"totalRevenue": "Total revenue",
 				"totalProfit": "Total profit",
@@ -629,6 +632,7 @@
 			"noLeads": "No leads.",
 			"arAging": {
 				"title": "AR aging",
+				"asOf": "As of {date}",
 				"totalLabel": "Total: {amount}",
 				"noOutstanding": "No outstanding invoices.",
 				"current": "Current",
@@ -659,6 +663,59 @@
 			},
 			"yearlyProfit": {
 				"title": "Profit {year}"
+			},
+			"tabs": {
+				"ariaLabel": "Report views",
+				"overview": "Overview",
+				"pnl": "P&L",
+				"yearly": "Yearly"
+			},
+			"pnl": {
+				"title": "Profit & loss",
+				"subtitle": "This month against last month and the same month last year",
+				"tableTitle": "Income statement",
+				"period": "Period",
+				"revenue": "Revenue",
+				"jobs": "Jobs completed",
+				"directCosts": "Direct job costs",
+				"grossProfit": "Gross profit",
+				"grossMargin": "Gross margin",
+				"opex": "Operating expenses",
+				"totalCost": "Total costs",
+				"operatingProfit": "Operating profit",
+				"operatingMargin": "Operating margin",
+				"unallocated": "Unallocated",
+				"error": "Could not load the statement: {message}",
+				"notes": {
+					"provisional": "This month is still open — expenses keep arriving after the work, so these figures will still change.",
+					"basis": "Accrual basis: revenue and job costs are recognised in the month of the move date, once the move has happened. Operational overhead is recognised in the month it was incurred.",
+					"scope": "This system records no tax, interest, depreciation or other income, so operating profit is the bottom line it can report. Cash, assets, liabilities and equity are not tracked."
+				}
+			},
+			"yearly": {
+				"title": "Yearly report",
+				"subtitle": "Profit & loss for {year}",
+				"tableTitle": "Monthly profit & loss — {year}",
+				"month": "Month",
+				"revenue": "Revenue",
+				"directCost": "Job costs",
+				"grossProfit": "Gross profit",
+				"opex": "Operating expenses",
+				"operatingProfit": "Operating profit",
+				"margin": "Margin",
+				"total": "Total",
+				"jobs": "Jobs completed",
+				"yoyTitle": "Compared with {year}",
+				"line": "Line",
+				"change": "Change",
+				"vsPrior": "{delta} vs {year}",
+				"noPrior": "No {year} figure",
+				"marginDelta": "{delta}pp vs last year",
+				"error": "Could not load the report: {message}",
+				"notes": {
+					"basis": "Accrual basis: revenue and job costs are recognised in the month of the move date, once the move has happened. Operational overhead is recognised in the month it was incurred.",
+					"scope": "This system records no tax, interest, depreciation or other income, so operating profit is the bottom line it can report. Cash, assets, liabilities and equity are not tracked."
+				}
 			}
 		},
 		"settings": {
