@@ -27,11 +27,14 @@ export function CompanyHeader({ company, scale: s }: { company: PdfCompany; scal
 		logo: { width: 72 * s, height: 72 * s, objectFit: "contain" },
 		nameFallback: { fontSize: 18 * s, fontWeight: 700, color: PDF_COLOR.brand },
 		right: { flex: 1, alignItems: "flex-end", paddingLeft: 16 },
+		// Company identity line above the address. Fed by `company_tagline`, but
+		// it is the name that reads as the issuer on the document, so it is sized
+		// and weighted like a heading rather than like the contact lines below it.
 		tagline: {
-			fontSize: 8 * s,
-			fontWeight: 500,
+			fontSize: 14 * s,
+			fontWeight: 700,
 			color: PDF_COLOR.ink,
-			marginBottom: 2 * s,
+			marginBottom: 3 * s,
 			letterSpacing: 0.2,
 		},
 		contact: { fontSize: 7.5 * s, color: PDF_COLOR.inkMuted, textAlign: "right", lineHeight: 1.5 },
