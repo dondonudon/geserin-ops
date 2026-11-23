@@ -632,6 +632,7 @@
 			"noLeads": "Belum ada prospek.",
 			"arAging": {
 				"title": "Umur piutang",
+				"asOf": "Per {date}",
 				"totalLabel": "Total: {amount}",
 				"noOutstanding": "Tidak ada faktur tertunda.",
 				"current": "Lancar",

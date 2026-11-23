@@ -632,6 +632,7 @@
 			"noLeads": "No leads.",
 			"arAging": {
 				"title": "AR aging",
+				"asOf": "As of {date}",
 				"totalLabel": "Total: {amount}",
 				"noOutstanding": "No outstanding invoices.",
 				"current": "Current",

@@ -20,7 +20,7 @@ import {
 import { formatMonthLabel, formatReportStamp, monthRange, parseMonth } from "@/lib/month";
 import { summarizeProfit } from "@/lib/profit";
 import { createClient } from "@/lib/supabase/server";
-import { formatRupiah } from "@/lib/utils";
+import { formatDate, formatRupiah } from "@/lib/utils";
 
 export default async function ReportsPage({
 	searchParams,
@@ -510,10 +510,19 @@ export default async function ReportsPage({
 			</div>
 
 			<div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-				{/* AR aging */}
+				{/* AR aging — live state, NOT the selected month. The as-of line is not
+				    decoration: on a printed monthly pack the buckets would otherwise be
+				    read as that month's. */}
 				<Card>
 					<CardHeader
-						title={t("arAging.title")}
+						title={
+							<span className="flex flex-col">
+								<span>{t("arAging.title")}</span>
+								<span className="text-[10px] font-normal text-ink-faint">
+									{t("arAging.asOf", { date: formatDate(todayStr) })}
+								</span>
+							</span>
+						}
 						action={
 							<span className="text-xs text-ink-muted tabular-nums">
 								{t("arAging.totalLabel", { amount: formatRupiah(totalOutstanding) })}
