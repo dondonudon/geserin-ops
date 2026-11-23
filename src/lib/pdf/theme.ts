@@ -12,11 +12,11 @@ import { Font } from "@react-pdf/renderer";
 /** Page horizontal padding (pt). Footer left/right must match this. */
 export const PDF_PAGE_PAD = 46;
 
-/** Semantic PDF palette. Brand = the logo's deep maroon. */
+/** Semantic PDF palette. Brand = Geserin emerald (mirrors `--primary` in globals.css). */
 export const PDF_COLOR = {
-	brand: "#8A1E2D",
-	brandDark: "#6E1723",
-	brandTint: "#F6EBED",
+	brand: "#047857",
+	brandDark: "#065F46",
+	brandTint: "#ECFDF5",
 	ink: "#1F2430",
 	inkMuted: "#5B6270",
 	inkFaint: "#98A0AD",
