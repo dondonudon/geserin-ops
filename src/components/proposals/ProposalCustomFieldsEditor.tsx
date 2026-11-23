@@ -22,6 +22,11 @@ export function ProposalCustomFieldsEditor({
 		setFields((prev) => ({ ...prev, [key]: value }));
 	}
 
+	function setBankPage(checked: boolean) {
+		setSaved(false);
+		setFields((prev) => ({ ...prev, include_bank_details: checked }));
+	}
+
 	function handleSave() {
 		setError(null);
 		setSaved(false);
@@ -31,6 +36,7 @@ export function ProposalCustomFieldsEditor({
 			cleaned.custom_conditions = fields.custom_conditions.trim();
 		if (fields.override_services?.trim())
 			cleaned.override_services = fields.override_services.trim();
+		if (fields.include_bank_details) cleaned.include_bank_details = true;
 
 		startTransition(async () => {
 			try {
@@ -82,6 +88,27 @@ export function ProposalCustomFieldsEditor({
 						placeholder={"Packing\nLoading\nRelokasi"}
 					/>
 				</Field>
+
+				<div>
+					<span className="block text-sm font-medium mb-1.5 text-ink">Halaman Detail Rekening</span>
+					<label
+						htmlFor="include-bank-details"
+						className="flex items-center gap-2 cursor-pointer select-none"
+					>
+						<input
+							id="include-bank-details"
+							type="checkbox"
+							checked={Boolean(fields.include_bank_details)}
+							onChange={(e) => setBankPage(e.target.checked)}
+							className="rounded border-line-strong text-primary focus-visible:ring-[var(--ring)]"
+						/>
+						<span className="text-sm text-ink">Sertakan halaman detail rekening bank</span>
+					</label>
+					<p className="text-xs text-ink-faint mt-1">
+						Menambahkan satu halaman terpisah berisi nama bank, nomor rekening, dan atas nama di
+						akhir proposal.
+					</p>
+				</div>
 
 				<div className="flex items-center gap-3 pt-1">
 					<Button onClick={handleSave} loading={isPending} size="sm">
