@@ -1272,6 +1272,24 @@
 			"viewReceipt": "Lihat struk",
 			"total": "Total",
 			"empty": "Belum ada biaya operasional bulan ini"
+		},
+		"proposalCustomFields": {
+			"title": "Kustomisasi PDF",
+			"priceSuffixLabel": "Keterangan Harga",
+			"priceSuffixHint": "Ditampilkan setelah nominal harga, contoh: \"/ trip\", \"/ hari\"",
+			"priceSuffixPlaceholder": "/ trip",
+			"customConditionsLabel": "Catatan Tambahan",
+			"customConditionsHint": "Paragraf ekstra yang muncul setelah ketentuan pembayaran",
+			"customConditionsPlaceholder": "Ketentuan atau catatan khusus lainnya...",
+			"overrideServicesLabel": "Override Layanan Termasuk",
+			"overrideServicesHint": "Satu layanan per baris. Kosongkan untuk menggunakan pengaturan global.",
+			"overrideServicesPlaceholder": "Packing\nLoading\nRelokasi",
+			"bankPageLabel": "Halaman Detail Rekening",
+			"includeBankDetails": "Sertakan halaman detail rekening bank",
+			"includeBankDetailsHint": "Menambahkan satu halaman terpisah berisi nama bank, nomor rekening, dan atas nama di akhir proposal.",
+			"save": "Simpan Kustomisasi",
+			"saved": "Tersimpan",
+			"saveError": "Gagal menyimpan"
 		}
 	},
 	"modals": {

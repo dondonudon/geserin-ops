@@ -1272,6 +1272,24 @@
 			"viewReceipt": "View receipt",
 			"total": "Total",
 			"empty": "No operational expenses this month"
+		},
+		"proposalCustomFields": {
+			"title": "PDF customization",
+			"priceSuffixLabel": "Price suffix",
+			"priceSuffixHint": "Shown after the price amount, e.g. \"/ trip\", \"/ day\"",
+			"priceSuffixPlaceholder": "/ trip",
+			"customConditionsLabel": "Additional notes",
+			"customConditionsHint": "Extra paragraph shown after the payment terms",
+			"customConditionsPlaceholder": "Other special terms or notes...",
+			"overrideServicesLabel": "Override included services",
+			"overrideServicesHint": "One service per line. Leave empty to use the global settings.",
+			"overrideServicesPlaceholder": "Packing\nLoading\nRelocation",
+			"bankPageLabel": "Bank details page",
+			"includeBankDetails": "Include a bank account details page",
+			"includeBankDetailsHint": "Adds a separate page at the end of the proposal with the bank name, account number, and account holder.",
+			"save": "Save customization",
+			"saved": "Saved",
+			"saveError": "Failed to save"
 		}
 	},
 	"modals": {
