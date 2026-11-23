@@ -76,6 +76,11 @@ export function StatusPill({
 	const st = StyleSheet.create({
 		pill: {
 			backgroundColor: bg,
+			// Outlined chip. Now that the brand accent is emerald, a filled
+			// green-on-green pill read as brand furniture rather than an outcome;
+			// the border makes every status read as a stamp, whatever the hue.
+			borderWidth: 0.75,
+			borderColor: text,
 			borderRadius: 3,
 			paddingVertical: 2.5 * s,
 			paddingHorizontal: 7 * s,
@@ -85,7 +90,7 @@ export function StatusPill({
 			fontSize: 7.5 * s,
 			fontWeight: 700,
 			color: text,
-			letterSpacing: 0.6,
+			letterSpacing: 0.9,
 			textTransform: "uppercase",
 		},
 	});
