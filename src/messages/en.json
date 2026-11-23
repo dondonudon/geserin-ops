@@ -751,9 +751,9 @@
 				"proposal_signature_name": "Name shown on the proposal signature block",
 				"proposal_signature_role": "Role/title shown on the proposal signature block",
 				"proposal_valid_days": "Number of days a proposal stays valid from its issue date",
-				"invoice_bank_name": "Bank name printed in the proposal header and on invoice payment instructions",
-				"invoice_bank_account_number": "Bank account number printed in the proposal header and on invoice payment instructions",
-				"invoice_bank_account_holder": "Account holder name printed in the proposal header and on invoice payment instructions",
+				"invoice_bank_name": "Bank name shown on proposals (header and payment details) and on invoice payment instructions",
+				"invoice_bank_account_number": "Bank account number shown on proposals (header and payment details) and on invoice payment instructions",
+				"invoice_bank_account_holder": "Account holder name shown on proposals (header and payment details) and on invoice payment instructions",
 				"invoice_signature_name": "Name shown on the invoice signature block",
 				"invoice_signature_role": "Role/title shown on the invoice signature block"
 			}

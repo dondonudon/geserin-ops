@@ -751,9 +751,9 @@
 				"proposal_signature_name": "Nama yang ditampilkan di blok tanda tangan proposal",
 				"proposal_signature_role": "Jabatan yang ditampilkan di blok tanda tangan proposal",
 				"proposal_valid_days": "Masa berlaku penawaran sejak tanggal diterbitkan (hari)",
-				"invoice_bank_name": "Nama bank yang dicetak di header proposal dan pada instruksi pembayaran faktur",
-				"invoice_bank_account_number": "Nomor rekening yang dicetak di header proposal dan pada instruksi pembayaran faktur",
-				"invoice_bank_account_holder": "Nama pemilik rekening yang dicetak di header proposal dan pada instruksi pembayaran faktur",
+				"invoice_bank_name": "Nama bank yang ditampilkan di proposal (header dan informasi pembayaran) serta pada instruksi pembayaran faktur",
+				"invoice_bank_account_number": "Nomor rekening yang ditampilkan di proposal (header dan informasi pembayaran) serta pada instruksi pembayaran faktur",
+				"invoice_bank_account_holder": "Nama pemilik rekening yang ditampilkan di proposal (header dan informasi pembayaran) serta pada instruksi pembayaran faktur",
 				"invoice_signature_name": "Nama yang ditampilkan di blok tanda tangan faktur",
 				"invoice_signature_role": "Jabatan yang ditampilkan di blok tanda tangan faktur"
 			}
