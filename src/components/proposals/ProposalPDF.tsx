@@ -83,30 +83,6 @@ function makeStyles(s: number) {
 			marginTop: 2 * s,
 			marginBottom: 4 * s,
 		},
-		// ── Payment details block ───────────────────────────────────────────────
-		// The header carries a one-line pointer; this is where a corporate payer
-		// (or their AP team) transcribes the account field by field, so the rows
-		// are labelled rather than run together.
-		payment: {
-			marginTop: 10 * s,
-			marginBottom: 6 * s,
-			borderWidth: 0.75,
-			borderColor: PDF_COLOR.lineStrong,
-			borderRadius: 5,
-			paddingVertical: 8 * s,
-			paddingHorizontal: 11 * s,
-		},
-		paymentHeading: {
-			fontSize: 7.5 * s,
-			fontWeight: 700,
-			color: PDF_COLOR.inkMuted,
-			letterSpacing: 0.6,
-			textTransform: "uppercase",
-			marginBottom: 4 * s,
-		},
-		paymentRow: { flexDirection: "row", marginBottom: 2.5 * s },
-		paymentKey: { width: 96, fontSize: 8.5 * s, color: PDF_COLOR.inkMuted },
-		paymentVal: { flex: 1, fontSize: 9 * s, fontWeight: 600, color: PDF_COLOR.ink },
 	});
 }
 
@@ -190,14 +166,6 @@ export function ProposalPDF({
 				.map((svc) => svc.trim())
 				.filter(Boolean)
 		: template.includedServices;
-
-	// Bank rows for the payment-details block. Only what is configured is printed;
-	// an unset bank account leaves the document unchanged.
-	const bankRows = [
-		{ key: "Bank", value: bank?.bankName ?? "" },
-		{ key: "No. Rekening", value: bank?.bankAccountNumber ?? "" },
-		{ key: "Atas Nama", value: bank?.bankAccountHolder ?? "" },
-	].filter((row) => row.value);
 
 	return (
 		<Document title={`Proposal ${proposal.proposal_number}`} author={company.name}>
@@ -336,19 +304,6 @@ export function ProposalPDF({
 					seluruh barang selesai diturunkan di tempat tujuan. Demikian penawaran jasa pindah
 					tersebut kami sampaikan, atas perhatian dan kerjasamanya terima kasih.
 				</Text>
-
-				{/* Bank details — the labelled version of the header's payment line */}
-				{bankRows.length > 0 ? (
-					<View style={styles.payment} wrap={false}>
-						<Text style={styles.paymentHeading}>Informasi Pembayaran</Text>
-						{bankRows.map((row) => (
-							<View key={row.key} style={styles.paymentRow}>
-								<Text style={styles.paymentKey}>{row.key}</Text>
-								<Text style={styles.paymentVal}>{row.value}</Text>
-							</View>
-						))}
-					</View>
-				) : null}
 
 				<Text style={styles.validity}>Penawaran ini berlaku hingga {validUntil}.</Text>
 
