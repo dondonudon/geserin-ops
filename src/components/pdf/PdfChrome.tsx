@@ -57,9 +57,10 @@ export function CompanyHeader({
 			letterSpacing: 0.2,
 		},
 		contact: { fontSize: 7.5 * s, color: PDF_COLOR.inkMuted, textAlign: "right", lineHeight: 1.5 },
-		// ── Optional payment block (proposal header) ────────────────────────────
-		// The hairline above it separates "who we are" from "where to send money"
-		// without competing with the brand rule that closes the header.
+		// ── Optional payment line (proposal header) ─────────────────────────────
+		// The header only carries a pointer: the authoritative, labelled version
+		// lives in the proposal's "Informasi Pembayaran" block near the closing.
+		// The hairline keeps it from blending into the company contact lines.
 		bankBlock: {
 			marginTop: 5 * s,
 			paddingTop: 4 * s,
@@ -74,17 +75,11 @@ export function CompanyHeader({
 			color: PDF_COLOR.inkFaint,
 			letterSpacing: 0.6,
 			textTransform: "uppercase",
-			marginBottom: 2 * s,
+			marginBottom: 1.5 * s,
 		},
 		bankLine: {
-			fontSize: 8.5 * s,
-			fontWeight: 600,
-			color: PDF_COLOR.ink,
-			textAlign: "right",
-			lineHeight: 1.4,
-		},
-		bankHolder: {
 			fontSize: 7.5 * s,
+			fontWeight: 500,
 			color: PDF_COLOR.inkMuted,
 			textAlign: "right",
 			lineHeight: 1.4,
@@ -94,9 +89,15 @@ export function CompanyHeader({
 	const contactLine = [company.phone ? `Telp ${company.phone}` : "", company.website]
 		.filter(Boolean)
 		.join("  ·  ");
-	const bankLine = [bank?.bankName, bank?.bankAccountNumber].filter(Boolean).join("  ·  ");
-	const bankHolder = bank?.bankAccountHolder ?? "";
-	const hasBank = Boolean(bankLine || bankHolder);
+	const bankLine = bank
+		? [
+				bank.bankName,
+				bank.bankAccountNumber,
+				bank.bankAccountHolder ? `a.n. ${bank.bankAccountHolder}` : "",
+			]
+				.filter(Boolean)
+				.join("  ·  ")
+		: "";
 	return (
 		<View>
 			<View style={st.row}>
@@ -109,11 +110,10 @@ export function CompanyHeader({
 					{company.tagline ? <Text style={st.tagline}>{company.tagline}</Text> : null}
 					{company.address ? <Text style={st.contact}>{company.address}</Text> : null}
 					{contactLine ? <Text style={st.contact}>{contactLine}</Text> : null}
-					{hasBank ? (
+					{bankLine ? (
 						<View style={st.bankBlock}>
 							<Text style={st.bankHeading}>Pembayaran</Text>
-							{bankLine ? <Text style={st.bankLine}>{bankLine}</Text> : null}
-							{bankHolder ? <Text style={st.bankHolder}>a.n. {bankHolder}</Text> : null}
+							<Text style={st.bankLine}>{bankLine}</Text>
 						</View>
 					) : null}
 				</View>
