@@ -10,7 +10,11 @@ import { AddressLink } from "@/components/shared/AddressLink";
 import { BackLink } from "@/components/shared/BackLink";
 import { Badge, buttonStyles, Card, CardHeader, PageHeader, toneFor } from "@/components/ui";
 import { groupLeadAddresses, type LeadAddressRow } from "@/lib/leadAddresses";
-import { buildCompanySettings, buildProposalTemplateSettings } from "@/lib/pdfSettings";
+import {
+	buildBankDetails,
+	buildCompanySettings,
+	buildProposalTemplateSettings,
+} from "@/lib/pdfSettings";
 import { parseCustomFields } from "@/lib/proposalCustomFields";
 import { createClient } from "@/lib/supabase/server";
 import { formatCustomerName, formatDate, formatRupiah } from "@/lib/utils";
@@ -61,6 +65,9 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
 				"proposal_included_services",
 				"proposal_signature_name",
 				"proposal_signature_role",
+				"invoice_bank_name",
+				"invoice_bank_account_number",
+				"invoice_bank_account_holder",
 			]),
 	]);
 
@@ -69,6 +76,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
 	const settingsMap = Object.fromEntries((settingsRows ?? []).map((s) => [s.key, s.value]));
 	const pdfCompany = buildCompanySettings(settingsMap);
 	const pdfTemplate = buildProposalTemplateSettings(settingsMap);
+	const pdfBank = buildBankDetails(settingsMap);
 	const customFields = parseCustomFields(proposal.custom_fields);
 
 	const lead = proposal.leads as {
@@ -188,6 +196,7 @@ export default async function ProposalDetailPage({ params }: { params: Promise<{
 									outputs: estimationOutputs,
 									company: pdfCompany,
 									template: pdfTemplate,
+									bank: pdfBank,
 									customFields,
 								}}
 							/>

@@ -1,7 +1,7 @@
 "use client";
 import { Document, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import { Fragment } from "react";
-import { CompanyHeader, DocFooter, SignatureSeal } from "@/components/pdf/PdfChrome";
+import { CompanyHeader, DocFooter, type PdfBank, SignatureSeal } from "@/components/pdf/PdfChrome";
 import { PDF_COLOR, PDF_PAGE_PAD, registerPdfFonts } from "@/lib/pdf/theme";
 import type { ProposalCustomFields } from "@/lib/proposalCustomFields";
 import {
@@ -125,6 +125,8 @@ export interface ProposalPDFProps {
 		verificationQrUrl: string;
 		verificationUrl: string;
 	};
+	/** Payment details printed in the header (corporate recipients ask for them up front). */
+	bank?: PdfBank;
 	customFields?: ProposalCustomFields;
 	/** Fit-to-one-page scale (1 = default). Set by the download button's fit loop. */
 	fitScale?: number;
@@ -136,6 +138,7 @@ export function ProposalPDF({
 	lead,
 	company,
 	template,
+	bank,
 	customFields = {},
 	fitScale = 1,
 }: ProposalPDFProps) {
@@ -167,7 +170,7 @@ export function ProposalPDF({
 	return (
 		<Document title={`Proposal ${proposal.proposal_number}`} author={company.name}>
 			<Page size="A4" style={styles.page}>
-				<CompanyHeader company={company} scale={fitScale} />
+				<CompanyHeader company={company} bank={bank} scale={fitScale} />
 
 				{/* Date */}
 				<Text style={styles.date}>{displayDate}</Text>

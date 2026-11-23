@@ -42,6 +42,16 @@ export interface InvoiceTemplateSettings {
 	verificationUrl: string;
 }
 
+/**
+ * Company bank account for payment instructions. Shared by invoices (bank box
+ * in the body) and proposals (payment block in the header).
+ */
+export interface BankDetails {
+	bankName: string;
+	bankAccountNumber: string;
+	bankAccountHolder: string;
+}
+
 /** Receipt-specific template content. verificationQrUrl generated client-side per payment. */
 export interface ReceiptTemplateSettings {
 	signatureName: string;
@@ -156,12 +166,19 @@ export async function resolveLogoDataUrl(url: string): Promise<string> {
 	return resolveImageDataUrl(url, "system-settings");
 }
 
-/** Build invoice template settings from the raw key→value map. */
-export function buildInvoiceTemplateSettings(map: Record<string, string>): InvoiceTemplateSettings {
+/** Build the company bank account used for payment instructions on PDFs. */
+export function buildBankDetails(map: Record<string, string>): BankDetails {
 	return {
 		bankName: get(map, "invoice_bank_name"),
 		bankAccountNumber: get(map, "invoice_bank_account_number"),
 		bankAccountHolder: get(map, "invoice_bank_account_holder"),
+	};
+}
+
+/** Build invoice template settings from the raw key→value map. */
+export function buildInvoiceTemplateSettings(map: Record<string, string>): InvoiceTemplateSettings {
+	return {
+		...buildBankDetails(map),
 		signatureName: get(map, "invoice_signature_name"),
 		signatureRole: get(map, "invoice_signature_role"),
 		verificationQrUrl: "", // filled in by download button

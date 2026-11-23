@@ -20,8 +20,27 @@ export interface PdfCompany {
 	logo: string;
 }
 
+/**
+ * Payment details shown in the header block. Corporate recipients ask for the
+ * transfer destination up front, so proposals print it in the header rather
+ * than burying it in the body (invoices already have a bank box further down).
+ */
+export interface PdfBank {
+	bankName: string;
+	bankAccountNumber: string;
+	bankAccountHolder: string;
+}
+
 // ── Company header ──────────────────────────────────────────────────────────
-export function CompanyHeader({ company, scale: s }: { company: PdfCompany; scale: number }) {
+export function CompanyHeader({
+	company,
+	bank,
+	scale: s,
+}: {
+	company: PdfCompany;
+	bank?: PdfBank;
+	scale: number;
+}) {
 	const st = StyleSheet.create({
 		row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
 		logo: { width: 72 * s, height: 72 * s, objectFit: "contain" },
@@ -38,11 +57,46 @@ export function CompanyHeader({ company, scale: s }: { company: PdfCompany; scal
 			letterSpacing: 0.2,
 		},
 		contact: { fontSize: 7.5 * s, color: PDF_COLOR.inkMuted, textAlign: "right", lineHeight: 1.5 },
+		// ── Optional payment block (proposal header) ────────────────────────────
+		// The hairline above it separates "who we are" from "where to send money"
+		// without competing with the brand rule that closes the header.
+		bankBlock: {
+			marginTop: 5 * s,
+			paddingTop: 4 * s,
+			borderTopWidth: 0.5,
+			borderTopColor: PDF_COLOR.lineStrong,
+			alignSelf: "stretch",
+			alignItems: "flex-end",
+		},
+		bankHeading: {
+			fontSize: 6 * s,
+			fontWeight: 700,
+			color: PDF_COLOR.inkFaint,
+			letterSpacing: 0.6,
+			textTransform: "uppercase",
+			marginBottom: 2 * s,
+		},
+		bankLine: {
+			fontSize: 8.5 * s,
+			fontWeight: 600,
+			color: PDF_COLOR.ink,
+			textAlign: "right",
+			lineHeight: 1.4,
+		},
+		bankHolder: {
+			fontSize: 7.5 * s,
+			color: PDF_COLOR.inkMuted,
+			textAlign: "right",
+			lineHeight: 1.4,
+		},
 		rule: { height: 2, backgroundColor: PDF_COLOR.brand, marginTop: 9 * s, marginBottom: 16 * s },
 	});
 	const contactLine = [company.phone ? `Telp ${company.phone}` : "", company.website]
 		.filter(Boolean)
 		.join("  ·  ");
+	const bankLine = [bank?.bankName, bank?.bankAccountNumber].filter(Boolean).join("  ·  ");
+	const bankHolder = bank?.bankAccountHolder ?? "";
+	const hasBank = Boolean(bankLine || bankHolder);
 	return (
 		<View>
 			<View style={st.row}>
@@ -55,6 +109,13 @@ export function CompanyHeader({ company, scale: s }: { company: PdfCompany; scal
 					{company.tagline ? <Text style={st.tagline}>{company.tagline}</Text> : null}
 					{company.address ? <Text style={st.contact}>{company.address}</Text> : null}
 					{contactLine ? <Text style={st.contact}>{contactLine}</Text> : null}
+					{hasBank ? (
+						<View style={st.bankBlock}>
+							<Text style={st.bankHeading}>Pembayaran</Text>
+							{bankLine ? <Text style={st.bankLine}>{bankLine}</Text> : null}
+							{bankHolder ? <Text style={st.bankHolder}>a.n. {bankHolder}</Text> : null}
+						</View>
+					) : null}
 				</View>
 			</View>
 			<View style={st.rule} />
