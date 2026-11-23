@@ -1,3 +1,8 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: the print stylesheet at the
+   bottom of this file has to override Tailwind utilities. A `.flex` class outranks
+   an element selector, so `nav { display: none }` loses to `<nav class="flex">`
+   without !important — and one rule that loses prints a dashboard instead of a
+   document. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -203,5 +208,132 @@ main#main-content {
 	.scrollbar-thin::-webkit-scrollbar-thumb {
 		background-color: var(--border-strong);
 		border-radius: 2px;
+	}
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   PRINT / PDF
+   The Reports pages expose a "Print / PDF" action (PrintButton) that calls
+   window.print(). These rules are what make the output a document rather than
+   a screenshot of a dashboard.
+
+   Three things have to happen before anything prints correctly:
+
+   1. The shell is a full-height flex layout whose <main id="main-content"> is
+      the scroll container. A browser prints only the visible slice of a scroll
+      container, so the whole chain must become static and visible — otherwise
+      every report is one page long and silently truncated.
+   2. Dark mode must be forced back to the light palette. `text-ink` in dark is
+      near-white; on paper that is white-on-white.
+   3. Wide tables scroll horizontally on screen (`overflow-x-auto`), which clips
+      them on paper. They must be allowed to lay out at full width.
+   ════════════════════════════════════════════════════════════════════════ */
+@media print {
+	@page {
+		size: A4;
+		margin: 12mm;
+	}
+
+	/* 1a. Unclip the shell ------------------------------------------------- */
+	html,
+	body {
+		height: auto !important;
+		overflow: visible !important;
+		background: #fff !important;
+	}
+
+	/* Sidebar, top bar, bottom nav, tab bars and anything opted out. */
+	aside,
+	header,
+	nav,
+	[role="tablist"],
+	.print\:hidden {
+		display: none !important;
+	}
+
+	[data-app-shell],
+	[data-app-content] {
+		display: block !important;
+		height: auto !important;
+		min-height: 0 !important;
+		overflow: visible !important;
+	}
+
+	#main-content {
+		height: auto !important;
+		max-height: none !important;
+		overflow: visible !important;
+		padding: 0 !important;
+		background-image: none !important;
+	}
+
+	/* 1b. Tables and cards must not clip ---------------------------------- */
+	.overflow-x-auto,
+	.overflow-y-auto,
+	.overflow-hidden {
+		overflow: visible !important;
+	}
+
+	/* 2. Force the light palette regardless of the active theme ------------ */
+	html,
+	html.dark,
+	.dark {
+		--bg: #ffffff;
+		--background: #ffffff;
+		--bg-subtle: #f4f4f5;
+		--surface: #ffffff;
+		--card: #ffffff;
+		--surface-raised: #ffffff;
+		--surface-sunken: #f4f4f5;
+		--border: #e4e4e7;
+		--border-strong: #d4d4d8;
+		--text: #18181b;
+		--foreground: #18181b;
+		--text-muted: #52525b;
+		--text-faint: #71717a;
+		--primary: #047857;
+		--primary-text: #047857;
+		--primary-subtle: #ecfdf5;
+		--info-text: #0369a1;
+		--info-bg: #f0f9ff;
+		--success: #059669;
+		--success-bg: #ecfdf5;
+		--success-text: #047857;
+		--warning-bg: #fffbeb;
+		--warning-text: #b45309;
+		--danger: #e11d48;
+		--danger-bg: #fff1f2;
+		--danger-text: #be123c;
+		color-scheme: light;
+	}
+
+	/* Token backgrounds and status colours must survive the colour strip. */
+	* {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	/* 3. Dense statements at paper scale ---------------------------------- */
+	#main-content table {
+		width: 100%;
+		font-size: 10px;
+	}
+
+	#main-content th,
+	#main-content td {
+		padding: 4px 8px !important;
+	}
+
+	/* Never split a statement row or a list item across pages. */
+	tr,
+	li {
+		break-inside: avoid;
+	}
+
+	h1,
+	h2 {
+		break-after: avoid;
 	}
 }

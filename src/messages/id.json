@@ -186,6 +186,7 @@
 			"export": "Ekspor",
 			"download": "Unduh",
 			"downloadPdf": "Unduh PDF",
+			"printPdf": "Cetak / PDF",
 			"generatingPdf": "Membuat PDF…",
 			"loadingPdf": "Memuat PDF…",
 			"upload": "Unggah",
@@ -601,6 +602,8 @@
 		},
 		"reports": {
 			"title": "Laporan",
+			"periodLabel": "Periode",
+			"generated": "Dibuat {date}",
 			"kpi": {
 				"totalRevenue": "Total pendapatan",
 				"totalProfit": "Total keuntungan",
@@ -659,6 +662,59 @@
 			},
 			"yearlyProfit": {
 				"title": "Keuntungan {year}"
+			},
+			"tabs": {
+				"ariaLabel": "Tampilan laporan",
+				"overview": "Ikhtisar",
+				"pnl": "Laba rugi",
+				"yearly": "Tahunan"
+			},
+			"pnl": {
+				"title": "Laba rugi",
+				"subtitle": "Bulan ini dibanding bulan lalu dan bulan yang sama tahun lalu",
+				"tableTitle": "Laporan laba rugi",
+				"period": "Periode",
+				"revenue": "Pendapatan",
+				"jobs": "Job selesai",
+				"directCosts": "Biaya langsung job",
+				"grossProfit": "Laba kotor",
+				"grossMargin": "Margin kotor",
+				"opex": "Biaya operasional",
+				"totalCost": "Total biaya",
+				"operatingProfit": "Laba operasional",
+				"operatingMargin": "Margin operasional",
+				"unallocated": "Tidak teralokasi",
+				"error": "Gagal memuat laporan: {message}",
+				"notes": {
+					"provisional": "Bulan ini masih berjalan — biaya sering dicatat setelah pekerjaan selesai, jadi angkanya masih bisa berubah.",
+					"basis": "Basis akrual: pendapatan dan biaya job diakui pada bulan tanggal pindahan, setelah pindahan terlaksana. Overhead operasional diakui pada bulan terjadinya.",
+					"scope": "Sistem ini tidak mencatat pajak, bunga, penyusutan, atau pendapatan lain, sehingga laba operasional adalah laba terakhir yang bisa dilaporkan di sini. Kas, aset, liabilitas, dan ekuitas belum dilacak."
+				}
+			},
+			"yearly": {
+				"title": "Laporan tahunan",
+				"subtitle": "Laba rugi tahun {year}",
+				"tableTitle": "Laba rugi bulanan — {year}",
+				"month": "Bulan",
+				"revenue": "Pendapatan",
+				"directCost": "Biaya job",
+				"grossProfit": "Laba kotor",
+				"opex": "Biaya operasional",
+				"operatingProfit": "Laba operasional",
+				"margin": "Margin",
+				"total": "Total",
+				"jobs": "Job selesai",
+				"yoyTitle": "Dibanding {year}",
+				"line": "Pos",
+				"change": "Perubahan",
+				"vsPrior": "{delta} dibanding {year}",
+				"noPrior": "Belum ada angka {year}",
+				"marginDelta": "{delta}pp dibanding tahun lalu",
+				"error": "Gagal memuat laporan: {message}",
+				"notes": {
+					"basis": "Basis akrual: pendapatan dan biaya job diakui pada bulan tanggal pindahan, setelah pindahan terlaksana. Overhead operasional diakui pada bulan terjadinya.",
+					"scope": "Sistem ini tidak mencatat pajak, bunga, penyusutan, atau pendapatan lain, sehingga laba operasional adalah laba terakhir yang bisa dilaporkan di sini. Kas, aset, liabilitas, dan ekuitas belum dilacak."
+				}
 			}
 		},
 		"settings": {

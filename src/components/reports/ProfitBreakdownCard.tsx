@@ -105,7 +105,9 @@ export function ProfitBreakdownCard({
 						overhead: formatRupiah(operationalTotal),
 					})}
 				</p>
-				<p className="text-[10px] text-ink-faint mt-1.5">{t("profitBreakdown.clickHint")}</p>
+				<p className="text-[10px] text-ink-faint mt-1.5 print:hidden">
+					{t("profitBreakdown.clickHint")}
+				</p>
 			</button>
 
 			{open && (

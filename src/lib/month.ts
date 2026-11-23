@@ -9,6 +9,12 @@ export function parseMonth(raw?: string): string {
 	return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }).slice(0, 7);
 }
 
+/** Year-scoped pages (`/reports/yearly`). Falls back to the current Jakarta year. */
+export function parseYear(raw?: string): number {
+	if (raw && /^\d{4}$/.test(raw)) return Number(raw);
+	return Number(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" }).slice(0, 4));
+}
+
 /** Half-open window: `start` inclusive, `end` exclusive (the 1st of the next month). */
 export function monthRange(ym: string): { start: string; end: string } {
 	const [year, month] = ym.split("-").map(Number);
@@ -27,4 +33,16 @@ export function formatMonthLabel(ym: string, locale: string): string {
 		month: "long",
 		year: "numeric",
 	});
+}
+
+/**
+ * The "generated" stamp printed on a report PDF: full date + time in Jakarta.
+ * Explicit timeZone because the server renders it in UTC.
+ */
+export function formatReportStamp(locale: string): string {
+	return new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-US", {
+		dateStyle: "long",
+		timeStyle: "short",
+		timeZone: "Asia/Jakarta",
+	}).format(new Date());
 }

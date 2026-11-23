@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { PrintButton } from "@/components/reports/PrintButton";
 import { ProfitBreakdownCard } from "@/components/reports/ProfitBreakdownCard";
+import { ReportPrintHeader } from "@/components/reports/ReportPrintHeader";
 import { YearlyProfitChart } from "@/components/reports/YearlyProfitChart";
 import {
 	Card,
@@ -15,7 +17,7 @@ import {
 	THead,
 	TR,
 } from "@/components/ui";
-import { monthRange, parseMonth } from "@/lib/month";
+import { formatMonthLabel, formatReportStamp, monthRange, parseMonth } from "@/lib/month";
 import { summarizeProfit } from "@/lib/profit";
 import { createClient } from "@/lib/supabase/server";
 import { formatRupiah } from "@/lib/utils";
@@ -38,6 +40,7 @@ export default async function ReportsPage({
 	const t = await getTranslations("pages.reports");
 	const tLeadStatus = await getTranslations("status.lead");
 	const tExpenseCat = await getTranslations("entity.expenseCategory");
+	const locale = await getLocale();
 
 	const [
 		{ data: monthJobsData },
@@ -267,7 +270,24 @@ export default async function ReportsPage({
 
 	return (
 		<div className="space-y-8">
-			<PageHeader title={t("title")} actions={<MonthPicker value={selectedMonth} />} />
+			<PageHeader
+				title={t("title")}
+				actions={
+					<div className="flex items-center gap-2">
+						<MonthPicker value={selectedMonth} />
+						<PrintButton filename={`reports-${selectedMonth}`} />
+					</div>
+				}
+			/>
+
+			{/* Paper has no month picker, so the period travels with the document. */}
+			<ReportPrintHeader
+				title={t("title")}
+				meta={[
+					`${t("periodLabel")}: ${formatMonthLabel(selectedMonth, locale)}`,
+					t("generated", { date: formatReportStamp(locale) }),
+				]}
+			/>
 
 			{/* KPI summary */}
 			<section className="grid grid-cols-2 xl:grid-cols-4 gap-4">

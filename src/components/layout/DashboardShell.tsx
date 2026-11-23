@@ -75,7 +75,7 @@ export function DashboardShell({
 	}
 
 	return (
-		<div className="flex min-h-screen bg-[var(--background)]">
+		<div data-app-shell className="flex min-h-screen bg-[var(--background)]">
 			{/* Global ⌘K search palette + fast lead capture */}
 			<CommandPalette />
 			<QuickLeadModal />
@@ -96,7 +96,7 @@ export function DashboardShell({
 				onMobileClose={closeMobile}
 			/>
 
-			<div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+			<div data-app-content className="flex-1 flex flex-col min-w-0 overflow-hidden">
 				<TopBar
 					userEmail={userEmail}
 					onToggleSidebar={toggleDesktop}

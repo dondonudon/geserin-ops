@@ -50,6 +50,14 @@ function barPath(
 	return `M${x},${zeroY} L${x + barW},${zeroY} L${x + barW},${botY - r} Q${x + barW},${botY} ${x + barW - r},${botY} L${x + r},${botY} Q${x},${botY} ${x},${botY - r} Z`;
 }
 
+/**
+ * Twelve-month profit bars.
+ *
+ * On-screen only. The exact figures live behind hover (and keyboard focus — each
+ * bar is a focusable button), so the card carries `print:hidden`. Every report in
+ * this app is period-scoped, and an annual chart has no place in a printed month's
+ * pack: it would put a year of figures on a sheet whose header claims November.
+ */
 export function YearlyProfitChart({ data, year }: Props) {
 	const t = useTranslations("pages.reports");
 	const locale = useLocale();
@@ -74,7 +82,7 @@ export function YearlyProfitChart({ data, year }: Props) {
 		: "";
 
 	return (
-		<Card>
+		<Card className="print:hidden">
 			<CardHeader title={t("yearlyProfit.title", { year })} />
 			<div className="px-5 pb-4 pt-3">
 				{/* Detail panel — shows selected or hovered month; no tooltip needed */}
