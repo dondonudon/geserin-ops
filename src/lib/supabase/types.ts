@@ -1155,6 +1155,22 @@ export type Database = {
 			};
 		};
 		Views: {
+			/**
+			 * Drift detector from migration 017. Two invariants only — payment on a
+			 * settled termin while another owes (and its overpaid-leaf symptom), and
+			 * termin allocation above the master — plus trigger-gap checks. Silent by
+			 * design about jobs without invoices, unsplit invoices and under-allocation.
+			 */
+			invoice_integrity_issues: {
+				Row: {
+					issue: string;
+					job_id: string;
+					invoice_id: string;
+					invoice_number: string;
+					detail: string;
+				};
+				Relationships: [];
+			};
 			job_profit_summary: {
 				Row: {
 					job_id: string;

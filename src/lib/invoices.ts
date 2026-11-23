@@ -64,3 +64,28 @@ export function billableLeaves<T extends { id: string; parent_invoice_id: string
 	);
 	return invoices.filter((i) => !parentIds.has(i.id));
 }
+
+type PayableLeaf = {
+	id: string;
+	status: string;
+	total_amount: number;
+	paid_amount: number;
+};
+
+/**
+ * Invariant A — which leaves a payment may be pointed at.
+ *
+ * While any leaf of the job still owes money, only the leaves that owe are
+ * offered: pointing cash at an already-settled termin silently over-applies it
+ * and leaves the owed termin looking unpaid. Once nothing owes, every live leaf
+ * stays payable — a late/rounding payment must still have a home rather than
+ * falling through to an unattached job-level payment.
+ *
+ * Assumes leaves (see `billableLeaves`); cancelled ones are dropped either way.
+ * No assumption about how many termins exist or how the total is split.
+ */
+export function payableLeaves<T extends PayableLeaf>(leaves: T[]): T[] {
+	const live = leaves.filter((l) => l.status !== "cancelled");
+	const anyOwes = live.some((l) => l.paid_amount < l.total_amount);
+	return anyOwes ? live.filter((l) => l.paid_amount < l.total_amount) : live;
+}

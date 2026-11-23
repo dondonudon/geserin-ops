@@ -3,6 +3,7 @@ import {
 	billableLeaves,
 	deriveInvoiceStatus,
 	deriveJobRevenue,
+	payableLeaves,
 	rollupMasterPaid,
 	splitSumStatus,
 } from "@/lib/invoices";
@@ -107,5 +108,62 @@ describe("billableLeaves", () => {
 	it("handles a mix of standalone + master-with-children", () => {
 		const leaves = billableLeaves([master, dp, pelunasan, standalone]);
 		expect(leaves.map((i) => i.id).sort()).toEqual(["dp", "pl", "s"]);
+	});
+});
+
+// ---------------------------------------------------------------------------
+// payableLeaves (Invariant A)
+// ---------------------------------------------------------------------------
+describe("payableLeaves", () => {
+	const leaf = (id: string, total: number, paid: number, status = "sent") => ({
+		id,
+		status,
+		total_amount: total,
+		paid_amount: paid,
+	});
+
+	it("drops a settled termin while another termin still owes", () => {
+		// The production bug: DP settled first, Pelunasan issued later, final
+		// payment defaulted onto the DP.
+		const leaves = payableLeaves([leaf("dp", 525_000, 525_000, "paid"), leaf("pl", 1_225_000, 0)]);
+		expect(leaves.map((l) => l.id)).toEqual(["pl"]);
+	});
+
+	it("keeps a partially paid termin alongside a settled one", () => {
+		const leaves = payableLeaves([
+			leaf("dp", 500_000, 500_000, "paid"),
+			leaf("t2", 500_000, 200_000, "partially_paid"),
+			leaf("t3", 500_000, 0),
+		]);
+		expect(leaves.map((l) => l.id)).toEqual(["t2", "t3"]);
+	});
+
+	it("keeps the settled leaf when nothing owes (lone settled invoice)", () => {
+		// A blanket `status !== paid` filter would return [] here and push the next
+		// payment to an unattached job-level one.
+		const leaves = payableLeaves([leaf("only", 1_000_000, 1_000_000, "paid")]);
+		expect(leaves.map((l) => l.id)).toEqual(["only"]);
+	});
+
+	it("returns [] for a job with no leaves (no invoice yet)", () => {
+		expect(payableLeaves([])).toEqual([]);
+	});
+
+	it("always drops cancelled leaves, even when nothing else owes", () => {
+		const leaves = payableLeaves([
+			leaf("dead", 900_000, 0, "cancelled"),
+			leaf("only", 1_000_000, 1_000_000, "paid"),
+		]);
+		expect(leaves.map((l) => l.id)).toEqual(["only"]);
+	});
+
+	it("makes no assumption about the split ratio or termin count", () => {
+		const leaves = payableLeaves([
+			leaf("a", 1_400_000, 0),
+			leaf("b", 300_000, 0),
+			leaf("c", 100_000, 0),
+			leaf("d", 200_000, 0),
+		]);
+		expect(leaves.map((l) => l.id)).toEqual(["a", "b", "c", "d"]);
 	});
 });

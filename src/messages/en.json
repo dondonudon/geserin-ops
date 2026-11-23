@@ -104,7 +104,12 @@
 			"review": "Review",
 			"send": "Send",
 			"collect": "Collect",
-			"fix": "Fix"
+			"fix": "Fix",
+			"integrityOverpaid": "Termin overpaid",
+			"integrityOverAllocation": "Termins exceed master total",
+			"integrityStaleStatus": "Invoice status out of sync",
+			"integrityMismatch": "Payment on another job's invoice",
+			"integrityGeneric": "Invoice data needs review"
 		},
 		"kpi": {
 			"activeJobs": "Active jobs this month",
@@ -899,7 +904,8 @@
 			"downloadInvoicePdf": "Download Invoice PDF",
 			"backToList": "Invoices",
 			"terminBreakdown": "Termin breakdown",
-			"belowPaid": "Amount can't be below what's already paid ({paid})."
+			"belowPaid": "Amount can't be below what's already paid ({paid}).",
+			"syncToRevenue": "Sync to {revenue}"
 		},
 		"estimation": {
 			"newTitle": "New Estimation",
@@ -1177,6 +1183,7 @@
 			"applyTo": "Apply to",
 			"jobLevel": "Job-level (no invoice)",
 			"appliesTo": "Applies to: {target}",
+			"terminRemaining": "Remaining on this termin: {amount}",
 			"attachExisting": "Attach existing payment",
 			"attach": "Attach"
 		},

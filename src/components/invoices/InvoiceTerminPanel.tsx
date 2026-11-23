@@ -59,8 +59,12 @@ export function InvoiceTerminPanel({
 	const [editingId, setEditingId] = useState<string | null>(null);
 	const [editForm, setEditForm] = useState({ amount: "", label: "" });
 
+	// Cancelled termins still list (with their badge) but allocate nothing: keeping
+	// them out of the sum and out of the "remaining" prefill is what makes a
+	// cancel/re-issue cycle bill the right amount next.
+	const liveTermins = termins.filter((c) => c.status !== "cancelled");
 	const sum = splitSumStatus(
-		termins.map((c) => c.total_amount),
+		liveTermins.map((c) => c.total_amount),
 		masterTotal,
 	);
 
@@ -70,13 +74,13 @@ export function InvoiceTerminPanel({
 	 * children always sum to the master total.
 	 */
 	function openTerminForm() {
-		const alreadySplit = termins.reduce((s, c) => s + c.total_amount, 0);
+		const alreadySplit = liveTermins.reduce((s, c) => s + c.total_amount, 0);
 		const outstanding = Math.max(masterTotal - alreadySplit, 0);
 		// Client component: browser runs in Jakarta time, so local date is correct.
 		const due = new Date();
 		due.setDate(due.getDate() + dueDays);
 		const dueDate = due.toLocaleDateString("en-CA");
-		if (termins.length === 0) {
+		if (liveTermins.length === 0) {
 			setForm({ amount: String(Math.round(masterTotal * 0.3)), label: "DP", due_date: dueDate });
 		} else {
 			setForm({ amount: String(outstanding), label: "Pelunasan", due_date: dueDate });
@@ -254,10 +258,10 @@ export function InvoiceTerminPanel({
 				</div>
 			)}
 
-			{termins.length > 0 && sum !== "ok" && (
+			{liveTermins.length > 0 && sum !== "ok" && (
 				<Badge tone="pending">
 					{t("sumWarning", {
-						sum: formatShort(termins.reduce((s, c) => s + c.total_amount, 0)),
+						sum: formatShort(liveTermins.reduce((s, c) => s + c.total_amount, 0)),
 						total: formatShort(masterTotal),
 					})}
 				</Badge>

@@ -25,7 +25,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
 			.select(`
         *,
         jobs(
-          id, job_number, move_date,
+          id, job_number, move_date, revenue,
           proposals(leads(id, lead_addresses(role, seq, address), customers(id, prefix, name, phone, email, type, company_name, address)))
         )
       `)
@@ -87,6 +87,10 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
 	]);
 
 	const isMaster = (children ?? []).length > 0;
+	// Container semantics follow the DB derivation (migration 017): only LIVE
+	// children make a master a container. A master whose termins were all cancelled
+	// is a standalone invoice again, so it keeps its own editable total.
+	const hasLiveChildren = (children ?? []).some((c) => c.status !== "cancelled");
 	// A top-level invoice (no parent) can be split into termin — offer the "Add
 	// termin" flow here so splitting is reachable right where creation redirects.
 	const isTopLevel = invoice.parent_invoice_id === null && invoice.status !== "cancelled";
@@ -121,6 +125,7 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
 		id: string;
 		job_number: string;
 		move_date: string | null;
+		revenue: number | null;
 		proposals: {
 			leads: {
 				id: string;
@@ -272,6 +277,10 @@ export default async function InvoiceDetailPage({ params }: { params: Promise<{ 
 								total={invoice.total_amount}
 								paid={invoice.paid_amount}
 								editable={invoice.status !== "cancelled"}
+								// A master that has children is a container: its total is derived
+								// from jobs.revenue, never hand-edited — a hand-edited container
+								// is how a master drifts below the termins it is meant to total.
+								expectedTotal={hasLiveChildren ? (job?.revenue ?? null) : null}
 							/>
 						</div>
 					</Card>

@@ -94,6 +94,7 @@ export default async function TodayPage() {
 		{ data: pendingSurveys },
 		{ data: draftProposals },
 		{ data: syncFailures },
+		{ data: integrityIssues },
 	] = await Promise.all([
 		// Server-side aggregate: no row count cap — totals are always accurate
 		supabase.rpc("get_ar_totals").single(),
@@ -140,6 +141,14 @@ export default async function TodayPage() {
 			.eq("status", "scheduled")
 			.gte("move_date", today)
 			.limit(5),
+		// Data-quality drift (migration 017). Deliberately silent about jobs with no
+		// invoice, unsplit invoices and under-allocated splits — only contradictions.
+		// Returns null data until the view exists, so deploying ahead of the
+		// migration degrades to "nothing to report" instead of breaking the page.
+		supabase
+			.from("invoice_integrity_issues")
+			.select("issue, job_id, invoice_id, invoice_number")
+			.limit(20),
 	]);
 
 	const overdue = (overdueInvoices ?? []) as { id: string; outstanding: number }[];
@@ -153,6 +162,21 @@ export default async function TodayPage() {
 	const totalOutstanding = Number(arTotals?.total_outstanding ?? 0);
 	const overdueAmount = Number(arTotals?.overdue_amount ?? 0);
 	const moves = (todaysMoves ?? []) as TodayJob[];
+	const integrity = (integrityIssues ?? []) as {
+		issue: string;
+		job_id: string;
+		invoice_id: string;
+		invoice_number: string;
+	}[];
+	// Surfaced as plain "needs review" rows: the fix is always either re-targeting
+	// the payment or editing a termin, so the invoice page is the right destination.
+	const integrityTitle = (issue: string) => {
+		if (issue === "overpaid_leaf") return t("queue.integrityOverpaid");
+		if (issue === "termin_over_allocation") return t("queue.integrityOverAllocation");
+		if (issue === "stale_status") return t("queue.integrityStaleStatus");
+		if (issue === "payment_invoice_job_mismatch") return t("queue.integrityMismatch");
+		return t("queue.integrityGeneric");
+	};
 
 	// ── Build the "Needs you" action queue ──────────────────────────────────
 	type Item = {
@@ -212,6 +236,15 @@ export default async function TodayPage() {
 			sub: `#${j.job_number}`,
 			action: t("queue.fix"),
 			href: `/jobs/${j.id}`,
+		})),
+		...integrity.slice(0, 3).map((i) => ({
+			id: `integrity-${i.issue}-${i.invoice_id}`,
+			icon: <AlertTriangle size={16} />,
+			tone: "danger" as const,
+			title: integrityTitle(i.issue),
+			sub: i.invoice_number,
+			action: t("queue.review"),
+			href: `/invoices/${i.invoice_id}`,
 		})),
 	];
 
