@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { updateProposalCustomFields } from "@/app/(dashboard)/proposals/[id]/actions";
 import { Button, Card, CardHeader, Field, Input, Textarea } from "@/components/ui";
@@ -11,6 +12,8 @@ export function ProposalCustomFieldsEditor({
 	proposalId: string;
 	initial: ProposalCustomFields;
 }) {
+	const t = useTranslations("panels.proposalCustomFields");
+	const tButtons = useTranslations("common.buttons");
 	const [isPending, startTransition] = useTransition();
 	const [saved, setSaved] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -43,54 +46,43 @@ export function ProposalCustomFieldsEditor({
 				await updateProposalCustomFields(proposalId, cleaned);
 				setSaved(true);
 			} catch (e) {
-				setError(e instanceof Error ? e.message : "Gagal menyimpan");
+				setError(e instanceof Error ? e.message : t("saveError"));
 			}
 		});
 	}
 
 	return (
 		<Card>
-			<CardHeader
-				title={<span className="uppercase tracking-wide text-xs">Kustomisasi PDF</span>}
-			/>
+			<CardHeader title={<span className="uppercase tracking-wide text-xs">{t("title")}</span>} />
 			<div className="p-5 space-y-4">
-				<Field
-					label="Keterangan Harga"
-					hint='Ditampilkan setelah nominal harga, contoh: "/ trip", "/ hari"'
-				>
+				<Field label={t("priceSuffixLabel")} hint={t("priceSuffixHint")}>
 					<Input
 						value={fields.price_suffix ?? ""}
 						onChange={(e) => set("price_suffix", e.target.value)}
-						placeholder="/ trip"
+						placeholder={t("priceSuffixPlaceholder")}
 					/>
 				</Field>
 
-				<Field
-					label="Catatan Tambahan"
-					hint="Paragraf ekstra yang muncul setelah ketentuan pembayaran"
-				>
+				<Field label={t("customConditionsLabel")} hint={t("customConditionsHint")}>
 					<Textarea
 						value={fields.custom_conditions ?? ""}
 						onChange={(e) => set("custom_conditions", e.target.value)}
 						rows={3}
-						placeholder="Ketentuan atau catatan khusus lainnya..."
+						placeholder={t("customConditionsPlaceholder")}
 					/>
 				</Field>
 
-				<Field
-					label="Override Layanan Termasuk"
-					hint="Satu layanan per baris. Kosongkan untuk menggunakan pengaturan global."
-				>
+				<Field label={t("overrideServicesLabel")} hint={t("overrideServicesHint")}>
 					<Textarea
 						value={fields.override_services ?? ""}
 						onChange={(e) => set("override_services", e.target.value)}
 						rows={4}
-						placeholder={"Packing\nLoading\nRelokasi"}
+						placeholder={t("overrideServicesPlaceholder")}
 					/>
 				</Field>
 
 				<div>
-					<span className="block text-sm font-medium mb-1.5 text-ink">Halaman Detail Rekening</span>
+					<span className="block text-sm font-medium mb-1.5 text-ink">{t("bankPageLabel")}</span>
 					<label
 						htmlFor="include-bank-details"
 						className="flex items-center gap-2 cursor-pointer select-none"
@@ -102,19 +94,16 @@ export function ProposalCustomFieldsEditor({
 							onChange={(e) => setBankPage(e.target.checked)}
 							className="rounded border-line-strong text-primary focus-visible:ring-[var(--ring)]"
 						/>
-						<span className="text-sm text-ink">Sertakan halaman detail rekening bank</span>
+						<span className="text-sm text-ink">{t("includeBankDetails")}</span>
 					</label>
-					<p className="text-xs text-ink-faint mt-1">
-						Menambahkan satu halaman terpisah berisi nama bank, nomor rekening, dan atas nama di
-						akhir proposal.
-					</p>
+					<p className="text-xs text-ink-faint mt-1">{t("includeBankDetailsHint")}</p>
 				</div>
 
 				<div className="flex items-center gap-3 pt-1">
 					<Button onClick={handleSave} loading={isPending} size="sm">
-						{isPending ? "Menyimpan..." : "Simpan Kustomisasi"}
+						{isPending ? tButtons("saving") : t("save")}
 					</Button>
-					{saved && <span className="text-sm text-success-text">Tersimpan</span>}
+					{saved && <span className="text-sm text-success-text">{t("saved")}</span>}
 					{error && <span className="text-sm text-danger-text">{error}</span>}
 				</div>
 			</div>
