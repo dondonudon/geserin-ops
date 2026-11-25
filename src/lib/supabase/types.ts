@@ -1059,6 +1059,168 @@ export type Database = {
 					},
 				];
 			};
+			ga4_properties: {
+				Row: {
+					property_id: string;
+					label: string;
+					is_active: boolean;
+					created_at: string;
+					updated_at: string;
+				};
+				Insert: {
+					property_id: string;
+					label: string;
+					is_active?: boolean;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Update: {
+					property_id?: string;
+					label?: string;
+					is_active?: boolean;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Relationships: [];
+			};
+			ga4_daily: {
+				Row: {
+					property_id: string;
+					metric_date: string;
+					channel_group: string;
+					sessions: number;
+					active_users: number;
+					conversions: number;
+					engagement_rate: number;
+					synced_at: string;
+				};
+				Insert: {
+					property_id: string;
+					metric_date: string;
+					channel_group: string;
+					sessions?: number;
+					active_users?: number;
+					conversions?: number;
+					engagement_rate?: number;
+					synced_at?: string;
+				};
+				Update: {
+					property_id?: string;
+					metric_date?: string;
+					channel_group?: string;
+					sessions?: number;
+					active_users?: number;
+					conversions?: number;
+					engagement_rate?: number;
+					synced_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "ga4_daily_property_id_fkey";
+						columns: ["property_id"];
+						isOneToOne: false;
+						referencedRelation: "ga4_properties";
+						referencedColumns: ["property_id"];
+					},
+				];
+			};
+			ga4_source_daily: {
+				Row: {
+					property_id: string;
+					metric_date: string;
+					source: string;
+					medium: string;
+					sessions: number;
+					active_users: number;
+					conversions: number;
+					engagement_rate: number;
+					synced_at: string;
+				};
+				Insert: {
+					property_id: string;
+					metric_date: string;
+					source: string;
+					medium: string;
+					sessions?: number;
+					active_users?: number;
+					conversions?: number;
+					engagement_rate?: number;
+					synced_at?: string;
+				};
+				Update: {
+					property_id?: string;
+					metric_date?: string;
+					source?: string;
+					medium?: string;
+					sessions?: number;
+					active_users?: number;
+					conversions?: number;
+					engagement_rate?: number;
+					synced_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "ga4_source_daily_property_id_fkey";
+						columns: ["property_id"];
+						isOneToOne: false;
+						referencedRelation: "ga4_properties";
+						referencedColumns: ["property_id"];
+					},
+				];
+			};
+			ga4_sync_runs: {
+				Row: {
+					id: string;
+					property_id: string;
+					sync_type: string;
+					status: string;
+					start_date: string;
+					end_date: string;
+					started_at: string;
+					completed_at: string | null;
+					channel_rows_synced: number;
+					source_rows_synced: number;
+					error_message: string | null;
+					metadata: Record<string, unknown>;
+				};
+				Insert: {
+					id?: string;
+					property_id: string;
+					sync_type: string;
+					status: string;
+					start_date: string;
+					end_date: string;
+					started_at?: string;
+					completed_at?: string | null;
+					channel_rows_synced?: number;
+					source_rows_synced?: number;
+					error_message?: string | null;
+					metadata?: Record<string, unknown>;
+				};
+				Update: {
+					id?: string;
+					property_id?: string;
+					sync_type?: string;
+					status?: string;
+					start_date?: string;
+					end_date?: string;
+					started_at?: string;
+					completed_at?: string | null;
+					channel_rows_synced?: number;
+					source_rows_synced?: number;
+					error_message?: string | null;
+					metadata?: Record<string, unknown>;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "ga4_sync_runs_property_id_fkey";
+						columns: ["property_id"];
+						isOneToOne: false;
+						referencedRelation: "ga4_properties";
+						referencedColumns: ["property_id"];
+					},
+				];
+			};
 			seo_page_query_daily: {
 				Row: {
 					property_id: string;
