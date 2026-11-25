@@ -15,6 +15,7 @@
 		"test:coverage": "vitest run --coverage",
 		"seo:backfill": "tsx --env-file=.env.local --tsconfig scripts/tsconfig.json scripts/backfill-search-console.ts",
 		"seo:inspect": "tsx --env-file=.env.local --tsconfig scripts/tsconfig.json scripts/inspect-search-console.ts",
+		"analytics:report": "tsx --env-file=.env.local --tsconfig scripts/tsconfig.json scripts/report-analytics.ts",
 		"storage:reencode": "tsx --env-file=.env.local --tsconfig scripts/tsconfig.json scripts/reencode-png-images.ts"
 	},
 	"dependencies": {
