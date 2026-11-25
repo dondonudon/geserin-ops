@@ -75,6 +75,12 @@ describe("normalizeErrorCode", () => {
 		expect(normalizeErrorCode(429)).toBe("RATE_LIMITED");
 		expect(normalizeErrorCode(502)).toBe("GOOGLE_API_ERROR");
 	});
+
+	it("recognizes a retired API version instead of a generic bad request", () => {
+		const detail =
+			'{"errorCode":{"requestError":"UNSUPPORTED_VERSION"},"message":"Version v22 is deprecated. Requests to this version will be blocked."}';
+		expect(normalizeErrorCode(400, detail)).toBe("UNSUPPORTED_VERSION");
+	});
 });
 
 describe("searchStream", () => {
