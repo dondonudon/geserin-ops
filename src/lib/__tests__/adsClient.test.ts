@@ -64,10 +64,10 @@ describe("loadAdsCredentials", () => {
 		);
 	});
 
-	it("reports a missing developer token separately from missing OAuth", () => {
-		expect(() => loadAdsCredentials(without(FULL_ENV, "ADS_DEVELOPER_TOKEN"))).toThrow(
-			/ADS_DEVELOPER_TOKEN/,
-		);
+	it("works without a developer token, which was sunset on 2026-09-09", () => {
+		const parsed = loadAdsCredentials(without(FULL_ENV, "ADS_DEVELOPER_TOKEN"));
+		expect(parsed.developerToken).toBeUndefined();
+		expect(parsed.customerId).toBe("1234567890");
 	});
 
 	it("rejects a customer id that is not 10 digits", () => {
@@ -143,8 +143,8 @@ describe("adsIsConfigured", () => {
 		expect(adsIsConfigured(SA_ENV)).toBe(true);
 	});
 
-	it("is false without a developer token, which no auth mode can substitute for", () => {
-		expect(adsIsConfigured(without(SA_ENV, "ADS_DEVELOPER_TOKEN"))).toBe(false);
+	it("is true without a developer token, now that access is decided by the Cloud project", () => {
+		expect(adsIsConfigured(without(SA_ENV, "ADS_DEVELOPER_TOKEN"))).toBe(true);
 	});
 });
 
@@ -159,6 +159,15 @@ describe("normalizeErrorCode", () => {
 		expect(normalizeErrorCode(401)).toBe("INVALID_CREDENTIALS");
 		expect(normalizeErrorCode(429)).toBe("RATE_LIMITED");
 		expect(normalizeErrorCode(502)).toBe("GOOGLE_API_ERROR");
+	});
+
+	it("recognizes a Cloud project that may only touch test accounts", () => {
+		// v25+ names it; v24 and earlier say ACTION_NOT_PERMITTED for the same state.
+		const v25 = '{"errorCode":{"authorizationError":"CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION"}}';
+		expect(normalizeErrorCode(403, v25)).toBe("PROJECT_NOT_APPROVED");
+		expect(
+			normalizeErrorCode(403, '{"errorCode":{"authorizationError":"ACTION_NOT_PERMITTED"}}'),
+		).toBe("PROJECT_NOT_APPROVED");
 	});
 
 	it("recognizes a retired API version instead of a generic bad request", () => {
@@ -264,5 +273,20 @@ describe("searchStream", () => {
 		const headers = init.headers as Record<string, string>;
 		expect(headers["developer-token"]).toBe("dev-token");
 		expect(headers["login-customer-id"]).toBe("9999999999");
+	});
+
+	it("omits the sunset developer-token header when none is configured", async () => {
+		const fetchImpl = vi.fn(async () => new Response(JSON.stringify([]), { status: 200 }));
+
+		await searchStream("q", {
+			auth: resolveAdsAuth(without(SA_ENV, "ADS_DEVELOPER_TOKEN")),
+			accessToken: "cached",
+			fetchImpl: fetchImpl as unknown as typeof fetch,
+		});
+
+		const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+		const headers = init.headers as Record<string, string>;
+		expect(headers).not.toHaveProperty("developer-token");
+		expect(headers.Authorization).toBe("Bearer cached");
 	});
 });
