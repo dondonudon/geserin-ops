@@ -1059,6 +1059,124 @@ export type Database = {
 					},
 				];
 			};
+			ads_campaign_daily: {
+				Row: {
+					customer_id: string;
+					metric_date: string;
+					campaign_id: string;
+					campaign_name: string;
+					impressions: number;
+					clicks: number;
+					cost_idr: number;
+					conversions: number;
+					synced_at: string;
+				};
+				Insert: {
+					customer_id: string;
+					metric_date: string;
+					campaign_id: string;
+					campaign_name?: string;
+					impressions?: number;
+					clicks?: number;
+					cost_idr?: number;
+					conversions?: number;
+					synced_at?: string;
+				};
+				Update: {
+					customer_id?: string;
+					metric_date?: string;
+					campaign_id?: string;
+					campaign_name?: string;
+					impressions?: number;
+					clicks?: number;
+					cost_idr?: number;
+					conversions?: number;
+					synced_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "ads_campaign_daily_customer_id_fkey";
+						columns: ["customer_id"];
+						isOneToOne: false;
+						referencedRelation: "ads_customers";
+						referencedColumns: ["customer_id"];
+					},
+				];
+			};
+			ads_customers: {
+				Row: {
+					customer_id: string;
+					label: string;
+					is_active: boolean;
+					created_at: string;
+					updated_at: string;
+				};
+				Insert: {
+					customer_id: string;
+					label: string;
+					is_active?: boolean;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Update: {
+					customer_id?: string;
+					label?: string;
+					is_active?: boolean;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Relationships: [];
+			};
+			ads_sync_runs: {
+				Row: {
+					id: string;
+					customer_id: string;
+					sync_type: string;
+					status: string;
+					start_date: string;
+					end_date: string;
+					started_at: string;
+					completed_at: string | null;
+					campaign_rows_synced: number;
+					error_message: string | null;
+					metadata: Record<string, unknown>;
+				};
+				Insert: {
+					id?: string;
+					customer_id: string;
+					sync_type: string;
+					status: string;
+					start_date: string;
+					end_date: string;
+					started_at?: string;
+					completed_at?: string | null;
+					campaign_rows_synced?: number;
+					error_message?: string | null;
+					metadata?: Record<string, unknown>;
+				};
+				Update: {
+					id?: string;
+					customer_id?: string;
+					sync_type?: string;
+					status?: string;
+					start_date?: string;
+					end_date?: string;
+					started_at?: string;
+					completed_at?: string | null;
+					campaign_rows_synced?: number;
+					error_message?: string | null;
+					metadata?: Record<string, unknown>;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "ads_sync_runs_customer_id_fkey";
+						columns: ["customer_id"];
+						isOneToOne: false;
+						referencedRelation: "ads_customers";
+						referencedColumns: ["customer_id"];
+					},
+				];
+			};
 			ga4_properties: {
 				Row: {
 					property_id: string;
