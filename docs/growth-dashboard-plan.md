@@ -6,10 +6,11 @@
 > business data (leads → jobs → revenue), and an AI "Growth Advisor" that turns
 > deterministic signals into prioritized recommendations.
 
-> **Status (2026-10-29): PLANNED — not started.** Phase 0 progress: Google Ads
-> developer token **Basic access approved**; OAuth brand verification in
-> progress (privacy policy expanded, awaiting re-verification). See
-> `docs/growth-phase0-setup.md` for the step-by-step external setup checklist.
+> **Status (2026-11-25): IN PROGRESS.** PR 2 (GA4 ingestion) and PR 4 (Ads
+> ingestion) are merged; migrations 018 and 019 are applied. Phase 0 is complete
+> except Google Ads **project access**, which is now a Cloud-project setting
+> (`Explorer`) rather than a developer token — developer tokens were sunset
+> 2026-09-09. See `docs/growth-phase0-setup.md` for the external setup checklist.
 
 ---
 
@@ -103,13 +104,18 @@ compute metrics itself.
 
 Longest lead times first. Nothing in this section needs code.
 
-1. **Google Ads developer token** — Google Ads account → Tools → API Center →
-   apply (Basic access). Takes days. Blocks Phase 2 only.
-2. **OAuth client + refresh token** — in the same GCP project as the existing
-   service account: configure an OAuth consent screen, create an OAuth client,
-   run the one-time consent flow (a tiny local script is acceptable) and mint a
-   **refresh token**. The Ads API cannot use the plain service account for the
-   owner's own Ads account without Workspace domain-wide delegation.
+1. ~~**Google Ads developer token**~~ — **obsolete.** Developer tokens were
+   sunset 2026-09-09, and API Center no longer accepts applications. Access is
+   now a property of the **Cloud project** that owns the credentials: enabling
+   the API grants *Test* (test accounts only), and *Explorer* is self-serve on
+   the [Google Ads API Overview](https://console.cloud.google.com/google/ads-apis/overview)
+   page with automated review. `ADS_DEVELOPER_TOKEN` is optional and ignored if
+   sent — see `docs/growth-phase0-setup.md` §D.
+2. ~~**OAuth client + refresh token**~~ — **not required either.** A service
+   account works without Workspace domain-wide delegation; you add its email as
+   a **user inside the Ads account** (`Admin → Access and security`). Google
+   recommends this over OAuth. OAuth remains a fallback only for orgs that
+   forbid service-account keys.
    Store: `ADS_CLIENT_ID`, `ADS_CLIENT_SECRET`, `ADS_REFRESH_TOKEN`,
    `ADS_CUSTOMER_ID` (the 10-digit account id, no dashes).
 3. **GA4 property access** — GA4 Admin → Property Access Management → add the
@@ -219,12 +225,14 @@ Same containment rules, now covering three more sync paths:
 
 ### 6.1 Client — `src/lib/google-ads/client.ts`
 
-- Auth: OAuth2 refresh-token flow — `POST
-  https://oauth2.googleapis.com/token` with `ADS_CLIENT_ID` +
-  `ADS_CLIENT_SECRET` + `ADS_REFRESH_TOKEN` (+ `grant_type=refresh_token`).
-  Cache the access token in module scope until expiry.
+- Auth: **service account first** (`ADS_SERVICE_ACCOUNT_KEY`, falling back to
+  `GSC_SERVICE_ACCOUNT_KEY`), OAuth2 refresh token only as a fallback. Cache the
+  access token in module scope until expiry. Access level comes from the Cloud
+  project, not from a developer token.
 - Endpoint:
-  `POST https://googleads.googleapis.com/v18/customers/{ADS_CUSTOMER_ID}/googleAds:searchStream`
+  `POST https://googleads.googleapis.com/v26/customers/{ADS_CUSTOMER_ID}/googleAds:searchStream`
+  (v18 is long retired; v22 is deprecated and blocked. v25+ is also required for
+  the actionable `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION` error.)
   with GAQL:
   ```gaql
   SELECT campaign.id, campaign.name, segments.date,
@@ -420,8 +428,9 @@ PR 7 is unblocked after PR 6 and needs only `GEMINI_API_KEY`.
 
 ## 13. Risks & open questions
 
-- **Google Ads API v18 + dev-token approval** is the schedule risk; the build
-  order deliberately front-runs it (PRs 2–3, 6–7 don't need it).
+- ~~**Google Ads API v18 + dev-token approval**~~ — resolved by the 2026-09-09
+  sunset. The remaining schedule risk is a **Cloud project access upgrade**
+  (Explorer), which is self-serve but can be rejected on free-trial billing.
 - **Vercel cron budget:** chaining three syncs into one daily run should stay
   well under `maxDuration=60` at this data volume; revisit if not.
 - **GA4 conversions require a key event to exist** (e.g. WhatsApp-click or

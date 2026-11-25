@@ -21,18 +21,23 @@ import type { AdsCampaignRow, AdsCredentials, AdsErrorCode, AdsSearchStreamChunk
  */
 
 /**
- * API version is pinned by env so a deprecated version can be bumped without a
- * code change.
+ * API version, overridable by env so a retirement is a one-line fix.
  *
- * Version churn is the sharpest edge in this API: Google retires versions about
- * a year after release, and a retired version answers with an HTML 404 (before
- * the API is enabled) or `UNSUPPORTED_VERSION` (after). Measured 2026-11-25:
- * v17–v21 retired, v22 deprecated-and-blocked, v23–v26 accepted.
+ * Two separate reasons to stay at v25+:
  *
- * When this needs bumping again, probe rather than guess: ask several versions
- * for the same query and read `requestError`. The floor moves roughly quarterly.
+ * 1. Retirement. Measured 2026-11-25: v17–v21 retired, v22 deprecated and
+ *    blocked, v23–v26 accepted. A retired version answers with Google's HTML
+ *    404 page before the API is enabled and `UNSUPPORTED_VERSION` after, so the
+ *    failure looks like a wrong URL or a bad request rather than a dead version.
+ * 2. Error quality. v25+ reports a Cloud project that is not approved for
+ *    production as `CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION`; v24 and earlier
+ *    report the same condition as `ACTION_NOT_PERMITTED`, which reads like a
+ *    permission problem on the account and sends you looking in the wrong place.
+ *
+ * When bumping, probe rather than guess: ask several versions for the same
+ * query and read `requestError`. The floor moves roughly quarterly.
  */
-export const DEFAULT_ADS_API_VERSION = "v24";
+export const DEFAULT_ADS_API_VERSION = "v26";
 
 const TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 /** Refresh a little early so a request never races the expiry. */
@@ -88,12 +93,16 @@ function normalizeCustomerId(raw: string | undefined): string {
 	return customerId;
 }
 
-function requireDeveloperToken(env: Env): string {
-	const token = env.ADS_DEVELOPER_TOKEN?.trim();
-	if (!token) {
-		throw new AdsError("MISSING_CONFIGURATION", "ADS_DEVELOPER_TOKEN is not configured");
-	}
-	return token;
+/**
+ * The developer token is optional.
+ *
+ * Developer tokens were sunset on 2026-09-09. The header is still accepted and
+ * ignored, so it is sent when present and omitted otherwise. What actually gates
+ * production access now is the access level of the Cloud project that owns the
+ * credentials — see `PROJECT_NOT_APPROVED`.
+ */
+function optionalDeveloperToken(env: Env): string | undefined {
+	return env.ADS_DEVELOPER_TOKEN?.trim() || undefined;
 }
 
 /**
@@ -120,7 +129,7 @@ export function loadAdsCredentials(env: Env = process.env as Env): AdsCredential
 	}
 
 	return {
-		developerToken: requireDeveloperToken(env),
+		developerToken: optionalDeveloperToken(env),
 		clientId: (map.clientId ?? "").trim(),
 		clientSecret: (map.clientSecret ?? "").trim(),
 		refreshToken: (map.refreshToken ?? "").trim(),
@@ -169,7 +178,7 @@ export function loadAdsServiceAccountKey(
 export type AdsAuth =
 	| {
 			kind: "service-account";
-			developerToken: string;
+			developerToken?: string;
 			customerId: string;
 			loginCustomerId?: string;
 			key: AdsServiceAccountKey;
@@ -189,7 +198,7 @@ export function resolveAdsAuth(env: Env = process.env as Env): AdsAuth {
 	if (key) {
 		return {
 			kind: "service-account",
-			developerToken: requireDeveloperToken(env),
+			developerToken: optionalDeveloperToken(env),
 			customerId: normalizeCustomerId(env.ADS_CUSTOMER_ID),
 			loginCustomerId,
 			key,
@@ -229,6 +238,17 @@ export function normalizeErrorCode(status: number, detail?: string): AdsErrorCod
 	// is the only way to make it actionable.
 	if (detail !== undefined && /UNSUPPORTED_VERSION|is deprecated|version.+blocked/i.test(detail)) {
 		return "UNSUPPORTED_VERSION";
+	}
+	// Since the developer-token sunset, "this project may only touch test
+	// accounts" is the single most likely 403 — and the fix is an application on
+	// the Cloud project, not anything to do with the Ads account.
+	if (
+		detail !== undefined &&
+		/CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION|ACTION_NOT_PERMITTED|not approved for production/i.test(
+			detail,
+		)
+	) {
+		return "PROJECT_NOT_APPROVED";
 	}
 	if (status === 401) return "INVALID_CREDENTIALS";
 	if (status === 403) {
@@ -364,9 +384,11 @@ export async function searchStream(
 
 	const headers: Record<string, string> = {
 		Authorization: `Bearer ${token}`,
-		"developer-token": developerToken,
 		"content-type": "application/json",
 	};
+	// Sunset header: harmless while Google still accepts it, and the API starts
+	// rejecting it in a future major version, so it is sent only if configured.
+	if (developerToken) headers["developer-token"] = developerToken;
 	if (loginCustomerId) headers["login-customer-id"] = loginCustomerId;
 
 	const res = await fetchImpl(
