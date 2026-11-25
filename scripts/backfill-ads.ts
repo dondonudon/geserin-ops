@@ -16,7 +16,7 @@
  * state, not a script failure.
  */
 
-import { adsIsConfigured, loadAdsCredentials } from "@/lib/google-ads/client";
+import { adsIsConfigured, resolveAdsAuth } from "@/lib/google-ads/client";
 import { adsSyncWindow } from "@/lib/google-ads/dates";
 import { syncAdsCustomer } from "@/lib/google-ads/sync";
 import { todayInJakarta } from "@/lib/utils";
@@ -108,7 +108,10 @@ async function main(): Promise<void> {
 		return;
 	}
 
-	const customerId = args.customerId || loadAdsCredentials().customerId;
+	const auth = resolveAdsAuth();
+	const customerId =
+		args.customerId ||
+		(auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId);
 	const today = todayInJakarta();
 	const base = adsSyncWindow(today, { lookbackDays: args.days });
 	const window =
