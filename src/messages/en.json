@@ -17,6 +17,7 @@
 		"reports": "Reports",
 		"growth": "Growth",
 		"seo": "SEO",
+		"analytics": "Analytics",
 		"settings": "Settings",
 		"signOut": "Sign out",
 		"groups": {
@@ -498,6 +499,71 @@
 			},
 			"empty": {
 				"noProperty": "No SEO property configured yet. Seed one to start tracking Search Console data."
+			}
+		},
+		"ga4": {
+			"title": "Traffic Analytics",
+			"subtitle": "Google Analytics 4 · {property}",
+			"range": {
+				"label": "Date range",
+				"28d": "Last 28 days",
+				"3m": "Last 3 months"
+			},
+			"kpi": {
+				"sessions": "Sessions",
+				"activeUsers": "Active users",
+				"conversions": "Conversions",
+				"engagementRate": "Engagement rate",
+				"vsPrevious": "vs previous period",
+				"new": "New",
+				"noChange": "No change"
+			},
+			"trend": {
+				"title": "Sessions per day",
+				"caption": "Days with no data are not plotted",
+				"empty": "No daily data in this range yet.",
+				"aria": "Daily sessions from {from} to {to}, {total} in total"
+			},
+			"channels": {
+				"title": "Channels",
+				"channel": "Channel",
+				"sessions": "Sessions",
+				"share": "Share",
+				"users": "Users",
+				"conversions": "Conversions",
+				"engagement": "Engagement",
+				"empty": "No channel data in this range yet."
+			},
+			"sources": {
+				"title": "Sources",
+				"source": "Source",
+				"medium": "Medium",
+				"sessions": "Sessions",
+				"share": "Share",
+				"users": "Users",
+				"conversions": "Conversions",
+				"engagement": "Engagement",
+				"empty": "No source data in this range yet.",
+				"showing": "Top {shown} of {total}"
+			},
+			"sync": {
+				"title": "Data sync",
+				"lastUpdated": "Last updated {time}",
+				"dataThrough": "Data through {date}",
+				"healthy": "Healthy",
+				"running": "Sync running…",
+				"partial": "Partial sync",
+				"failed": "Last sync failed",
+				"failedReason": "Reason: {code}",
+				"never": "Never synced yet",
+				"historicalNote": "Historical data is unaffected and still shown."
+			},
+			"empty": {
+				"noProperty": "No GA4 property connected yet.",
+				"noPropertyHint": "Add a row to ga4_properties and run the GA4 sync.",
+				"noData": "No analytics data for this range yet.",
+				"noDataHint": "GA4's batch pipeline lags 24–48 hours and the sync stops two days before today, so a fresh window can legitimately be empty.",
+				"noDataThrough": "The newest data available is {date}."
 			}
 		},
 		"leads": {

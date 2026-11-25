@@ -17,6 +17,7 @@
 		"reports": "Laporan",
 		"growth": "Pertumbuhan",
 		"seo": "SEO",
+		"analytics": "Analitik",
 		"settings": "Pengaturan",
 		"signOut": "Keluar",
 		"groups": {
@@ -498,6 +499,71 @@
 			},
 			"empty": {
 				"noProperty": "Belum ada properti SEO yang diatur. Tambahkan satu untuk mulai melacak data Search Console."
+			}
+		},
+		"ga4": {
+			"title": "Analitik Trafik",
+			"subtitle": "Google Analytics 4 · {property}",
+			"range": {
+				"label": "Rentang tanggal",
+				"28d": "28 hari terakhir",
+				"3m": "3 bulan terakhir"
+			},
+			"kpi": {
+				"sessions": "Sesi",
+				"activeUsers": "Pengguna aktif",
+				"conversions": "Konversi",
+				"engagementRate": "Tingkat interaksi",
+				"vsPrevious": "vs periode sebelumnya",
+				"new": "Baru",
+				"noChange": "Tidak berubah"
+			},
+			"trend": {
+				"title": "Sesi per hari",
+				"caption": "Hari tanpa data tidak digambar",
+				"empty": "Belum ada data harian pada rentang ini.",
+				"aria": "Sesi harian dari {from} sampai {to}, total {total}"
+			},
+			"channels": {
+				"title": "Kanal",
+				"channel": "Kanal",
+				"sessions": "Sesi",
+				"share": "Porsi",
+				"users": "Pengguna",
+				"conversions": "Konversi",
+				"engagement": "Interaksi",
+				"empty": "Belum ada data kanal pada rentang ini."
+			},
+			"sources": {
+				"title": "Sumber",
+				"source": "Sumber",
+				"medium": "Medium",
+				"sessions": "Sesi",
+				"share": "Porsi",
+				"users": "Pengguna",
+				"conversions": "Konversi",
+				"engagement": "Interaksi",
+				"empty": "Belum ada data sumber pada rentang ini.",
+				"showing": "{shown} teratas dari {total}"
+			},
+			"sync": {
+				"title": "Sinkronisasi data",
+				"lastUpdated": "Terakhir diperbarui {time}",
+				"dataThrough": "Data sampai {date}",
+				"healthy": "Sehat",
+				"running": "Sinkronisasi berjalan…",
+				"partial": "Sinkronisasi sebagian",
+				"failed": "Sinkronisasi terakhir gagal",
+				"failedReason": "Alasan: {code}",
+				"never": "Belum pernah disinkronkan",
+				"historicalNote": "Data historis tidak terpengaruh dan tetap ditampilkan."
+			},
+			"empty": {
+				"noProperty": "Belum ada properti GA4 yang terhubung.",
+				"noPropertyHint": "Tambahkan baris di ga4_properties lalu jalankan sinkronisasi GA4.",
+				"noData": "Belum ada data analitik pada rentang ini.",
+				"noDataHint": "Pipeline batch GA4 tertinggal 24–48 jam dan sinkronisasi berhenti dua hari sebelum hari ini, jadi rentang baru bisa kosong.",
+				"noDataThrough": "Data terbaru yang tersedia adalah {date}."
 			}
 		},
 		"leads": {

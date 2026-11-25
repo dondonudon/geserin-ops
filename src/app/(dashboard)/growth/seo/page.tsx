@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { PageHeader } from "@/components/ui";
+import { PageHeader, SyncStatusCard } from "@/components/ui";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
 	aggregateByPage,
@@ -25,7 +25,6 @@ import { RefreshButton } from "./components/RefreshButton";
 import { SeoDateRange } from "./components/SeoDateRange";
 import { SeoOpportunityTable } from "./components/SeoOpportunityTable";
 import { SeoSummaryCards } from "./components/SeoSummaryCards";
-import { SeoSyncStatus } from "./components/SeoSyncStatus";
 import { TargetKeywordTable } from "./components/TargetKeywordTable";
 import { TopPagesTable } from "./components/TopPagesTable";
 import { TopQueriesTable } from "./components/TopQueriesTable";
@@ -124,7 +123,7 @@ export default async function SeoDashboardPage({
 			<TopQueriesTable queries={topQueries} />
 			<TopPagesTable pages={topPages} />
 			<SeoOpportunityTable opportunities={opportunities} />
-			<SeoSyncStatus sync={latestSync} />
+			<SyncStatusCard sync={latestSync} namespace="pages.seo.sync" />
 		</div>
 	);
 }
