@@ -3,7 +3,9 @@ import {
 	adsIsConfigured,
 	clearAdsTokenCache,
 	loadAdsCredentials,
+	loadAdsServiceAccountKey,
 	normalizeErrorCode,
+	resolveAdsAuth,
 	searchStream,
 } from "@/lib/google-ads/client";
 import type { AdsCredentials } from "@/lib/google-ads/types";
@@ -16,6 +18,14 @@ const credentials: AdsCredentials = {
 	customerId: "1234567890",
 };
 
+/** `searchStream` takes a resolved auth mode, not loose credentials. */
+const oauthAuth = { kind: "oauth" as const, credentials };
+
+const SERVICE_ACCOUNT_JSON = JSON.stringify({
+	client_email: "geserin@geserin.iam.gserviceaccount.com",
+	private_key: "-----BEGIN PRIVATE KEY-----\nnot-a-real-key\n-----END PRIVATE KEY-----\n",
+});
+
 const FULL_ENV = {
 	ADS_DEVELOPER_TOKEN: "dev-token",
 	ADS_CLIENT_ID: "client-id",
@@ -23,6 +33,20 @@ const FULL_ENV = {
 	ADS_REFRESH_TOKEN: "refresh-token",
 	ADS_CUSTOMER_ID: "1234567890",
 };
+
+/** No OAuth variables at all — this is the configuration Ads should prefer. */
+const SA_ENV = {
+	ADS_DEVELOPER_TOKEN: "dev-token",
+	ADS_CUSTOMER_ID: "1234567890",
+	ADS_SERVICE_ACCOUNT_KEY: SERVICE_ACCOUNT_JSON,
+};
+
+/** Next's lint rejects `_omit` in a rest-destructure, so drop keys explicitly. */
+function without(env: Record<string, string>, key: string): Record<string, string> {
+	const copy = { ...env };
+	delete copy[key];
+	return copy;
+}
 
 beforeEach(() => {
 	clearAdsTokenCache();
@@ -34,9 +58,15 @@ describe("loadAdsCredentials", () => {
 		expect(parsed.customerId).toBe("1234567890");
 	});
 
-	it("names every missing variable in one message", () => {
+	it("names every missing OAuth variable in one message", () => {
 		expect(() => loadAdsCredentials({})).toThrow(
-			/developerToken.*clientId.*clientSecret.*refreshToken.*customerId/,
+			/Google Ads OAuth is not configured: missing clientId, clientSecret, refreshToken/,
+		);
+	});
+
+	it("reports a missing developer token separately from missing OAuth", () => {
+		expect(() => loadAdsCredentials(without(FULL_ENV, "ADS_DEVELOPER_TOKEN"))).toThrow(
+			/ADS_DEVELOPER_TOKEN/,
 		);
 	});
 
@@ -52,14 +82,69 @@ describe("loadAdsCredentials", () => {
 	});
 });
 
+describe("loadAdsServiceAccountKey", () => {
+	it("returns null when no key is present anywhere", () => {
+		expect(loadAdsServiceAccountKey({})).toBeNull();
+	});
+
+	it("falls back to the Search Console key, which is normally the same principal", () => {
+		const key = loadAdsServiceAccountKey({ GSC_SERVICE_ACCOUNT_KEY: SERVICE_ACCOUNT_JSON });
+		expect(key?.client_email).toBe("geserin@geserin.iam.gserviceaccount.com");
+	});
+
+	it("prefers a dedicated Ads key over the shared one", () => {
+		const dedicated = JSON.stringify({ client_email: "ads@example.com", private_key: "k" });
+		const key = loadAdsServiceAccountKey({
+			ADS_SERVICE_ACCOUNT_KEY: dedicated,
+			GSC_SERVICE_ACCOUNT_KEY: SERVICE_ACCOUNT_JSON,
+		});
+		expect(key?.client_email).toBe("ads@example.com");
+	});
+
+	it("rejects invalid JSON and an incomplete key", () => {
+		expect(() => loadAdsServiceAccountKey({ ADS_SERVICE_ACCOUNT_KEY: "{oops" })).toThrow(
+			/invalid JSON/,
+		);
+		expect(() =>
+			loadAdsServiceAccountKey({ ADS_SERVICE_ACCOUNT_KEY: '{"client_email":"a@b.c"}' }),
+		).toThrow(/client_email or private_key/);
+	});
+});
+
+describe("resolveAdsAuth", () => {
+	it("prefers the service account, and needs no OAuth variables to do so", () => {
+		const auth = resolveAdsAuth(SA_ENV);
+		expect(auth.kind).toBe("service-account");
+		expect(auth).toMatchObject({ developerToken: "dev-token", customerId: "1234567890" });
+	});
+
+	it("falls back to OAuth when only OAuth credentials exist", () => {
+		expect(resolveAdsAuth(FULL_ENV).kind).toBe("oauth");
+	});
+
+	it("explains both options when neither is configured", () => {
+		expect(() =>
+			resolveAdsAuth({ ADS_DEVELOPER_TOKEN: "t", ADS_CUSTOMER_ID: "1234567890" }),
+		).toThrow(/ADS_SERVICE_ACCOUNT_KEY[\s\S]*OAuth set/);
+	});
+});
+
 describe("adsIsConfigured", () => {
 	it("is false while any credential is absent", () => {
 		expect(adsIsConfigured({})).toBe(false);
 		expect(adsIsConfigured({ ...FULL_ENV, ADS_REFRESH_TOKEN: "" })).toBe(false);
 	});
 
-	it("is true with a full environment", () => {
+	it("is true with a full OAuth environment", () => {
 		expect(adsIsConfigured(FULL_ENV)).toBe(true);
+	});
+
+	it("is true with a service account and no OAuth variables at all", () => {
+		expect(adsIsConfigured(SA_ENV)).toBe(true);
+	});
+
+	it("is false without a developer token, which no auth mode can substitute for", () => {
+		expect(adsIsConfigured(without(SA_ENV, "ADS_DEVELOPER_TOKEN"))).toBe(false);
 	});
 });
 
@@ -97,7 +182,7 @@ describe("searchStream", () => {
 		);
 
 		const rows = await searchStream("SELECT campaign.id FROM campaign", {
-			credentials,
+			auth: oauthAuth,
 			accessToken: "cached",
 			fetchImpl: fetchImpl as unknown as typeof fetch,
 			version: "v22",
@@ -122,8 +207,8 @@ describe("searchStream", () => {
 			return new Response(JSON.stringify([]), { status: 200 });
 		});
 
-		await searchStream("q", { credentials, fetchImpl: fetchImpl as unknown as typeof fetch });
-		await searchStream("q", { credentials, fetchImpl: fetchImpl as unknown as typeof fetch });
+		await searchStream("q", { auth: oauthAuth, fetchImpl: fetchImpl as unknown as typeof fetch });
+		await searchStream("q", { auth: oauthAuth, fetchImpl: fetchImpl as unknown as typeof fetch });
 
 		const tokenCalls = fetchImpl.mock.calls.filter(([url]) =>
 			String(url).includes("oauth2.googleapis.com"),
@@ -135,7 +220,7 @@ describe("searchStream", () => {
 		const fetchImpl = vi.fn(async () => new Response("invalid_grant", { status: 400 }));
 
 		await expect(
-			searchStream("q", { credentials, fetchImpl: fetchImpl as unknown as typeof fetch }),
+			searchStream("q", { auth: oauthAuth, fetchImpl: fetchImpl as unknown as typeof fetch }),
 		).rejects.toMatchObject({ code: "INVALID_CREDENTIALS" });
 	});
 
@@ -146,10 +231,38 @@ describe("searchStream", () => {
 
 		await expect(
 			searchStream("q", {
-				credentials,
+				auth: oauthAuth,
 				accessToken: "cached",
 				fetchImpl: fetchImpl as unknown as typeof fetch,
 			}),
 		).rejects.toMatchObject({ code: "API_DISABLED" });
+	});
+
+	it("uses the service-account mode without ever calling the OAuth endpoint", async () => {
+		const fetchImpl = vi.fn(async () => new Response(JSON.stringify([]), { status: 200 }));
+
+		const rows = await searchStream("q", {
+			auth: resolveAdsAuth({
+				...SA_ENV,
+				ADS_LOGIN_CUSTOMER_ID: "999-999-9999",
+			}),
+			accessToken: "cached",
+			fetchImpl: fetchImpl as unknown as typeof fetch,
+			version: "v24",
+		});
+
+		expect(rows).toEqual([]);
+		// The mock is declared without parameters, so widen the recorded calls
+		// once here instead of typing every parameter just to satisfy the linter.
+		const calls = fetchImpl.mock.calls as unknown as [string, RequestInit][];
+		expect(calls.some(([url]) => String(url).includes("oauth2.googleapis.com"))).toBe(false);
+
+		const [url, init] = calls[0] as [string, RequestInit];
+		expect(url).toBe(
+			"https://googleads.googleapis.com/v24/customers/1234567890/googleAds:searchStream",
+		);
+		const headers = init.headers as Record<string, string>;
+		expect(headers["developer-token"]).toBe("dev-token");
+		expect(headers["login-customer-id"]).toBe("9999999999");
 	});
 });

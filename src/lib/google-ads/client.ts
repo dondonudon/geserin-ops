@@ -1,17 +1,23 @@
 import "server-only";
 
+import { GoogleAuth } from "google-auth-library";
 import type { AdsCampaignRow, AdsCredentials, AdsErrorCode, AdsSearchStreamChunk } from "./types";
 
 /**
  * Google Ads API client (server-only).
  *
- * Uses the OAuth2 refresh-token flow rather than a service account: the Ads API
- * refuses service-account credentials unless the account has Workspace
- * domain-wide delegation, which this project does not have.
+ * Authenticates either as a **service account** (preferred, and what Google
+ * recommends) or with an **OAuth2 refresh token**.
+ *
+ * The service-account route works by adding the service account's email as a
+ * user inside the Ads account — no Workspace domain-wide delegation is involved,
+ * which is a common misconception. It is configuration, not a consent flow, so
+ * it cannot be broken by a token expiring or by the granting employee leaving.
+ * `resolveAdsAuth` prefers it and falls back to OAuth when a key is absent.
  *
  * @security Never log the refresh token, the client secret, the developer token,
- * or the access token. Errors are normalized so credential material cannot
- * reach callers or the UI.
+ * the private key, or the access token. Errors are normalized so credential
+ * material cannot reach callers or the UI.
  */
 
 /**
@@ -53,19 +59,54 @@ export class AdsError extends Error {
 
 type Env = Partial<Record<string, string>>;
 
+/** The only scope the Ads API accepts. There is no read-only variant. */
+const ADS_SCOPE = "https://www.googleapis.com/auth/adwords";
+
+export type AdsServiceAccountKey = {
+	client_email: string;
+	private_key: string;
+	[key: string]: unknown;
+};
+
 /**
- * Read credentials from the environment.
+ * Credentials for the OAuth refresh-token flow.
  *
- * `ADS_LOGIN_CUSTOMER_ID` is optional and only needed when the reporting account
- * is a child of a manager account.
+ * Kept as its own type because callers may inject it directly (tests, scripts),
+ * independently of how the environment is shaped.
+ */
+function normalizeCustomerId(raw: string | undefined): string {
+	const customerId = (raw ?? "").replace(/-/g, "").trim();
+	if (!customerId) {
+		throw new AdsError("MISSING_CONFIGURATION", "ADS_CUSTOMER_ID is not configured");
+	}
+	if (!/^\d{10}$/.test(customerId)) {
+		throw new AdsError(
+			"MISSING_CONFIGURATION",
+			"ADS_CUSTOMER_ID must be the 10-digit account id (dashes are stripped if present)",
+		);
+	}
+	return customerId;
+}
+
+function requireDeveloperToken(env: Env): string {
+	const token = env.ADS_DEVELOPER_TOKEN?.trim();
+	if (!token) {
+		throw new AdsError("MISSING_CONFIGURATION", "ADS_DEVELOPER_TOKEN is not configured");
+	}
+	return token;
+}
+
+/**
+ * Read OAuth refresh-token credentials from the environment.
+ *
+ * Only used when the service-account key is absent, so it throws rather than
+ * silently returning a half-populated object.
  */
 export function loadAdsCredentials(env: Env = process.env as Env): AdsCredentials {
 	const map = {
-		developerToken: env.ADS_DEVELOPER_TOKEN,
 		clientId: env.ADS_CLIENT_ID,
 		clientSecret: env.ADS_CLIENT_SECRET,
 		refreshToken: env.ADS_REFRESH_TOKEN,
-		customerId: env.ADS_CUSTOMER_ID,
 	};
 	const missing = Object.entries(map)
 		.filter(([, value]) => !value?.trim())
@@ -74,26 +115,96 @@ export function loadAdsCredentials(env: Env = process.env as Env): AdsCredential
 	if (missing.length > 0) {
 		throw new AdsError(
 			"MISSING_CONFIGURATION",
-			`Google Ads is not configured: missing ${missing.join(", ")}`,
-		);
-	}
-
-	const customerId = (map.customerId ?? "").replace(/-/g, "").trim();
-	if (!/^\d{10}$/.test(customerId)) {
-		throw new AdsError(
-			"MISSING_CONFIGURATION",
-			"ADS_CUSTOMER_ID must be the 10-digit account id (dashes are stripped if present)",
+			`Google Ads OAuth is not configured: missing ${missing.join(", ")}`,
 		);
 	}
 
 	return {
-		developerToken: (map.developerToken ?? "").trim(),
+		developerToken: requireDeveloperToken(env),
 		clientId: (map.clientId ?? "").trim(),
 		clientSecret: (map.clientSecret ?? "").trim(),
 		refreshToken: (map.refreshToken ?? "").trim(),
-		customerId,
+		customerId: normalizeCustomerId(env.ADS_CUSTOMER_ID),
 		loginCustomerId: env.ADS_LOGIN_CUSTOMER_ID?.replace(/-/g, "").trim() || undefined,
 	};
+}
+
+/**
+ * Parse a service-account key.
+ *
+ * Falls back to `GSC_SERVICE_ACCOUNT_KEY` for the same reason the GA4 client
+ * does: it is normally the same principal, so one key serves Search Console,
+ * Analytics and Ads. A separate variable exists so Ads can be pointed at a
+ * different account without disturbing the others.
+ */
+export function loadAdsServiceAccountKey(
+	env: Env = process.env as Env,
+): AdsServiceAccountKey | null {
+	const raw = env.ADS_SERVICE_ACCOUNT_KEY?.trim() || env.GSC_SERVICE_ACCOUNT_KEY?.trim();
+	if (!raw) return null;
+
+	let parsed: AdsServiceAccountKey;
+	try {
+		parsed = JSON.parse(raw) as AdsServiceAccountKey;
+	} catch {
+		throw new AdsError("INVALID_CREDENTIALS", "The Ads service-account key contains invalid JSON");
+	}
+	if (!parsed.client_email || !parsed.private_key) {
+		throw new AdsError(
+			"INVALID_CREDENTIALS",
+			"The Ads service-account key is missing client_email or private_key",
+		);
+	}
+	return parsed;
+}
+
+/**
+ * How the Ads client will authenticate.
+ *
+ * Google recommends the service-account workflow over the single-user OAuth one:
+ * the service account is added as a user inside the Ads account, so access is a
+ * configuration step rather than a consent flow. OAuth is kept because it is the
+ * only option when organizational policy forbids service accounts.
+ */
+export type AdsAuth =
+	| {
+			kind: "service-account";
+			developerToken: string;
+			customerId: string;
+			loginCustomerId?: string;
+			key: AdsServiceAccountKey;
+	  }
+	| { kind: "oauth"; credentials: AdsCredentials };
+
+/**
+ * Resolve the auth mode from the environment, service account first.
+ *
+ * Both modes still need the developer token (it is an Ads-account credential,
+ * not an OAuth one) and a customer id.
+ */
+export function resolveAdsAuth(env: Env = process.env as Env): AdsAuth {
+	const key = loadAdsServiceAccountKey(env);
+	const loginCustomerId = env.ADS_LOGIN_CUSTOMER_ID?.replace(/-/g, "").trim() || undefined;
+
+	if (key) {
+		return {
+			kind: "service-account",
+			developerToken: requireDeveloperToken(env),
+			customerId: normalizeCustomerId(env.ADS_CUSTOMER_ID),
+			loginCustomerId,
+			key,
+		};
+	}
+
+	const hasOAuth = Boolean(env.ADS_CLIENT_ID?.trim() && env.ADS_REFRESH_TOKEN?.trim());
+	if (!hasOAuth) {
+		throw new AdsError(
+			"MISSING_CONFIGURATION",
+			"Google Ads has no usable credentials: set ADS_SERVICE_ACCOUNT_KEY (or GSC_SERVICE_ACCOUNT_KEY), or the OAuth set ADS_CLIENT_ID + ADS_CLIENT_SECRET + ADS_REFRESH_TOKEN",
+		);
+	}
+
+	return { kind: "oauth", credentials: loadAdsCredentials(env) };
 }
 
 /**
@@ -105,7 +216,7 @@ export function loadAdsCredentials(env: Env = process.env as Env): AdsCredential
  */
 export function adsIsConfigured(env: Env = process.env as Env): boolean {
 	try {
-		loadAdsCredentials(env);
+		resolveAdsAuth(env);
 		return true;
 	} catch {
 		return false;
@@ -184,22 +295,47 @@ async function requestAccessToken(
 	return payload.access_token;
 }
 
+async function requestServiceAccountToken(
+	key: AdsServiceAccountKey,
+	now: () => number,
+): Promise<string> {
+	// GoogleAuth performs the JWT-bearer exchange itself; there is no scope
+	// parameter on the request because the scope is bound into the assertion.
+	const auth = new GoogleAuth({ credentials: key, scopes: [ADS_SCOPE] });
+	const client = await auth.getClient();
+	const token = await client.getAccessToken();
+	if (!token.token) {
+		throw new AdsError("INVALID_CREDENTIALS", "Service account returned no access token");
+	}
+
+	cachedToken = {
+		token: token.token,
+		// Google issues 1-hour tokens; mirror the OAuth path's conservative
+		// treatment rather than reading an undocumented property off the client.
+		expiresAt: now() + 55 * 60 * 1000,
+	};
+	return token.token;
+}
+
 async function getAccessToken(
-	credentials: AdsCredentials,
+	auth: AdsAuth,
 	fetchImpl: typeof fetch,
 	now: () => number,
 ): Promise<string> {
 	if (cachedToken && cachedToken.expiresAt - TOKEN_SKEW_MS > now()) {
 		return cachedToken.token;
 	}
-	return requestAccessToken(credentials, fetchImpl);
+	return auth.kind === "service-account"
+		? requestServiceAccountToken(auth.key, now)
+		: requestAccessToken(auth.credentials, fetchImpl);
 }
 
 export type SearchStreamOptions = {
 	fetchImpl?: typeof fetch;
-	/** Injected in tests to bypass the OAuth exchange. */
+	/** Injected in tests to bypass token acquisition entirely. */
 	accessToken?: string;
-	credentials?: AdsCredentials;
+	/** Injected in tests to bypass env resolution. */
+	auth?: AdsAuth;
 	now?: () => number;
 	version?: string;
 };
@@ -213,22 +349,28 @@ export async function searchStream(
 	query: string,
 	options: SearchStreamOptions = {},
 ): Promise<AdsCampaignRow[]> {
-	const credentials = options.credentials ?? loadAdsCredentials();
-	const token =
-		options.accessToken ??
-		(await getAccessToken(credentials, options.fetchImpl ?? fetch, options.now ?? Date.now));
+	const auth = options.auth ?? resolveAdsAuth();
 	const fetchImpl = options.fetchImpl ?? fetch;
 	const version = options.version ?? process.env.ADS_API_VERSION ?? DEFAULT_ADS_API_VERSION;
+	const token =
+		options.accessToken ?? (await getAccessToken(auth, fetchImpl, options.now ?? Date.now));
+
+	const developerToken =
+		auth.kind === "service-account" ? auth.developerToken : auth.credentials.developerToken;
+	const customerId =
+		auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId;
+	const loginCustomerId =
+		auth.kind === "service-account" ? auth.loginCustomerId : auth.credentials.loginCustomerId;
 
 	const headers: Record<string, string> = {
 		Authorization: `Bearer ${token}`,
-		"developer-token": credentials.developerToken,
+		"developer-token": developerToken,
 		"content-type": "application/json",
 	};
-	if (credentials.loginCustomerId) headers["login-customer-id"] = credentials.loginCustomerId;
+	if (loginCustomerId) headers["login-customer-id"] = loginCustomerId;
 
 	const res = await fetchImpl(
-		`https://googleads.googleapis.com/${version}/customers/${credentials.customerId}/googleAds:searchStream`,
+		`https://googleads.googleapis.com/${version}/customers/${customerId}/googleAds:searchStream`,
 		{ method: "POST", headers, body: JSON.stringify({ query }) },
 	);
 

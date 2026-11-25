@@ -71,58 +71,82 @@ In [console.cloud.google.com](https://console.cloud.google.com), project
    one.google.com subscription does **not** cover API usage — API billing is
    separate, but the free tier covers a weekly digest easily.)
 
-## D. OAuth client + refresh token — 15 min → unblocks PR 4 (Ads sync)
+## D. Google Ads credentials — 5 min → unblocks PR 4 (Ads sync)
 
-> No demo video needed. Full OAuth *app* verification (the one that asks for a
-> YouTube demo) is for apps serving many external users. This app authorizes
-> exactly one user (the owner). Publishing to **production** while unverified
-> shows a one-time "unverified app" warning during consent — click through it
-> (Advanced → Go to … (unsafe)). What matters: **production status**, because
-> refresh tokens issued while the app is in "Testing" status **expire after 7
-> days**.
+> **Ads is the one API in this stack whose docs are easy to misread.** It works
+> with the service account already in use here; you do **not** need Workspace
+> domain-wide delegation, an OAuth client, or a refresh token. Google's own guide
+> recommends the service-account workflow over OAuth. Access is granted by
+> adding the service account's email as a *user inside the Ads account* — a
+> configuration step, not a consent flow, so nothing expires and nothing breaks
+> when a person leaves.
 
-### D1. Create the OAuth client
+### D1. Grant the existing service account access (preferred)
 
-1. Cloud Console → **APIs & Services → OAuth consent screen** (Google Auth
-   Platform → **Clients**).
-2. If asked "How will the scopes be used?" for the `adwords` scope, paste:
-   > Geserin Ops (ops.geserin.com) is an internal operations dashboard for Indo
-   > Mover, used only by the company owner and authorised staff. The app
-   > requests read-only access to the Google Ads account owned by Geserin
-   > to retrieve campaign performance data (impressions, clicks, cost,
-   > conversions). This data is displayed inside the internal dashboard as
-   > advertising performance reports and is used to evaluate marketing spend.
-   > The data is stored as aggregated daily metrics in the dashboard's own
-   > database, is never shared with third parties, and is never used to modify
-   > advertising campaigns (read-only usage).
-3. **+ Create OAuth client ID** → type **Web application**, name
-   `Geserin Ops Ads Sync`.
-4. **Authorized redirect URIs** → add:
-   `https://developers.google.com/oauthplayground`
-5. Save → copy **Client ID** and **Client Secret**.
-6. Google Auth Platform → **Data Access** → **Add or remove scopes** → search
-   "adwords" → check `https://www.googleapis.com/auth/adwords` → Update.
-7. **Audience** tab → Publishing status: **In production**.
+1. Google Ads UI → **Admin → Access and security → Users** → **+**
+2. Email: `geserin@geserin.iam.gserviceaccount.com`
+3. Access level: **Read only** — the sync only issues `SELECT` queries.
+   (Service accounts cannot be granted the "Email only" level.)
+4. **Add account**
+5. If the Ads account is a child of a manager account, also set
+   `ADS_LOGIN_CUSTOMER_ID` to the manager's 10-digit id — reporting a child
+   through a manager fails without it.
 
-### D2. Mint the refresh token (OAuth Playground)
+That is the whole step. `ADS_SERVICE_ACCOUNT_KEY` is not needed: the client
+falls back to `GSC_SERVICE_ACCOUNT_KEY`, which is the same principal.
 
-1. [developers.google.com/oauthplayground](https://developers.google.com/oauthplayground)
-2. ⚙️ gear (top-right) → check **"Use your own OAuth credentials"** → paste
-   Client ID + Secret.
-3. Same gear panel → check **"Force approval prompt"** (else you get no
-   refresh token, only an access token, and must redo this step).
-4. In the scope box (left panel) type manually:
-   `https://www.googleapis.com/auth/adwords`
-5. **Authorize APIs** → sign in with the Google account that owns the Ads
-   account → if "Google hasn't verified this app" appears → **Advanced →
-   Go to Geserin Ops Ads Sync (unsafe)** → **Allow**.
-6. **Exchange authorization code for tokens** → copy the **refresh token**
+### D2. Fallback — OAuth refresh token (only if policy forbids service accounts)
+
+Everything below is optional. It exists because some organizations prohibit
+service-account keys, not because Ads requires it.
+
+1. Cloud Console → **Google Auth Platform → Data Access** → **Add or remove
+   scopes** → add `https://www.googleapis.com/auth/adwords` → **Update**.
+2. **Clients** → your existing web client → add
+   `https://developers.google.com/oauthplayground` to **Authorized redirect
+   URIs**. A second client is not required.
+3. **Audience** → Publishing status **In production**. Refresh tokens minted
+   while the app is in "Testing" expire after **7 days** — that is the only
+   reason production status matters here.
+4. [OAuth Playground](https://developers.google.com/oauthplayground) → ⚙️ →
+   **Use your own OAuth credentials** → paste Client ID + Secret → also tick
+   **Force approval prompt** (without it you get no refresh token and must start
+   over).
+5. Scope box: `https://www.googleapis.com/auth/adwords` → **Authorize APIs** →
+   sign in as the account that owns Ads → on "Google hasn't verified this app"
+   choose **Advanced → Go to … (unsafe)**. Expected for a single-user internal
+   tool.
+6. **Exchange authorization code for tokens** → copy the refresh token
    (starts with `1//`).
+
+### D2a. What the `adwords` scope actually grants
+
+Worth stating plainly before granting it, because the consent screen asks:
+
+- It is **read-write** over every Ads account the consenting user can reach.
+  Google publishes **no read-only Ads scope** — `…/auth/adwords` is the only one.
+- Our client only ever issues `SELECT` queries, but the *token* is not limited to
+  that. The real control is therefore custody of the refresh token: Vercel env
+  only, server-only module, never logged, never in the browser.
+- The scope is consumed **once**, when the refresh token is minted. API calls
+  send no scope parameter; the access token carries the grant.
+
+If the consent screen asks "How will the scopes be used?":
+
+> Geserin Ops (ops.geserin.com) is an internal operations dashboard for our own
+> company, used only by the owner and authorised staff. The app requests access
+> to our own Google Ads account to retrieve campaign performance metrics
+> (impressions, clicks, cost, conversions) for internal reporting. The Google Ads
+> API exposes a single OAuth scope for this purpose and no read-only variant; the
+> app only issues read (SELECT) queries, and no campaign, budget or creative is
+> created or modified. Retrieved metrics are stored as aggregated daily figures
+> in our own database, are never shared with third parties, and are never used to
+> advertise on behalf of anyone else.
 
 ### D3. Ads account ID
 
 Google Ads UI → top-right account selector → copy the 10-digit ID
-(`123-456-7890` format) → strip the dashes → `ADS_CUSTOMER_ID`.
+(`123-456-7890`) → strip the dashes → `ADS_CUSTOMER_ID`.
 
 ## E. Collect all env vars into `.env.local`
 
@@ -131,12 +155,16 @@ Google Ads UI → top-right account selector → copy the 10-digit ID
 GA4_PROPERTY_ID=            # from A5
 GA4_SERVICE_ACCOUNT_KEY=    # paste the SAME JSON as GSC_SERVICE_ACCOUNT_KEY
 
-# Google Ads (PR 4)
+# Google Ads (PR 4) — service account route
 ADS_DEVELOPER_TOKEN=        # from API Center (Basic access — approved)
-ADS_CLIENT_ID=              # from D1.5
-ADS_CLIENT_SECRET=          # from D1.5
-ADS_REFRESH_TOKEN=          # from D2.6
 ADS_CUSTOMER_ID=            # from D3 (10 digits, no dashes)
+# ADS_SERVICE_ACCOUNT_KEY=  # omit — falls back to GSC_SERVICE_ACCOUNT_KEY
+# ADS_LOGIN_CUSTOMER_ID=    # manager id, only for a child account
+
+# Google Ads — OAuth fallback only (D2); omit entirely when D1 is used
+# ADS_CLIENT_ID=
+# ADS_CLIENT_SECRET=
+# ADS_REFRESH_TOKEN=
 
 # Gemini (PR 7)
 GEMINI_API_KEY=             # from C2
@@ -152,9 +180,8 @@ of the PRs.
 - [ ] Key event status in GA4 noted (or absent — noted either way)
 - [ ] Analytics Data API + Google Ads API enabled in project Geserin
 - [ ] `GEMINI_API_KEY` created
-- [ ] OAuth client created with `adwords` scope + Playground redirect URI
-- [ ] App publishing status = **In production**
-- [ ] Refresh token minted with "Force approval prompt" checked
+- [ ] Service account added as a **Read only** user in the Ads account (D1)
+- [ ] `ADS_DEVELOPER_TOKEN` approved to at least **Basic** access
 - [ ] `ADS_CUSTOMER_ID` copied
 - [ ] All values filled into `.env.local`
 
@@ -164,7 +191,7 @@ of the PRs.
 |---|---|---|
 | 2 | GA4 client + migration `016` + sync + backfill + tests | A, B |
 | 3 | `/growth/analytics` tab + cron chains GA4 | A, B |
-| 4 | Ads client (OAuth) + migration `017` + sync + backfill | D |
+| 4 | Ads client (service account) + migration `019` + sync + backfill | D |
 | 5 | `/growth/ads` tab + `/growth` → `/growth/overview` | D |
 | 6 | `/growth/overview` funnel + cross-source signals | A, B |
 | 7 | Gemini advisor + `growth_insights` migration | C |
