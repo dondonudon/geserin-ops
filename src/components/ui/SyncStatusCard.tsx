@@ -1,7 +1,25 @@
 import { AlertTriangle, CheckCircle2, Clock } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Badge, Card, type Tone } from "@/components/ui";
-import type { LatestSeoSync } from "@/lib/search-console/queries";
+
+/**
+ * Sync health card, shared by every growth dashboard.
+ *
+ * Shown even on failure — historical data stays visible and the failure is
+ * surfaced, never hidden. Extracted from the SEO tab so GA4 and Ads report the
+ * same states the same way; a dashboard that hides a failed sync is worse than
+ * one with no sync at all.
+ */
+
+/** Only the fields the card needs, so any sync-run shape can be passed in. */
+export type SyncRunView = {
+	status: string;
+	endDate: string;
+	completedAt: string | null;
+	errorMessage: string | null;
+};
+
+export type SyncNamespace = "pages.seo.sync" | "pages.ga4.sync";
 
 function formatTimestamp(iso: string, locale: string): string {
 	return new Date(iso).toLocaleString(locale, {
@@ -19,12 +37,14 @@ function formatDay(dateStr: string, locale: string): string {
 	});
 }
 
-/**
- * Sync health card. Shown even on failure — historical data stays visible and
- * the failure is surfaced, never hidden.
- */
-export async function SeoSyncStatus({ sync }: { sync: LatestSeoSync | null }) {
-	const t = await getTranslations("pages.seo.sync");
+export async function SyncStatusCard({
+	sync,
+	namespace,
+}: {
+	sync: SyncRunView | null;
+	namespace: SyncNamespace;
+}) {
+	const t = await getTranslations(namespace);
 	const locale = await getLocale();
 
 	if (!sync) {
