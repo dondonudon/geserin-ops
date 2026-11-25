@@ -16,11 +16,17 @@ import type { AdsCampaignRow, AdsCredentials, AdsErrorCode, AdsSearchStreamChunk
 
 /**
  * API version is pinned by env so a deprecated version can be bumped without a
- * code change. It defaults to v22 because v17–v21 are retired — they answer with
- * Google's HTML 404 page rather than an API error, which is easy to misread as a
- * wrong URL.
+ * code change.
+ *
+ * Version churn is the sharpest edge in this API: Google retires versions about
+ * a year after release, and a retired version answers with an HTML 404 (before
+ * the API is enabled) or `UNSUPPORTED_VERSION` (after). Measured 2026-11-25:
+ * v17–v21 retired, v22 deprecated-and-blocked, v23–v26 accepted.
+ *
+ * When this needs bumping again, probe rather than guess: ask several versions
+ * for the same query and read `requestError`. The floor moves roughly quarterly.
  */
-export const DEFAULT_ADS_API_VERSION = "v22";
+export const DEFAULT_ADS_API_VERSION = "v24";
 
 const TOKEN_ENDPOINT = "https://oauth2.googleapis.com/token";
 /** Refresh a little early so a request never races the expiry. */
@@ -108,6 +114,11 @@ export function adsIsConfigured(env: Env = process.env as Env): boolean {
 
 /** Map an HTTP status into a normalized code. */
 export function normalizeErrorCode(status: number, detail?: string): AdsErrorCode {
+	// Version deprecation arrives as a generic 400 INVALID_ARGUMENT, so the body
+	// is the only way to make it actionable.
+	if (detail !== undefined && /UNSUPPORTED_VERSION|is deprecated|version.+blocked/i.test(detail)) {
+		return "UNSUPPORTED_VERSION";
+	}
 	if (status === 401) return "INVALID_CREDENTIALS";
 	if (status === 403) {
 		if (
@@ -223,9 +234,12 @@ export async function searchStream(
 
 	if (!res.ok) {
 		const detail = await res.text().catch(() => "");
+		const code = normalizeErrorCode(res.status, detail);
 		throw new AdsError(
-			normalizeErrorCode(res.status, detail),
-			`Google Ads API error (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ""}`,
+			code,
+			code === "UNSUPPORTED_VERSION"
+				? `Google Ads API ${version} is no longer accepted — set ADS_API_VERSION to a supported version (${detail.slice(0, 140)})`
+				: `Google Ads API error (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ""}`,
 			res.status,
 		);
 	}
