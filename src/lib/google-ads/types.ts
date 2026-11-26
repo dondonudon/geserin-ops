@@ -28,7 +28,8 @@ export type AdsCredentials = {
 	clientId: string;
 	clientSecret: string;
 	refreshToken: string;
-	customerId: string;
+	/** Optional: the account being queried is supplied per call. */
+	customerId?: string;
 	/** Manager (MCC) id, sent as `login-customer-id` when the account is a child. */
 	loginCustomerId?: string;
 };

@@ -275,6 +275,38 @@ describe("searchStream", () => {
 		expect(headers["login-customer-id"]).toBe("9999999999");
 	});
 
+	it("queries the customer given for this call, not the env default", async () => {
+		const fetchImpl = vi.fn(async () => new Response(JSON.stringify([]), { status: 200 }));
+
+		await searchStream("q", {
+			auth: resolveAdsAuth(FULL_ENV),
+			accessToken: "cached",
+			customerId: "6780890500",
+			fetchImpl: fetchImpl as unknown as typeof fetch,
+		});
+
+		const [url] = fetchImpl.mock.calls[0] as unknown as [string];
+		// Two advertiser accounts can live under one manager; the target is a
+		// property of the call, not of the process.
+		expect(url).toContain("/customers/6780890500/");
+		expect(url).not.toContain("/customers/1234567890/");
+	});
+
+	it("refuses to guess a customer id when none is supplied", async () => {
+		const fetchImpl = vi.fn(async () => new Response(JSON.stringify([]), { status: 200 }));
+
+		await expect(
+			searchStream("q", {
+				auth: resolveAdsAuth(without(FULL_ENV, "ADS_CUSTOMER_ID")),
+				accessToken: "cached",
+				fetchImpl: fetchImpl as unknown as typeof fetch,
+			}),
+		).rejects.toMatchObject({ code: "MISSING_CONFIGURATION" });
+		// Failing before the request is the point: the alternative is querying the
+		// wrong account and storing its data under the right one's id.
+		expect(fetchImpl).not.toHaveBeenCalled();
+	});
+
 	it("omits the sunset developer-token header when none is configured", async () => {
 		const fetchImpl = vi.fn(async () => new Response(JSON.stringify([]), { status: 200 }));
 

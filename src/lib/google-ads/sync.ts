@@ -154,7 +154,11 @@ export function createSupabaseAdsStore(db: Db = createAdminClient()): AdsSyncSto
 
 export type SyncAdsDeps = {
 	store: AdsSyncStore;
-	fetchRows: (input: { startDate: string; endDate: string }) => Promise<AdsCampaignRow[]>;
+	fetchRows: (input: {
+		customerId: string;
+		startDate: string;
+		endDate: string;
+	}) => Promise<AdsCampaignRow[]>;
 	/** Defaults to the env-based check; injected in tests. */
 	isConfigured?: () => boolean;
 	now?: () => Date;
@@ -164,7 +168,8 @@ export type SyncAdsDeps = {
 function defaultSyncDeps(): SyncAdsDeps {
 	return {
 		store: createSupabaseAdsStore(),
-		fetchRows: ({ startDate, endDate }) => searchStream(buildCampaignQuery(startDate, endDate)),
+		fetchRows: ({ customerId, startDate, endDate }) =>
+			searchStream(buildCampaignQuery(startDate, endDate), { customerId }),
 		isConfigured: () => adsIsConfigured(),
 	};
 }
@@ -211,7 +216,11 @@ export async function syncAdsCustomer(
 
 	const metadata: Record<string, unknown> = {};
 	try {
-		const raw = await fetchRows({ startDate: input.startDate, endDate: input.endDate });
+		const raw = await fetchRows({
+			customerId: input.customerId,
+			startDate: input.startDate,
+			endDate: input.endDate,
+		});
 		const { rows, skipped } = normalizeCampaignRows(raw);
 
 		const inserts: CampaignDailyInsert[] = rows.map((r) => ({
