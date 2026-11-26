@@ -67,6 +67,7 @@ const AREAS: { test: (p: string) => boolean; tabs: Tab[] }[] = [
 				key: "analytics",
 				match: (p) => p.startsWith("/growth/analytics"),
 			},
+			{ href: "/growth/ads", key: "ads", match: (p) => p.startsWith("/growth/ads") },
 		],
 	},
 ];
