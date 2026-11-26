@@ -18,6 +18,7 @@
 		"growth": "Pertumbuhan",
 		"seo": "SEO",
 		"analytics": "Analitik",
+		"ads": "Iklan",
 		"settings": "Pengaturan",
 		"signOut": "Keluar",
 		"groups": {
@@ -564,6 +565,78 @@
 				"noData": "Belum ada data analitik pada rentang ini.",
 				"noDataHint": "Pipeline batch GA4 tertinggal 24–48 jam dan sinkronisasi berhenti dua hari sebelum hari ini, jadi rentang baru bisa kosong.",
 				"noDataThrough": "Data terbaru yang tersedia adalah {date}."
+			}
+		},
+		"ads": {
+			"title": "Google Ads",
+			"subtitle": "Google Ads · {count} akun",
+			"range": {
+				"label": "Rentang tanggal",
+				"28d": "28 hari terakhir",
+				"3m": "3 bulan terakhir"
+			},
+			"kpi": {
+				"spend": "Belanja iklan",
+				"impressions": "Tayangan",
+				"clicks": "Klik",
+				"cpc": "CPC rata-rata",
+				"vsPrevious": "vs periode sebelumnya",
+				"new": "Baru",
+				"noChange": "Tidak berubah"
+			},
+			"trend": {
+				"title": "Belanja per hari",
+				"caption": "Hari tanpa data tidak digambar",
+				"empty": "Belum ada belanja harian pada rentang ini.",
+				"aria": "Belanja harian dari {from} sampai {to}, total {total}"
+			},
+			"accounts": {
+				"title": "Akun",
+				"account": "Akun",
+				"spend": "Belanja",
+				"share": "Porsi",
+				"impressions": "Tayangan",
+				"clicks": "Klik",
+				"ctr": "CTR",
+				"cpc": "CPC",
+				"empty": "Belum ada akun yang tayang pada rentang ini."
+			},
+			"campaigns": {
+				"title": "Kampanye",
+				"campaign": "Kampanye",
+				"account": "Akun",
+				"spend": "Belanja",
+				"vsPrevious": "vs sebelumnya",
+				"impressions": "Tayangan",
+				"clicks": "Klik",
+				"ctr": "CTR",
+				"cpc": "CPC",
+				"conversions": "Konversi",
+				"new": "Baru",
+				"empty": "Belum ada kampanye yang tayang pada rentang ini."
+			},
+			"sync": {
+				"title": "Sinkronisasi data",
+				"lastUpdated": "Terakhir diperbarui {time}",
+				"dataThrough": "Data sampai {date}",
+				"healthy": "Sehat",
+				"running": "Sinkronisasi berjalan…",
+				"partial": "Sinkronisasi sebagian",
+				"failed": "Sinkronisasi terakhir gagal",
+				"failedReason": "Alasan: {code}",
+				"never": "Belum pernah disinkronkan",
+				"historicalNote": "Data historis tidak terpengaruh dan tetap ditampilkan."
+			},
+			"empty": {
+				"noAccounts": "Belum ada akun Google Ads yang terhubung.",
+				"noAccountsHint": "Tambahkan baris di ads_customers dan sinkronisasi harian akan mengambilnya pada jalannya berikutnya.",
+				"noData": "Belum ada data iklan pada rentang ini.",
+				"noDataHint": "Kampanye yang aktif tapi belum tayang belum punya baris sama sekali — itu bukan berarti belanja nol.",
+				"noDataThrough": "Data terbaru yang tersedia adalah {date}.",
+				"accountNoImpressions": "sinkronisasi sehat, belum ada tayangan pada rentang ini",
+				"accountFailed": "sinkronisasi terakhir gagal — periksa log sinkronisasi",
+				"accountSkipped": "sinkronisasi dilewati: tanpa kredensial atau tanpa kampanye yang tayang",
+				"accountNeverSynced": "belum pernah disinkronkan"
 			}
 		},
 		"leads": {

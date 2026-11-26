@@ -18,6 +18,7 @@
 		"growth": "Growth",
 		"seo": "SEO",
 		"analytics": "Analytics",
+		"ads": "Ads",
 		"settings": "Settings",
 		"signOut": "Sign out",
 		"groups": {
@@ -564,6 +565,78 @@
 				"noData": "No analytics data for this range yet.",
 				"noDataHint": "GA4's batch pipeline lags 24–48 hours and the sync stops two days before today, so a fresh window can legitimately be empty.",
 				"noDataThrough": "The newest data available is {date}."
+			}
+		},
+		"ads": {
+			"title": "Google Ads",
+			"subtitle": "Google Ads · {count} accounts",
+			"range": {
+				"label": "Date range",
+				"28d": "Last 28 days",
+				"3m": "Last 3 months"
+			},
+			"kpi": {
+				"spend": "Spend",
+				"impressions": "Impressions",
+				"clicks": "Clicks",
+				"cpc": "Avg. CPC",
+				"vsPrevious": "vs previous period",
+				"new": "New",
+				"noChange": "No change"
+			},
+			"trend": {
+				"title": "Spend per day",
+				"caption": "Days with no data are not plotted",
+				"empty": "No daily spend in this range yet.",
+				"aria": "Daily spend from {from} to {to}, {total} in total"
+			},
+			"accounts": {
+				"title": "Accounts",
+				"account": "Account",
+				"spend": "Spend",
+				"share": "Share",
+				"impressions": "Impressions",
+				"clicks": "Clicks",
+				"ctr": "CTR",
+				"cpc": "CPC",
+				"empty": "No account has served in this range yet."
+			},
+			"campaigns": {
+				"title": "Campaigns",
+				"campaign": "Campaign",
+				"account": "Account",
+				"spend": "Spend",
+				"vsPrevious": "vs previous",
+				"impressions": "Impressions",
+				"clicks": "Clicks",
+				"ctr": "CTR",
+				"cpc": "CPC",
+				"conversions": "Conversions",
+				"new": "New",
+				"empty": "No campaign has served in this range yet."
+			},
+			"sync": {
+				"title": "Data sync",
+				"lastUpdated": "Last updated {time}",
+				"dataThrough": "Data through {date}",
+				"healthy": "Healthy",
+				"running": "Sync running…",
+				"partial": "Partial sync",
+				"failed": "Last sync failed",
+				"failedReason": "Reason: {code}",
+				"never": "Never synced yet",
+				"historicalNote": "Historical data is unaffected and still shown."
+			},
+			"empty": {
+				"noAccounts": "No Ads account connected yet.",
+				"noAccountsHint": "Add a row to ads_customers and the daily sync will pick it up on its next run.",
+				"noData": "No ads data for this range yet.",
+				"noDataHint": "A campaign that is live but not yet serving has no rows at all — that is not the same as zero spend.",
+				"noDataThrough": "The newest data available is {date}.",
+				"accountNoImpressions": "sync healthy, no impressions in this range",
+				"accountFailed": "last sync failed — check the sync log",
+				"accountSkipped": "sync skipped: no credentials or no serving campaign",
+				"accountNeverSynced": "never synced yet"
 			}
 		},
 		"leads": {

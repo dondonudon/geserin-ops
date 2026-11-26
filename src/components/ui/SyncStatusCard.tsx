@@ -19,7 +19,7 @@ export type SyncRunView = {
 	errorMessage: string | null;
 };
 
-export type SyncNamespace = "pages.seo.sync" | "pages.ga4.sync";
+export type SyncNamespace = "pages.seo.sync" | "pages.ga4.sync" | "pages.ads.sync";
 
 function formatTimestamp(iso: string, locale: string): string {
 	return new Date(iso).toLocaleString(locale, {
