@@ -55,7 +55,8 @@ function defaultDeps(): ScheduledGa4Deps {
 			const { data, error } = await db
 				.from("ga4_properties")
 				.select("property_id, label")
-				.eq("is_active", true);
+				.eq("is_active", true)
+				.order("property_id", { ascending: true });
 			if (error) throw error;
 			return (data ?? []).map((row) => ({ propertyId: row.property_id, label: row.label }));
 		},
@@ -72,6 +73,8 @@ export async function runScheduledGa4Sync(
 	console.log(`[ga4-cron] starting sync, window ${window.startDate} → ${window.endDate}`);
 
 	const properties = await deps.listActiveProperties();
+	console.log(`[ga4-cron] ${properties.length} active property(ies)`);
+
 	const results: ScheduledGa4Outcome[] = [];
 
 	for (const property of properties) {
