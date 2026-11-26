@@ -112,6 +112,11 @@ async function main(): Promise<void> {
 	const customerId =
 		args.customerId ||
 		(auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId);
+	if (!customerId) {
+		console.error("No customer id: pass --customer=<10 digits> or set ADS_CUSTOMER_ID.");
+		process.exitCode = 1;
+		return;
+	}
 	const today = todayInJakarta();
 	const base = adsSyncWindow(today, { lookbackDays: args.days });
 	const window =

@@ -109,6 +109,20 @@ describe("syncAdsCustomer", () => {
 		});
 	});
 
+	it("queries the customer it was told to sync", async () => {
+		const { store } = fakeStore();
+		const fetchRows = vi.fn(async () => [row()]);
+
+		await syncAdsCustomer(
+			{ ...input, customerId: "6780890500" },
+			{ store, fetchRows, isConfigured: () => true, now: () => NOW },
+		);
+
+		// Without this, a second registered account would re-query the first and
+		// store its data under the second account's id.
+		expect(fetchRows).toHaveBeenCalledWith(expect.objectContaining({ customerId: "6780890500" }));
+	});
+
 	it("refuses to run while a recent run is open", async () => {
 		const { store } = fakeStore({
 			async getActiveRun() {

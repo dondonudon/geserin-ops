@@ -79,15 +79,14 @@ export type AdsServiceAccountKey = {
  * Kept as its own type because callers may inject it directly (tests, scripts),
  * independently of how the environment is shaped.
  */
-function normalizeCustomerId(raw: string | undefined): string {
+/** Validate a customer id. Returns undefined when absent — the id is per call. */
+function optionalCustomerId(raw: string | undefined): string | undefined {
 	const customerId = (raw ?? "").replace(/-/g, "").trim();
-	if (!customerId) {
-		throw new AdsError("MISSING_CONFIGURATION", "ADS_CUSTOMER_ID is not configured");
-	}
+	if (!customerId) return undefined;
 	if (!/^\d{10}$/.test(customerId)) {
 		throw new AdsError(
 			"MISSING_CONFIGURATION",
-			"ADS_CUSTOMER_ID must be the 10-digit account id (dashes are stripped if present)",
+			"Customer id must be the 10-digit account id (dashes are stripped if present)",
 		);
 	}
 	return customerId;
@@ -133,7 +132,7 @@ export function loadAdsCredentials(env: Env = process.env as Env): AdsCredential
 		clientId: (map.clientId ?? "").trim(),
 		clientSecret: (map.clientSecret ?? "").trim(),
 		refreshToken: (map.refreshToken ?? "").trim(),
-		customerId: normalizeCustomerId(env.ADS_CUSTOMER_ID),
+		customerId: optionalCustomerId(env.ADS_CUSTOMER_ID),
 		loginCustomerId: env.ADS_LOGIN_CUSTOMER_ID?.replace(/-/g, "").trim() || undefined,
 	};
 }
@@ -179,7 +178,8 @@ export type AdsAuth =
 	| {
 			kind: "service-account";
 			developerToken?: string;
-			customerId: string;
+			/** Default only. The sync passes the customer it is syncing per call. */
+			customerId?: string;
 			loginCustomerId?: string;
 			key: AdsServiceAccountKey;
 	  }
@@ -199,7 +199,7 @@ export function resolveAdsAuth(env: Env = process.env as Env): AdsAuth {
 		return {
 			kind: "service-account",
 			developerToken: optionalDeveloperToken(env),
-			customerId: normalizeCustomerId(env.ADS_CUSTOMER_ID),
+			customerId: optionalCustomerId(env.ADS_CUSTOMER_ID),
 			loginCustomerId,
 			key,
 		};
@@ -356,6 +356,14 @@ export type SearchStreamOptions = {
 	accessToken?: string;
 	/** Injected in tests to bypass env resolution. */
 	auth?: AdsAuth;
+	/**
+	 * Which account to query.
+	 *
+	 * Required in practice: a deployment can hold several advertiser accounts
+	 * under one manager, so the target is a property of the *call*, not of the
+	 * process. `ADS_CUSTOMER_ID` is only a default for scripts.
+	 */
+	customerId?: string;
 	now?: () => number;
 	version?: string;
 };
@@ -378,7 +386,14 @@ export async function searchStream(
 	const developerToken =
 		auth.kind === "service-account" ? auth.developerToken : auth.credentials.developerToken;
 	const customerId =
-		auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId;
+		options.customerId ??
+		(auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId);
+	if (!customerId) {
+		throw new AdsError(
+			"MISSING_CONFIGURATION",
+			"No customer id for this request: pass one per call (the sync does), or set ADS_CUSTOMER_ID as a default",
+		);
+	}
 	const loginCustomerId =
 		auth.kind === "service-account" ? auth.loginCustomerId : auth.credentials.loginCustomerId;
 
