@@ -49,7 +49,9 @@ function defaultDeps(): ScheduledAdsDeps {
 			const { data, error } = await db
 				.from("ads_customers")
 				.select("customer_id, label")
-				.eq("is_active", true);
+				.eq("is_active", true)
+				// Deterministic order: a sync's log should read the same way twice.
+				.order("customer_id", { ascending: true });
 			if (error) throw error;
 			return (data ?? []).map((row) => ({ customerId: row.customer_id, label: row.label }));
 		},
@@ -66,6 +68,12 @@ export async function runScheduledAdsSync(
 	console.log(`[ads-cron] starting sync, window ${window.startDate} → ${window.endDate}`);
 
 	const customers = await deps.listActiveCustomers();
+	// Log the enumeration itself, not just the per-customer results: when a
+	// registered account goes missing from a run, the count is the only evidence.
+	console.log(
+		`[ads-cron] ${customers.length} active customer(s): ${customers.map((c) => c.customerId).join(", ") || "(none)"}`,
+	);
+
 	const results: ScheduledAdsOutcome[] = [];
 
 	for (const customer of customers) {

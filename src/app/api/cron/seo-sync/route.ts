@@ -24,6 +24,16 @@ import { runScheduledSync } from "@/lib/search-console/scheduled";
  */
 
 export const dynamic = "force-dynamic";
+/**
+ * Also pin the fetch cache off explicitly.
+ *
+ * supabase-js issues plain GETs, and Next's patched `fetch` will happily serve a
+ * cached PostgREST response. A cached customer/property list silently freezes the
+ * sync: newly registered accounts never get picked up, with no error anywhere.
+ * `force-dynamic` is supposed to imply this; stating it means a later refactor
+ * cannot quietly drop it.
+ */
+export const fetchCache = "force-no-store";
 // Requires a Vercel plan that allows a 60s function (Pro+). Lower for Hobby.
 export const maxDuration = 60;
 
