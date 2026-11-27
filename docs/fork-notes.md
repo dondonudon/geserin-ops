@@ -79,9 +79,9 @@ while both brands shared a pipeline carry no tag to back-fill from.
 - **Inherited docs.** `docs/seo-dashboard-plan.md`, `docs/diagrams.md` and
   `docs/rbac-plan.md` were renamed mechanically. They describe Indo Mover's GSC
   property, Ads account and marketing-site repo — treat their checklists as
-  history, not as current state. (`growth-dashboard-plan.md` has since been
+  history, not as current state. (`docs/growth/dashboard-plan.md` has since been
   delivered and marked complete; the stale `growth-phase0-setup.md` was deleted
-  on 2026-11-27 and is superseded by `HANDOFF.md`.)
+  on 2026-11-27 and is superseded by `docs/growth/HANDOFF.md`.)
 - **Growth › SEO property switch — done 2026-11-22.** `sc-domain:geserin.com` is
   the active property (row `a61dbfa7`), `sc-domain:indo-mover.com` is inactive, the
   five Semarang target keywords were copied across, and `GSC_SITE_URL` is set on

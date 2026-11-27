@@ -1,14 +1,14 @@
 # Geserin — handoff (2026-11-27)
 
 Read this before touching anything. It records what is live, what was decided and
-why, and what is left. The growth-dashboard plan is **complete**; this file
-supersedes it as the entry point.
+why, and what is left. The dashboard plan (`docs/growth/dashboard-plan.md`) is
+**complete**; this file supersedes it as the entry point.
 
-Companion docs: [`growth-dashboard-plan.md`](./growth-dashboard-plan.md) (the
-delivered plan), [`seo-dashboard-plan.md`](./seo-dashboard-plan.md) (prior phase),
-[`website-lead-intake.md`](./website-lead-intake.md) (intake contract),
-[`indo-mover-decommission.md`](./indo-mover-decommission.md) (ops hostname and
-historical `/verify` links).
+Companion docs: [`dashboard-plan.md`](./dashboard-plan.md) (the delivered plan),
+[`../seo-dashboard-plan.md`](../seo-dashboard-plan.md) (prior phase),
+[`../website-lead-intake.md`](../website-lead-intake.md) (intake contract),
+[`../indo-mover-decommission.md`](../indo-mover-decommission.md) (ops hostname
+and historical `/verify` links).
 
 ---
 
