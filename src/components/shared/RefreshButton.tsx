@@ -4,10 +4,27 @@ import { RefreshCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui";
-import { refreshSeoData } from "../actions";
+import type { RefreshResult } from "@/lib/growth/refresh";
 
-export function RefreshButton() {
-	const t = useTranslations("pages.seo.refresh");
+/** The per-source refresh namespaces, which share one key set. */
+export type RefreshNamespace = "pages.seo.refresh" | "pages.ga4.refresh" | "pages.ads.refresh";
+
+/**
+ * Manual re-sync button, shared by the SEO, Analytics and Ads tabs.
+ *
+ * The action is passed in rather than imported so this component carries no
+ * server-only import: it only knows the outcome shape. Every tab runs the same
+ * three-state wording, and a refresh re-fetches the source's finalized window —
+ * it never invents data Google has not published yet.
+ */
+export function RefreshButton({
+	action,
+	namespace,
+}: {
+	action: () => Promise<RefreshResult>;
+	namespace: RefreshNamespace;
+}) {
+	const t = useTranslations(namespace);
 	const [pending, setPending] = useState(false);
 	const [message, setMessage] = useState<string | null>(null);
 
@@ -15,7 +32,7 @@ export function RefreshButton() {
 		setPending(true);
 		setMessage(null);
 		try {
-			const res = await refreshSeoData();
+			const res = await action();
 			setMessage(res.ok ? t("done") : t(res.reason));
 		} catch {
 			setMessage(t("error"));

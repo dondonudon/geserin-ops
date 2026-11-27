@@ -544,7 +544,7 @@
 			},
 			"refresh": {
 				"button": "Segarkan",
-				"hint": "Data Search Console tertunda ~2 hari; menyegarkan mengambil data yang tersedia saat ini.",
+				"hint": "Data Search Console tertunda ~3 hari; menyegarkan mengambil data yang tersedia saat ini.",
 				"done": "Disegarkan.",
 				"throttled": "Baru saja disinkronkan — coba lagi beberapa menit lagi.",
 				"running": "Sinkronisasi sedang berjalan.",
@@ -602,6 +602,14 @@
 		"ga4": {
 			"title": "Analitik Trafik",
 			"subtitle": "Google Analytics 4 · {property}",
+			"refresh": {
+				"button": "Segarkan",
+				"hint": "Data Analytics tertunda ~1 hari; menyegarkan mengambil data yang tersedia saat ini.",
+				"done": "Disegarkan.",
+				"throttled": "Baru saja disinkronkan — coba lagi beberapa menit lagi.",
+				"running": "Sinkronisasi sedang berjalan.",
+				"error": "Gagal menyegarkan. Periksa status sinkronisasi."
+			},
 			"range": {
 				"label": "Rentang tanggal",
 				"28d": "28 hari terakhir",
@@ -667,6 +675,14 @@
 		"ads": {
 			"title": "Google Ads",
 			"subtitle": "Google Ads · {count} akun",
+			"refresh": {
+				"button": "Segarkan",
+				"hint": "Data Google Ads tertunda ~1 hari; menyegarkan mengambil data yang tersedia saat ini.",
+				"done": "Disegarkan.",
+				"throttled": "Baru saja disinkronkan — coba lagi beberapa menit lagi.",
+				"running": "Sinkronisasi sedang berjalan.",
+				"error": "Gagal menyegarkan. Periksa status sinkronisasi."
+			},
 			"range": {
 				"label": "Rentang tanggal",
 				"28d": "28 hari terakhir",

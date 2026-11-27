@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { RefreshButton } from "@/components/shared/RefreshButton";
 import { Card, EmptyState, PageHeader, SyncStatusCard } from "@/components/ui";
 import { aggregateByChannel, aggregateBySource, dailySessions, summarize } from "@/lib/ga4/metrics";
 import {
@@ -11,11 +12,19 @@ import {
 import { isRangePreset, resolveDashboardRange } from "@/lib/search-console/dates";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/utils";
+import { refreshGa4Data } from "./actions";
 import { Ga4ChannelTable } from "./components/Ga4ChannelTable";
 import { Ga4DateRange } from "./components/Ga4DateRange";
 import { Ga4SourceTable } from "./components/Ga4SourceTable";
 import { Ga4SummaryCards } from "./components/Ga4SummaryCards";
 import { Ga4TrendChart } from "./components/Ga4TrendChart";
+
+/**
+ * The refresh action runs a two-report sync in-request. Without this the route
+ * keeps the platform default and a slow GA4 response would be cut off mid-run,
+ * leaving a `running` sync row behind.
+ */
+export const maxDuration = 60;
 
 export default async function AnalyticsDashboardPage({
 	searchParams,
@@ -65,7 +74,12 @@ export default async function AnalyticsDashboardPage({
 			<PageHeader
 				title={t("title")}
 				subtitle={t("subtitle", { property: property.label })}
-				actions={<Ga4DateRange current={preset} />}
+				actions={
+					<div className="flex flex-wrap items-center gap-2">
+						<Ga4DateRange current={preset} />
+						<RefreshButton action={refreshGa4Data} namespace="pages.ga4.refresh" />
+					</div>
+				}
 			/>
 
 			{hasData ? (

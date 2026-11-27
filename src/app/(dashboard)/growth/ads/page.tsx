@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { RefreshButton } from "@/components/shared/RefreshButton";
 import { Card, EmptyState, PageHeader, SyncStatusCard } from "@/components/ui";
 import {
 	aggregateByAccount,
@@ -17,11 +18,19 @@ import {
 import { isRangePreset, resolveDashboardRange } from "@/lib/search-console/dates";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/utils";
+import { refreshAdsData } from "./actions";
 import { AdsAccountTable } from "./components/AdsAccountTable";
 import { AdsCampaignTable } from "./components/AdsCampaignTable";
 import { AdsDateRange } from "./components/AdsDateRange";
 import { AdsSummaryCards } from "./components/AdsSummaryCards";
 import { AdsTrendChart } from "./components/AdsTrendChart";
+
+/**
+ * The refresh action syncs every watched account in-request. Without this the
+ * route keeps the platform default and a slow Ads response would be cut off
+ * mid-run, leaving a `running` sync row behind.
+ */
+export const maxDuration = 60;
 
 export default async function AdsDashboardPage({
 	searchParams,
@@ -86,7 +95,12 @@ export default async function AdsDashboardPage({
 			<PageHeader
 				title={t("title")}
 				subtitle={t("subtitle", { count: accounts.length })}
-				actions={<AdsDateRange current={preset} />}
+				actions={
+					<div className="flex flex-wrap items-center gap-2">
+						<AdsDateRange current={preset} />
+						<RefreshButton action={refreshAdsData} namespace="pages.ads.refresh" />
+					</div>
+				}
 			/>
 
 			{hasData ? (
