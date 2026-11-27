@@ -1071,8 +1071,6 @@
 			"moveDetails": "Detail pindahan",
 			"pickup": "Penjemputan",
 			"destination": "Tujuan",
-			"leadType": "Tipe prospek",
-			"channel": "Kanal",
 			"source": "Sumber",
 			"preferredDate": "Tanggal pilihan",
 			"createdOn": "Dibuat {date}",
@@ -1244,8 +1242,6 @@
 			"pickup": "Alamat penjemputan",
 			"destination": "Alamat tujuan",
 			"preferredDate": "Tanggal pindahan yang diinginkan",
-			"leadType": "Tipe prospek",
-			"originChannel": "Kanal asal",
 			"source": "Sumber",
 			"sourceHint": "Sesuaikan dengan tag [Ref: …] di pesan WhatsApp.",
 			"sourceUnset": "Belum dicatat",
@@ -1678,18 +1674,6 @@
 		"uploadPhoto": "Unggah Foto"
 	},
 	"entity": {
-		"leadType": {
-			"whatsapp": "WhatsApp",
-			"onsite": "On-site",
-			"returning": "Pelanggan kembali",
-			"corporate": "Korporat"
-		},
-		"originChannel": {
-			"whatsapp": "WhatsApp",
-			"call": "Telepon",
-			"referral": "Referensi",
-			"walkin": "Walk-in"
-		},
 		"leadSource": {
 			"google_ads": "Google Ads",
 			"organic": "Pencarian organik",

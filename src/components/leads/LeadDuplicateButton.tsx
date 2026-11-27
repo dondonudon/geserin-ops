@@ -25,9 +25,7 @@ export function LeadDuplicateButton({ leadId }: { leadId: string }) {
 			const supabase = createClient();
 			const { data: source, error: fetchErr } = await supabase
 				.from("leads")
-				.select(
-					"customer_id, preferred_date, lead_type, origin_channel, notes, lead_addresses(role, seq, address, lat, lng)",
-				)
+				.select("customer_id, preferred_date, notes, lead_addresses(role, seq, address, lat, lng)")
 				.eq("id", leadId)
 				.single();
 			if (fetchErr || !source) throw fetchErr ?? new Error("Lead not found");
@@ -44,8 +42,6 @@ export function LeadDuplicateButton({ leadId }: { leadId: string }) {
 				.insert({
 					customer_id: source.customer_id!,
 					preferred_date: source.preferred_date,
-					lead_type: source.lead_type,
-					origin_channel: source.origin_channel,
 					notes: source.notes,
 					status: "new",
 					created_by: user?.id ?? null,

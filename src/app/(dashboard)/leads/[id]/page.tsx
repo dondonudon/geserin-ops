@@ -24,8 +24,6 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 	const tStatus = await getTranslations("status.lead");
 	const tCommon = await getTranslations("common.buttons");
 	const tLabels = await getTranslations("common.labels");
-	const tLeadType = await getTranslations("entity.leadType");
-	const tChannel = await getTranslations("entity.originChannel");
 	const tSource = await getTranslations("entity.leadSource");
 
 	const [{ data: lead }, { data: photos }, { data: survey }, { data: proposals }, { data: job }] =
@@ -136,7 +134,6 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 					<DealTimeline
 						status={lead.status}
 						createdAt={lead.created_at}
-						channel={lead.origin_channel}
 						survey={survey}
 						proposals={proposals ?? []}
 						job={
@@ -168,18 +165,6 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 										/>
 									</div>
 								))}
-								<div>
-									<p className="text-ink-muted">{t("leadType")}</p>
-									<p className="font-medium mt-0.5 text-ink">
-										{lead.lead_type ? tLeadType(lead.lead_type as never) : "—"}
-									</p>
-								</div>
-								<div>
-									<p className="text-ink-muted">{t("channel")}</p>
-									<p className="font-medium mt-0.5 text-ink">
-										{lead.origin_channel ? tChannel(lead.origin_channel as never) : "—"}
-									</p>
-								</div>
 								<div>
 									<p className="text-ink-muted">{t("source")}</p>
 									<p className="font-medium mt-0.5 text-ink">

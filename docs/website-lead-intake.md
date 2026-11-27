@@ -64,7 +64,7 @@ too large, `422` validation failure, `429` rate limited, `500` server error.
 
 The lead lands in the pipeline with:
 
-- `status = 'new'`, `lead_type = 'whatsapp'`, `origin_channel = 'whatsapp'`
+- `status = 'new'`
 - `intake_source = 'website'`
 - `notes` — a readable block: service, route, destination, move date, estimate
   range, email, CTA section, `Ref: …` attribution, page URL
