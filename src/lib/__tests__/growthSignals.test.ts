@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { type SourceCoverage, sourceCoverage } from "@/lib/growth/funnel";
 import {
+	advisorySignals,
+	dataQualitySummary,
 	MIN_SPEND_WITHOUT_RETURN_IDR,
 	missingDataSignals,
 	orderSignals,
@@ -101,5 +103,41 @@ describe("orderSignals", () => {
 			"spend_without_return",
 			"unattributed_leads",
 		]);
+	});
+});
+
+describe("advisory vs data-quality", () => {
+	const signals: Signal[] = [
+		{
+			type: "missing_data",
+			priority: "high",
+			metrics: { source: "ga4", coveredDays: 2, windowDays: 28, dataFrom: "2026-11-25" },
+			sources: ["ga4"],
+		},
+		{
+			type: "spend_without_return",
+			priority: "high",
+			metrics: { spendIdr: 73_932 },
+			sources: ["ads"],
+		},
+		{
+			type: "unattributed_leads",
+			priority: "medium",
+			metrics: { totalLeads: 42 },
+			sources: ["leads"],
+		},
+	];
+
+	it("never hands data-quality gaps to the advisor as advice", () => {
+		// Live, advising on these produced "confirm the GA4 tag is installed" three
+		// times over — for a property that is simply younger than the window.
+		expect(advisorySignals(signals).map((s) => s.type)).toEqual([
+			"spend_without_return",
+			"unattributed_leads",
+		]);
+	});
+
+	it("summarises data-quality gaps as one line each, for context", () => {
+		expect(dataQualitySummary(signals)).toEqual(["ga4 covers 2 of 28 days (starts 2026-11-25)"]);
 	});
 });

@@ -1,6 +1,7 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Card, CardHeader } from "@/components/ui";
 import type { Signal } from "@/lib/growth/signals";
+import { SignalSentence } from "./SignalSentence";
 
 /**
  * Cross-source findings. Every rule that produced a signal also produced the
@@ -12,38 +13,6 @@ import type { Signal } from "@/lib/growth/signals";
  */
 export async function GrowthSignals({ signals }: { signals: Signal[] }) {
 	const t = await getTranslations("pages.growthOverview.signals");
-	const locale = await getLocale();
-
-	const money = new Intl.NumberFormat(locale, {
-		style: "currency",
-		currency: "IDR",
-		maximumFractionDigits: 0,
-	});
-
-	const describe = (signal: Signal): string => {
-		const metrics = signal.metrics;
-		switch (signal.type) {
-			case "missing_data":
-				return t("items.missingData", {
-					source: t(`sources.${String(metrics.source)}`),
-					date: String(metrics.dataFrom ?? ""),
-					covered: Number(metrics.coveredDays ?? 0),
-					total: Number(metrics.windowDays ?? 0),
-				});
-			case "spend_without_return":
-				return t("items.spendWithoutReturn", {
-					spend: money.format(Number(metrics.spendIdr ?? 0)),
-					threshold: money.format(Number(metrics.thresholdIdr ?? 0)),
-				});
-			case "unattributed_leads":
-				return t("items.unattributedLeads", {
-					total: Number(metrics.totalLeads ?? 0),
-				});
-			default:
-				return t("items.unknown");
-		}
-	};
-
 	return (
 		<Card>
 			<CardHeader
@@ -68,7 +37,9 @@ export async function GrowthSignals({ signals }: { signals: Signal[] }) {
 								aria-hidden
 							/>
 							<div className="min-w-0">
-								<p className="text-sm text-ink">{describe(signal)}</p>
+								<p className="text-sm text-ink">
+									<SignalSentence type={signal.type} metrics={signal.metrics} />
+								</p>
 								<p className="text-xs text-ink-faint">{t(`priority.${signal.priority}`)}</p>
 							</div>
 						</li>
