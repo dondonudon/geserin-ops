@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { RefreshButton } from "@/components/shared/RefreshButton";
 import { PageHeader, SyncStatusCard } from "@/components/ui";
 import { EmptyState } from "@/components/ui/EmptyState";
 import {
@@ -20,14 +21,20 @@ import {
 } from "@/lib/search-console/queries";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/utils";
+import { refreshSeoData } from "./actions";
 import { KeywordTrendChart } from "./components/KeywordTrendChart";
-import { RefreshButton } from "./components/RefreshButton";
 import { SeoDateRange } from "./components/SeoDateRange";
 import { SeoOpportunityTable } from "./components/SeoOpportunityTable";
 import { SeoSummaryCards } from "./components/SeoSummaryCards";
 import { TargetKeywordTable } from "./components/TargetKeywordTable";
 import { TopPagesTable } from "./components/TopPagesTable";
 import { TopQueriesTable } from "./components/TopQueriesTable";
+
+/**
+ * The refresh action syncs Search Console in-request. Matches the Analytics and
+ * Ads tabs so a slow source is never cut off mid-run by the platform default.
+ */
+export const maxDuration = 60;
 
 const TOP_QUERIES_LIMIT = 25;
 const TOP_PAGES_LIMIT = 10;
@@ -113,7 +120,7 @@ export default async function SeoDashboardPage({
 				actions={
 					<div className="flex flex-wrap items-center gap-2">
 						<SeoDateRange current={preset} />
-						<RefreshButton />
+						<RefreshButton action={refreshSeoData} namespace="pages.seo.refresh" />
 					</div>
 				}
 			/>

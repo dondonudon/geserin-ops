@@ -544,7 +544,7 @@
 			},
 			"refresh": {
 				"button": "Refresh",
-				"hint": "Search Console data lags ~2 days; refresh fetches what's currently available.",
+				"hint": "Search Console data lags ~3 days; refresh fetches what's currently available.",
 				"done": "Refreshed.",
 				"throttled": "Just synced — try again in a few minutes.",
 				"running": "A sync is already running.",
@@ -602,6 +602,14 @@
 		"ga4": {
 			"title": "Traffic Analytics",
 			"subtitle": "Google Analytics 4 · {property}",
+			"refresh": {
+				"button": "Refresh",
+				"hint": "Analytics data lags ~1 day; refresh fetches what's currently available.",
+				"done": "Refreshed.",
+				"throttled": "Just synced — try again in a few minutes.",
+				"running": "A sync is already running.",
+				"error": "Refresh failed. Check the sync status."
+			},
 			"range": {
 				"label": "Date range",
 				"28d": "Last 28 days",
@@ -667,6 +675,14 @@
 		"ads": {
 			"title": "Google Ads",
 			"subtitle": "Google Ads · {count} accounts",
+			"refresh": {
+				"button": "Refresh",
+				"hint": "Google Ads data lags ~1 day; refresh fetches what's currently available.",
+				"done": "Refreshed.",
+				"throttled": "Just synced — try again in a few minutes.",
+				"running": "A sync is already running.",
+				"error": "Refresh failed. Check the sync status."
+			},
 			"range": {
 				"label": "Date range",
 				"28d": "Last 28 days",
