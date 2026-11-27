@@ -3,6 +3,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { useEffect, useState } from "react";
+import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
 import { Button, Field, FormError, Input, PageHeader, Select, Textarea } from "@/components/ui";
@@ -13,6 +14,7 @@ import {
 	formatCustomerLabel,
 } from "@/lib/customerDuplicates";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
+import { withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
 
 type Customer = CustomerDuplicate;
@@ -38,6 +40,7 @@ export default function NewLeadPage() {
 		preferred_date: "",
 		lead_type: "whatsapp",
 		origin_channel: "whatsapp",
+		source: "",
 		notes: "",
 		// New customer inline fields
 		new_customer_prefix: "",
@@ -120,6 +123,7 @@ export default function NewLeadPage() {
 					preferred_date: form.preferred_date || null,
 					lead_type: form.lead_type as "whatsapp" | "onsite" | "returning" | "corporate",
 					origin_channel: form.origin_channel as "whatsapp" | "call" | "referral" | "walkin",
+					attribution: withLeadSource(null, form.source),
 					notes: form.notes.trim() || null,
 					status: "new",
 				})
@@ -308,6 +312,12 @@ export default function NewLeadPage() {
 						</Select>
 					</Field>
 				</div>
+
+				<LeadSourceField
+					id="source"
+					value={form.source}
+					onChange={(source) => setForm((prev) => ({ ...prev, source }))}
+				/>
 
 				<Field label={t("notes")} htmlFor="notes">
 					<Textarea

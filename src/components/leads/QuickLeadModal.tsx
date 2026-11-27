@@ -4,6 +4,7 @@ import { Plus, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
 import { Button, Field, FormError, Input, Select, Textarea } from "@/components/ui";
@@ -14,6 +15,7 @@ import {
 	formatCustomerLabel,
 } from "@/lib/customerDuplicates";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
+import { withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
 import { capitalizeWords, cn, formatCustomerName } from "@/lib/utils";
 
@@ -29,6 +31,7 @@ const EMPTY = {
 	preferred_date: "",
 	lead_type: "whatsapp",
 	origin_channel: "whatsapp",
+	source: "",
 	notes: "",
 };
 
@@ -214,6 +217,7 @@ export function QuickLeadModal() {
 					preferred_date: form.preferred_date || null,
 					lead_type: form.lead_type as "whatsapp" | "onsite" | "returning" | "corporate",
 					origin_channel: form.origin_channel as "whatsapp" | "call" | "referral" | "walkin",
+					attribution: withLeadSource(null, form.source),
 					notes: form.notes.trim() || null,
 					status: "new",
 				})
@@ -491,6 +495,13 @@ export function QuickLeadModal() {
 							</Select>
 						</Field>
 					</div>
+
+					{/* ── Source ── */}
+					<LeadSourceField
+						id="ql_source"
+						value={form.source}
+						onChange={(source) => set("source", source)}
+					/>
 
 					{/* ── Notes ── */}
 					<Field label={t("notes")} htmlFor="ql_notes">

@@ -10,6 +10,7 @@ import { AddressLink } from "@/components/shared/AddressLink";
 import { BackLink } from "@/components/shared/BackLink";
 import { Badge, buttonStyles, Card, PageHeader, toneFor } from "@/components/ui";
 import { groupLeadAddresses, type LeadAddressRow } from "@/lib/leadAddresses";
+import { leadSourceOf } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/server";
 import { formatCustomerName, formatDate } from "@/lib/utils";
 
@@ -25,6 +26,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 	const tLabels = await getTranslations("common.labels");
 	const tLeadType = await getTranslations("entity.leadType");
 	const tChannel = await getTranslations("entity.originChannel");
+	const tSource = await getTranslations("entity.leadSource");
 
 	const [{ data: lead }, { data: photos }, { data: survey }, { data: proposals }, { data: job }] =
 		await Promise.all([
@@ -60,6 +62,8 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 		]);
 
 	if (!lead) notFound();
+
+	const leadSource = leadSourceOf(lead.attribution);
 
 	const { pickups, destinations } = groupLeadAddresses(
 		(lead.lead_addresses as LeadAddressRow[] | null) ?? [],
@@ -174,6 +178,12 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 									<p className="text-ink-muted">{t("channel")}</p>
 									<p className="font-medium mt-0.5 text-ink">
 										{lead.origin_channel ? tChannel(lead.origin_channel as never) : "—"}
+									</p>
+								</div>
+								<div>
+									<p className="text-ink-muted">{t("source")}</p>
+									<p className="font-medium mt-0.5 text-ink">
+										{leadSource ? tSource(leadSource) : "—"}
 									</p>
 								</div>
 								<div>

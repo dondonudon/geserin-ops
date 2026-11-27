@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
 import {
@@ -17,7 +18,9 @@ import {
 	Textarea,
 } from "@/components/ui";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
+import { leadSourceOf, withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
+import type { Json } from "@/lib/supabase/types";
 
 const LEAD_TYPES = ["whatsapp", "onsite", "returning", "corporate"] as const;
 const CHANNELS = ["whatsapp", "call", "referral", "walkin"] as const;
@@ -28,6 +31,7 @@ export type InitialLeadData = {
 	preferred_date: string | null;
 	lead_type: string;
 	origin_channel: string;
+	attribution: Json | null;
 	notes: string | null;
 	pickups: LocationValue[];
 	destinations: LocationValue[];
@@ -45,6 +49,7 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 		preferred_date: lead.preferred_date ?? "",
 		lead_type: lead.lead_type ?? "whatsapp",
 		origin_channel: lead.origin_channel ?? "whatsapp",
+		source: leadSourceOf(lead.attribution) ?? "",
 		notes: lead.notes ?? "",
 	});
 	const [pickups, setPickups] = useState<LocationValue[]>(
@@ -74,6 +79,7 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 					preferred_date: form.preferred_date || null,
 					lead_type: form.lead_type as (typeof LEAD_TYPES)[number],
 					origin_channel: form.origin_channel as (typeof CHANNELS)[number],
+					attribution: withLeadSource(lead.attribution, form.source),
 					notes: form.notes.trim() || null,
 				})
 				.eq("id", lead.id);
@@ -172,6 +178,12 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 							</Select>
 						</Field>
 					</div>
+
+					<LeadSourceField
+						id="source"
+						value={form.source}
+						onChange={(source) => setForm((prev) => ({ ...prev, source }))}
+					/>
 
 					<Field label={t("notes")} htmlFor="notes">
 						<Textarea

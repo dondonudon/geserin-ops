@@ -10,7 +10,7 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
 	const { data: lead } = await supabase
 		.from("leads")
 		.select(`
-      id, preferred_date, lead_type, origin_channel, notes,
+      id, preferred_date, lead_type, origin_channel, attribution, notes,
       lead_addresses(role, seq, address, lat, lng),
       customers(name)
     `)
@@ -32,6 +32,7 @@ export default async function EditLeadPage({ params }: { params: Promise<{ id: s
 				preferred_date: lead.preferred_date ?? null,
 				lead_type: lead.lead_type ?? "whatsapp",
 				origin_channel: lead.origin_channel ?? "whatsapp",
+				attribution: lead.attribution ?? null,
 				notes: lead.notes ?? null,
 				pickups: pickups.map(toValue),
 				destinations: destinations.map(toValue),
