@@ -73,6 +73,27 @@ Env var names (values in Vercel; `.env.local` locally):
 `CRON_SECRET`, `GEMINI_API_KEY`, `LEAD_INTAKE_ORIGINS`, `NEXT_PUBLIC_DASHBOARD_URL`
 (last two in the **site** project).
 
+### Credentials and access (if they ever need re-granting)
+
+- **Service account:** `geserin@geserin.iam.gserviceaccount.com`, Cloud project
+  `geserin`. One JSON key, stored as `GSC_SERVICE_ACCOUNT_KEY`; the Ads client
+  falls back to it when `ADS_SERVICE_ACCOUNT_KEY` is absent. There is no
+  developer token — tokens were sunset 2026-09-09.
+- **Search Console:** the SA has access to `sc-domain:geserin.com`; the active
+  property row is `a61dbfa7…`. The indo-mover property is inactive.
+- **GA4:** property `565818964`. Access is granted in GA4's own **Property
+  Access Management** (Admin → Property), not Cloud IAM — add the SA there as
+  Viewer.
+- **Google Ads:** the SA is **Admin** on MCC `3715822207` (granted 2026-11-27),
+  inherited by `4954180135` and `6780890500`. The API access level is **Basic**
+  on the Cloud project; do not apply for Standard — Basic is 15,000 ops/day and
+  is enough.
+- **Gemini:** key created in project `geserin` at aistudio; stored as
+  `GEMINI_API_KEY` in Vercel Production + Preview.
+- APIs enabled: Search Console, Analytics Data, Google Ads, Calendar.
+- The inherited `gsc-869@indo-mover.iam.gserviceaccount.com` is retired; delete
+  it from the Cloud project when convenient.
+
 ---
 
 ## 3. Verified state — 2026-11-27

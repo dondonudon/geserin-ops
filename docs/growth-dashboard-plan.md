@@ -8,7 +8,8 @@
 
 > **Status (2026-11-27): COMPLETE.** All phases delivered; the dashboard is live
 > at `https://dashboard.geserin.com`. Plan PRs map to repo PRs as follows:
-> PR 1 → env + `growth-phase0-setup.md`; PR 2 → #11; PR 3 → #16; PR 4 → #12
+> PR 1 → env + Phase 0 checklist (current access facts live in
+> [`HANDOFF.md`](./HANDOFF.md) §2); PR 2 → #11; PR 3 → #16; PR 4 → #12
 > (auth fixes #13–#15, #17); PR 5 → #19; PR 6 → #20; PR 7 → #21; **PR 8
 > (weekly insights cron) is deliberately parked** — there is not yet data worth
 > summarising. Migrations 018, 019, 020 and 021 are applied.
@@ -117,7 +118,7 @@ Longest lead times first. Nothing in this section needs code.
    the API grants *Test* (test accounts only), and *Explorer* is self-serve on
    the [Google Ads API Overview](https://console.cloud.google.com/google/ads-apis/overview)
    page with automated review. `ADS_DEVELOPER_TOKEN` is optional and ignored if
-   sent — see `docs/growth-phase0-setup.md` §D.
+   sent — the current access facts are in `HANDOFF.md` §2.
 2. ~~**OAuth client + refresh token**~~ — **not required either.** A service
    account works without Workspace domain-wide delegation; you add its email as
    a **user inside the Ads account** (`Admin → Access and security`). Google
