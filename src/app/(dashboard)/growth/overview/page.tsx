@@ -2,12 +2,12 @@ import { getTranslations } from "next-intl/server";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
 import { resolveAdvisorConfig } from "@/lib/ai/advisor";
 import { getLatestInsight } from "@/lib/growth/insights";
-import { buildOverview, coverageOf } from "@/lib/growth/overview";
+import { buildOverview, campaignEra, coverageOf } from "@/lib/growth/overview";
 import { getGrowthSnapshot } from "@/lib/growth/queries";
 import { advisorySignals } from "@/lib/growth/signals";
 import { isRangePreset, resolveDashboardRange } from "@/lib/search-console/dates";
 import { createClient } from "@/lib/supabase/server";
-import { todayInJakarta } from "@/lib/utils";
+import { formatDate, todayInJakarta } from "@/lib/utils";
 import { generateGrowthInsights } from "./actions";
 import { AdvisorPanel } from "./components/AdvisorPanel";
 import { FunnelDateRange } from "./components/FunnelDateRange";
@@ -67,6 +67,7 @@ export default async function GrowthOverviewPage({
 	}
 
 	const { steps, signals } = buildOverview(current);
+	const era = campaignEra(current);
 
 	return (
 		<div className="space-y-6">
@@ -84,6 +85,12 @@ export default async function GrowthOverviewPage({
 				coverage={coverage}
 				previousCoverage={previousCoverage}
 			/>
+
+			{era && (
+				<p className="-mt-3 text-xs text-ink-faint">
+					{t("campaignEra", { date: formatDate(era.startedOn), days: window.days })}
+				</p>
+			)}
 
 			<FunnelFlow
 				steps={steps}

@@ -126,6 +126,32 @@ export function buildOverview(snapshot: GrowthSnapshot) {
 	};
 }
 
+/**
+ * When the paid campaign entered the period.
+ *
+ * Business stages cover the whole window; a campaign can start in the middle of
+ * it. Putting a 28-day lead count beside two days of spend is how a pipeline that
+ * existed *before* the campaign gets read as its result — the dashboard has no
+ * ratio that joins them, but adjacency does the damage.
+ *
+ * Returns the first day Ads served only when that day falls inside the window and
+ * at least one business source already had history before it. Otherwise there is
+ * nothing to misread and the note would be noise.
+ */
+export function campaignEra(snapshot: GrowthSnapshot): { startedOn: string } | null {
+	const startedOn = snapshot.ads.dataFrom;
+	if (!startedOn) return null;
+	if (startedOn <= snapshot.window.startDate) return null;
+	if (startedOn > snapshot.window.endDate) return null;
+
+	const businessFrom = [snapshot.leads.dataFrom, snapshot.jobs.dataFrom]
+		.filter((date): date is string => date !== null)
+		.sort()[0];
+	if (!businessFrom || businessFrom >= startedOn) return null;
+
+	return { startedOn };
+}
+
 /** Context numbers handed to the advisor so it can size a finding without inventing one. */
 export function advisorContext(snapshot: GrowthSnapshot): Record<string, string | number> {
 	return {
@@ -133,6 +159,9 @@ export function advisorContext(snapshot: GrowthSnapshot): Record<string, string 
 		ads_clicks: snapshot.ads.clicks,
 		ads_impressions: snapshot.ads.impressions,
 		ads_conversions: snapshot.ads.conversions,
+		// The date paid traffic began, so the model cannot read the period's
+		// business figures as the campaign's output.
+		...(snapshot.ads.dataFrom ? { ads_first_day: snapshot.ads.dataFrom } : {}),
 		ga4_sessions: snapshot.ga4.sessions,
 		leads_total: snapshot.leads.total,
 		leads_from_website: snapshot.leads.website,

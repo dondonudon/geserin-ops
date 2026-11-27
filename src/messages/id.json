@@ -377,6 +377,7 @@
 			"title": "Ringkasan Pertumbuhan",
 			"subtitle": "Pencarian → situs → bisnis, hanya dengan sambungan yang bisa dibuktikan data",
 			"disclaimer": "Total per periode, bukan atribusi per pengguna. Tiap tahap menghitung populasi berbeda, dan belum ada yang menghubungkan sesi ke prospek.",
+			"campaignEra": "Google Ads mulai tayang pada {date}. Prospek, pekerjaan, dan pendapatan di bawah mencakup seluruh {days} hari, termasuk aktivitas sebelum kampanye.",
 			"advisor": {
 				"title": "Penasihat",
 				"generate": "Buat saran",
