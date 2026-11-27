@@ -38,6 +38,9 @@ export function LeadDuplicateButton({ leadId }: { leadId: string }) {
 
 			const { data: created, error: insertErr } = await supabase
 				.from("leads")
+				// Attribution is deliberately not copied: it describes the click that
+				// produced the original lead, not this re-quote. The operator records the
+				// new source with the Source field if it differs.
 				.insert({
 					customer_id: source.customer_id!,
 					preferred_date: source.preferred_date,

@@ -1072,6 +1072,7 @@
 			"destination": "Tujuan",
 			"leadType": "Tipe prospek",
 			"channel": "Kanal",
+			"source": "Sumber",
 			"preferredDate": "Tanggal pilihan",
 			"createdOn": "Dibuat {date}",
 			"lifecycle": "Alur transaksi",
@@ -1244,6 +1245,9 @@
 			"preferredDate": "Tanggal pindahan yang diinginkan",
 			"leadType": "Tipe prospek",
 			"originChannel": "Kanal asal",
+			"source": "Sumber",
+			"sourceHint": "Salin tag [Ref: …] dari pesan WhatsApp.",
+			"sourceUnset": "Belum dicatat",
 			"notes": "Catatan",
 			"createLead": "Buat prospek",
 			"editTitle": "Edit Prospek",
@@ -1684,6 +1688,16 @@
 			"call": "Telepon",
 			"referral": "Referensi",
 			"walkin": "Walk-in"
+		},
+		"leadSource": {
+			"google_ads": "Google Ads",
+			"organic": "Pencarian organik",
+			"meta": "Meta (Facebook/Instagram)",
+			"tiktok": "TikTok",
+			"referral": "Referensi",
+			"repeat": "Pelanggan ulang",
+			"walkin": "Datang langsung",
+			"unknown": "Tidak diketahui"
 		},
 		"customerType": {
 			"individual": "Individu",

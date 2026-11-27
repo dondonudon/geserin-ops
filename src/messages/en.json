@@ -1072,6 +1072,7 @@
 			"destination": "Destination",
 			"leadType": "Lead type",
 			"channel": "Channel",
+			"source": "Source",
 			"preferredDate": "Preferred date",
 			"createdOn": "Created {date}",
 			"lifecycle": "Deal lifecycle",
@@ -1244,6 +1245,9 @@
 			"preferredDate": "Preferred move date",
 			"leadType": "Lead type",
 			"originChannel": "Origin channel",
+			"source": "Source",
+			"sourceHint": "Copy the [Ref: …] tag from the WhatsApp message.",
+			"sourceUnset": "Not recorded",
 			"notes": "Notes",
 			"createLead": "Create lead",
 			"editTitle": "Edit Lead",
@@ -1684,6 +1688,16 @@
 			"call": "Call",
 			"referral": "Referral",
 			"walkin": "Walk-in"
+		},
+		"leadSource": {
+			"google_ads": "Google Ads",
+			"organic": "Organic search",
+			"meta": "Meta (Facebook/Instagram)",
+			"tiktok": "TikTok",
+			"referral": "Referral",
+			"repeat": "Repeat customer",
+			"walkin": "Walk-in",
+			"unknown": "Unknown"
 		},
 		"customerType": {
 			"individual": "Individual",
