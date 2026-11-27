@@ -50,8 +50,6 @@ export type Database = {
 					customer_id: string;
 					addresses_text: string | null;
 					preferred_date: string | null;
-					lead_type: "whatsapp" | "onsite" | "returning" | "corporate" | null;
-					origin_channel: "whatsapp" | "call" | "referral" | "walkin" | null;
 					status:
 						| "new"
 						| "survey_scheduled"
@@ -71,8 +69,6 @@ export type Database = {
 					customer_id: string;
 					addresses_text?: string | null;
 					preferred_date?: string | null;
-					lead_type?: "whatsapp" | "onsite" | "returning" | "corporate" | null;
-					origin_channel?: "whatsapp" | "call" | "referral" | "walkin" | null;
 					status?:
 						| "new"
 						| "survey_scheduled"
@@ -92,8 +88,6 @@ export type Database = {
 					customer_id?: string;
 					addresses_text?: string | null;
 					preferred_date?: string | null;
-					lead_type?: "whatsapp" | "onsite" | "returning" | "corporate" | null;
-					origin_channel?: "whatsapp" | "call" | "referral" | "walkin" | null;
 					status?:
 						| "new"
 						| "survey_scheduled"
@@ -1558,8 +1552,6 @@ export type Database = {
 					customer_id: string | null;
 					addresses_text: string | null;
 					preferred_date: string | null;
-					lead_type: string | null;
-					origin_channel: string | null;
 					notes: string | null;
 					created_at: string;
 					customer_name: string | null;

@@ -36,20 +36,17 @@ const STATUS_IDX: Record<string, number> = {
 export async function DealTimeline({
 	status,
 	createdAt,
-	channel,
 	survey,
 	proposals,
 	job,
 }: {
 	status: string;
 	createdAt: string;
-	channel: string | null;
 	survey: Survey;
 	proposals: Proposal[];
 	job: Job;
 }) {
 	const t = await getTranslations("pages.leadDetail");
-	const tChannel = await getTranslations("entity.originChannel");
 	const tPropStatus = await getTranslations("status.proposal");
 	const tJobStatus = await getTranslations("status.job");
 	const idx = STATUS_IDX[status] ?? 0;
@@ -66,11 +63,7 @@ export async function DealTimeline({
 		<Card>
 			<CardHeader title={t("lifecycle")} />
 			<ol className="p-5 pt-4">
-				<Stage
-					done
-					title={t("stageIntake")}
-					sub={`${formatDate(createdAt)}${channel ? ` · ${tChannel(channel as never)}` : ""}`}
-				/>
+				<Stage done title={t("stageIntake")} sub={formatDate(createdAt)} />
 
 				<Stage
 					done={Boolean(survey?.conducted_at)}

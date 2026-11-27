@@ -7,30 +7,16 @@ import { useState } from "react";
 import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
-import {
-	Button,
-	buttonStyles,
-	Card,
-	Field,
-	FormError,
-	Input,
-	Select,
-	Textarea,
-} from "@/components/ui";
+import { Button, buttonStyles, Card, Field, FormError, Input, Textarea } from "@/components/ui";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
 import { leadSourceOf, withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
 import type { Json } from "@/lib/supabase/types";
 
-const LEAD_TYPES = ["whatsapp", "onsite", "returning", "corporate"] as const;
-const CHANNELS = ["whatsapp", "call", "referral", "walkin"] as const;
-
 export type InitialLeadData = {
 	id: string;
 	customer_name: string;
 	preferred_date: string | null;
-	lead_type: string;
-	origin_channel: string;
 	attribution: Json | null;
 	notes: string | null;
 	pickups: LocationValue[];
@@ -42,13 +28,9 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 	const t = useTranslations("forms.lead");
 	const tButtons = useTranslations("common.buttons");
 	const tJob = useTranslations("forms.job");
-	const tLeadType = useTranslations("entity.leadType");
-	const tChannel = useTranslations("entity.originChannel");
 
 	const [form, setForm] = useState({
 		preferred_date: lead.preferred_date ?? "",
-		lead_type: lead.lead_type ?? "whatsapp",
-		origin_channel: lead.origin_channel ?? "whatsapp",
 		source: leadSourceOf(lead.attribution) ?? "",
 		notes: lead.notes ?? "",
 	});
@@ -77,8 +59,6 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 				.from("leads")
 				.update({
 					preferred_date: form.preferred_date || null,
-					lead_type: form.lead_type as (typeof LEAD_TYPES)[number],
-					origin_channel: form.origin_channel as (typeof CHANNELS)[number],
 					attribution: withLeadSource(lead.attribution, form.source),
 					notes: form.notes.trim() || null,
 				})
@@ -147,37 +127,6 @@ export function EditLeadForm({ lead }: { lead: InitialLeadData }) {
 							onChange={handleChange}
 						/>
 					</Field>
-
-					<div className="grid grid-cols-2 gap-3">
-						<Field label={t("leadType")} htmlFor="lead_type">
-							<Select
-								id="lead_type"
-								name="lead_type"
-								value={form.lead_type}
-								onChange={handleChange}
-							>
-								{LEAD_TYPES.map((v) => (
-									<option key={v} value={v}>
-										{tLeadType(v)}
-									</option>
-								))}
-							</Select>
-						</Field>
-						<Field label={t("originChannel")} htmlFor="origin_channel">
-							<Select
-								id="origin_channel"
-								name="origin_channel"
-								value={form.origin_channel}
-								onChange={handleChange}
-							>
-								{CHANNELS.map((v) => (
-									<option key={v} value={v}>
-										{tChannel(v)}
-									</option>
-								))}
-							</Select>
-						</Field>
-					</div>
 
 					<LeadSourceField
 						id="source"

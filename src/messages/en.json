@@ -1071,8 +1071,6 @@
 			"moveDetails": "Move details",
 			"pickup": "Pickup",
 			"destination": "Destination",
-			"leadType": "Lead type",
-			"channel": "Channel",
 			"source": "Source",
 			"preferredDate": "Preferred date",
 			"createdOn": "Created {date}",
@@ -1244,8 +1242,6 @@
 			"pickup": "Pickup address",
 			"destination": "Destination address",
 			"preferredDate": "Preferred move date",
-			"leadType": "Lead type",
-			"originChannel": "Origin channel",
 			"source": "Source",
 			"sourceHint": "Match the [Ref: …] tag in the WhatsApp message.",
 			"sourceUnset": "Not recorded",
@@ -1678,18 +1674,6 @@
 		"uploadPhoto": "Upload Photo"
 	},
 	"entity": {
-		"leadType": {
-			"whatsapp": "WhatsApp",
-			"onsite": "On-site",
-			"returning": "Returning",
-			"corporate": "Corporate"
-		},
-		"originChannel": {
-			"whatsapp": "WhatsApp",
-			"call": "Call",
-			"referral": "Referral",
-			"walkin": "Walk-in"
-		},
 		"leadSource": {
 			"google_ads": "Google Ads",
 			"organic": "Organic search",

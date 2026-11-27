@@ -30,16 +30,12 @@ export default function NewLeadPage() {
 	const t = useTranslations("forms.lead");
 	const tCustomerForm = useTranslations("forms.customer");
 	const tButtons = useTranslations("common.buttons");
-	const tLeadType = useTranslations("entity.leadType");
-	const tChannel = useTranslations("entity.originChannel");
 	const tCustomerType = useTranslations("entity.customerType");
 
 	const [customers, setCustomers] = useState<Customer[]>([]);
 	const [form, setForm] = useState({
 		customer_id: preselectedCustomerId ?? "",
 		preferred_date: "",
-		lead_type: "whatsapp",
-		origin_channel: "whatsapp",
 		source: "",
 		notes: "",
 		// New customer inline fields
@@ -121,8 +117,6 @@ export default function NewLeadPage() {
 				.insert({
 					customer_id: customerId,
 					preferred_date: form.preferred_date || null,
-					lead_type: form.lead_type as "whatsapp" | "onsite" | "returning" | "corporate",
-					origin_channel: form.origin_channel as "whatsapp" | "call" | "referral" | "walkin",
 					attribution: withLeadSource(null, form.source),
 					notes: form.notes.trim() || null,
 					status: "new",
@@ -286,33 +280,7 @@ export default function NewLeadPage() {
 					/>
 				</Field>
 
-				{/* Lead metadata */}
-				<div className="grid grid-cols-2 gap-4">
-					<Field label={t("leadType")} htmlFor="lead_type">
-						<Select id="lead_type" name="lead_type" value={form.lead_type} onChange={handleChange}>
-							{(["whatsapp", "onsite", "returning", "corporate"] as const).map((v) => (
-								<option key={v} value={v}>
-									{tLeadType(v)}
-								</option>
-							))}
-						</Select>
-					</Field>
-					<Field label={t("originChannel")} htmlFor="origin_channel">
-						<Select
-							id="origin_channel"
-							name="origin_channel"
-							value={form.origin_channel}
-							onChange={handleChange}
-						>
-							{(["whatsapp", "call", "referral", "walkin"] as const).map((v) => (
-								<option key={v} value={v}>
-									{tChannel(v)}
-								</option>
-							))}
-						</Select>
-					</Field>
-				</div>
-
+				{/* Provenance */}
 				<LeadSourceField
 					id="source"
 					value={form.source}

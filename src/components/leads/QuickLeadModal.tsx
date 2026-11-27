@@ -29,8 +29,6 @@ const EMPTY = {
 	type: "individual",
 	company_name: "",
 	preferred_date: "",
-	lead_type: "whatsapp",
-	origin_channel: "whatsapp",
 	source: "",
 	notes: "",
 };
@@ -44,8 +42,6 @@ export function QuickLeadModal() {
 	const t = useTranslations("forms.lead");
 	const tCustomerForm = useTranslations("forms.customer");
 	const tButtons = useTranslations("common.buttons");
-	const tLeadType = useTranslations("entity.leadType");
-	const tChannel = useTranslations("entity.originChannel");
 	const tCustomerType = useTranslations("entity.customerType");
 
 	const [open, setOpen] = useState(false);
@@ -215,8 +211,6 @@ export function QuickLeadModal() {
 				.insert({
 					customer_id: customerId,
 					preferred_date: form.preferred_date || null,
-					lead_type: form.lead_type as "whatsapp" | "onsite" | "returning" | "corporate",
-					origin_channel: form.origin_channel as "whatsapp" | "call" | "referral" | "walkin",
 					attribution: withLeadSource(null, form.source),
 					notes: form.notes.trim() || null,
 					status: "new",
@@ -466,35 +460,6 @@ export function QuickLeadModal() {
 							className="w-auto"
 						/>
 					</Field>
-
-					<div className="grid grid-cols-2 gap-3">
-						<Field label={t("leadType")} htmlFor="ql_type">
-							<Select
-								id="ql_type"
-								value={form.lead_type}
-								onChange={(e) => set("lead_type", e.target.value)}
-							>
-								{(["whatsapp", "onsite", "returning", "corporate"] as const).map((v) => (
-									<option key={v} value={v}>
-										{tLeadType(v)}
-									</option>
-								))}
-							</Select>
-						</Field>
-						<Field label={t("originChannel")} htmlFor="ql_channel">
-							<Select
-								id="ql_channel"
-								value={form.origin_channel}
-								onChange={(e) => set("origin_channel", e.target.value)}
-							>
-								{(["whatsapp", "call", "referral", "walkin"] as const).map((v) => (
-									<option key={v} value={v}>
-										{tChannel(v)}
-									</option>
-								))}
-							</Select>
-						</Field>
-					</div>
 
 					{/* ── Source ── */}
 					<LeadSourceField

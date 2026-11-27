@@ -201,10 +201,6 @@ export async function POST(request: NextRequest) {
 			.insert({
 				customer_id: customerId,
 				preferred_date: lead.moveDate,
-				// The visitor arrived through a WhatsApp CTA, so the channel is
-				// genuine rather than inferred.
-				lead_type: "whatsapp",
-				origin_channel: "whatsapp",
 				status: "new",
 				notes: buildLeadNotes(lead),
 				intake_source: WEBSITE_INTAKE_SOURCE,
