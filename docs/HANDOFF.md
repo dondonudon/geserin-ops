@@ -1,0 +1,316 @@
+# Geserin — handoff (2026-11-27)
+
+Read this before touching anything. It records what is live, what was decided and
+why, and what is left. The growth-dashboard plan is **complete**; this file
+supersedes it as the entry point.
+
+Companion docs: [`growth-dashboard-plan.md`](./growth-dashboard-plan.md) (the
+delivered plan), [`seo-dashboard-plan.md`](./seo-dashboard-plan.md) (prior phase),
+[`website-lead-intake.md`](./website-lead-intake.md) (intake contract),
+[`indo-mover-decommission.md`](./indo-mover-decommission.md) (ops hostname and
+historical `/verify` links).
+
+---
+
+## 0. TL;DR
+
+- **Growth dashboard:** complete, deployed at `https://dashboard.geserin.com`.
+  All eight plan PRs delivered except the optional weekly-insights cron (parked).
+- **Public site:** live, 17 URLs, **9 indexed** on 2026-11-27. It is 2 days old in
+  Google's eyes and earns brand queries only.
+- **Google Ads:** live since 2026-11-26. Rp73,932 spent, 0 conversions, 0 leads
+  since launch. Nothing is broken; there has been no time to convert.
+- **Remaining work is human or time:** photos, reviews, and ~3 weeks of data.
+
+---
+
+## 1. Objective and non-negotiables
+
+Grow `geserin.com` past `indo-mover.com` for **jasa pindah semarang** (SEO, AEO,
+GEO), and make the growth measurable from one dashboard.
+
+Site rules (from the site repo, do not break them):
+
+- Never reuse indo-mover copy, photos or reviews. Reviews come only from new
+  Geserin customers. **No `aggregateRating` JSON-LD.**
+- Service pages use “jasa **pindah**” in URL, title, H1 and anchors; prose may say
+  “pindahan”.
+- Purpose-built pages are Indonesian-only → self-canonical, no
+  `alternates.languages`.
+- Never type a rupiah figure into content: prices derive from `PROPERTY_PRICING`
+  via tokens.
+- No international moving service; the English page must say so explicitly.
+- GBP is the canonical NAP; facts live in `src/config/company.ts`;
+  `CONTENT_UPDATED_AT = '2026-11-25'`.
+
+Workflow rules:
+
+- Branch + PR, never commit another agent's files.
+- Production env changes require a Vercel redeploy.
+- Prefer a one-off script over a code change when a script is enough.
+- Build ingestion before spending money, so the data is already alive.
+
+---
+
+## 2. Systems and where they live
+
+| System | Where |
+|---|---|
+| Public site (repo `geserin`) | `/Users/prasetyo.alvianto/Documents/Dev/geserin`, `https://geserin.com` |
+| Ops / dashboard (this repo) | `/Users/prasetyo.alvianto/Documents/Dev/geserin-ops`, `https://dashboard.geserin.com` |
+| Supabase | `https://xaoakvihxrxptlejjory.supabase.co` (shared with the indo-mover archive) |
+| Search Console | property `sc-domain:geserin.com` (indo-mover property is inactive) |
+| GA4 | property `565818964` |
+| Google Ads | MCC `3715822207` → `4954180135` “Geserin (Search)”, `6780890500` “Geserin GBP (Smart)” |
+| Ads app auth | SA `geserin@geserin.iam.gserviceaccount.com`, **Admin since 2026-11-27** |
+| Advisor | Gemini via `GEMINI_API_KEY`, default model `gemini-3-flash-preview` |
+| Vercel | team `dondonudons-projects`, projects `geserin` and `geserin-ops` |
+
+Env var names (values in Vercel; `.env.local` locally):
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_APP_URL`, `GSC_SERVICE_ACCOUNT_KEY`,
+`GSC_SITE_URL`, `GA4_PROPERTY_ID`, `ADS_CUSTOMER_ID`, `ADS_LOGIN_CUSTOMER_ID`,
+`CRON_SECRET`, `GEMINI_API_KEY`, `LEAD_INTAKE_ORIGINS`, `NEXT_PUBLIC_DASHBOARD_URL`
+(last two in the **site** project).
+
+---
+
+## 3. Verified state — 2026-11-27
+
+### Site / search
+
+- Sitemap: 17 URLs. Index status: **9 indexed** (homepage + all core service
+  pages, crawled 25–26 Nov), 7 “Discovered – not indexed” (newest route pages),
+  1 unknown (`/jasa-pindah-semarang-jakarta`).
+- Homepage targets the head term: title “Jasa Pindah Semarang — …”, H1 “Jasa
+  Pindah Semarang, Beres Tanpa Stres.”
+- GSC data exists only from 21 Nov: 4 query-days, **32 impressions, 0 clicks**,
+  all for the brand “geserin”. No target-term impressions yet.
+- **The homepage contains no photographs** — only logo SVGs and `og-image.png`.
+  Photos are being collected by the owner.
+
+### Ads — launched 2026-11-26
+
+| Campaign | Impressions | Clicks | Cost | Conversions |
+|---|---|---|---|---|
+| Campaign #1 (Search) | 88 | 10 | Rp53,483 | 0 |
+| Geserin GBP (Smart) | 1,254 | 5 | Rp20,449 | 0 |
+| **Total** | **1,342** | **15** | **Rp73,932** | **0** |
+
+- Search campaign `24555040720` → ad group `204859667240` → final URL
+  `/jasa-pindah-rumah-semarang`. Budget Rp50,000/day. Bidding **Maximize clicks**
+  (`TARGET_SPEND`), campaign primary status `LEARNING` (normal in week one).
+- 38 active keywords: **33 broad + 5 phrase**. Phrase: `jasa pindah semarang`,
+  `jasa pindahan semarang`, `jasa pindah rumah semarang`, `jasa pindah rumah`,
+  `jasa pindah kantor semarang`.
+- 16 campaign negatives (job seekers, DIY, rental, courier, admin moves).
+- **One keyword is `NOT_ELIGIBLE`:** `jasa pindah kantor semarang`, reason
+  `AD_GROUP_CRITERION_RARELY_SERVED`. That is low search volume, not a defect;
+  it was added minutes earlier. Re-check after 48 h before changing anything.
+- Conversion actions in `4954180135`:
+  - `Geserin (web) generate_lead` (7918856586) — primary, the real one.
+  - `Lead form - Submit` (7917580241) — primary but **system-managed**. The API
+    refuses to mutate it (`MUTATE_NOT_ALLOWED`); it is dormant with no lead-form
+    asset. Leave it.
+  - `manual_event_SUBMIT_LEAD_FORM` — secondary.
+  - `purchase`, `qualify_lead`, `convert_lead` — hidden.
+
+### Analytics
+
+- 26 Nov sessions: Paid Search 32, Direct 22, Organic 5, Social 2, Referral 2,
+  Cross-network 1, Unassigned 1.
+- `generate_lead` is a GA4 key event and is imported into Ads.
+
+### CRM
+
+- 125 leads total, created 11 May – 25 Nov 2026.
+- 42 in the 28-day window (30 Oct – 26 Nov). **0 created since the campaign
+  started; 0 attributed.** No lead has carried a `[Ref: …]` source yet because
+  the field shipped after the last lead.
+- `lead_type` and `origin_channel` were dropped (migration 021): every row held
+  `whatsapp`, intake hardcoded them, and nothing read them. `leads_with_customer`
+  was recreated around the ALTER.
+
+---
+
+## 4. Decisions — do not re-litigate without new evidence
+
+1. **Reviews come from the Places API (New)**, 7-day `revalidate`, `null` on
+   failure. GBP is the canonical NAP. No `aggregateRating` JSON-LD.
+2. **One English page**, `/en/movers-semarang`. It states the service is domestic
+   only. No hreflang on Indonesian-only pages.
+3. **`generate_lead` is sent server-side** to `/api/analytics/lead` via the
+   Measurement Protocol. Client-side gtag batches and loses the event on the
+   300 ms WhatsApp hand-off.
+4. **Ads auth is a service account** (`ADS_SERVICE_ACCOUNT_KEY` falls back to
+   `GSC_SERVICE_ACCOUNT_KEY`). It was read-only until 2026-11-27, when the owner
+   granted Admin. The API customer id is a property of the **call**, not the
+   process (`ADS_CUSTOMER_ID` is only a script default).
+5. **Paused campaigns are still ingested** — the `campaign.status = 'ENABLED'`
+   filter was deliberately dropped so spend history survives a pause.
+6. **GA4 lags one day; GSC three.** Rates are sessions-weighted; days with no
+   row are never plotted as zero.
+7. **The funnel is coverage-gated at 90 %**, measured from each source's first
+   date. Ratios return `null` + a reason instead of a number.
+8. **Conversions are computed only inside a chain** (`search`, `site`,
+   `business`). Chain boundaries are stated breaks, never arrows.
+9. **Leads stage = CRM leads; `site_leads` = GA4 `generate_lead`**, shown as
+   separate stages. They count different populations and are never joined.
+10. **The advisor does not analyse.** It prioritises and phrases findings the
+    dashboard computed; the response schema is pinned to the supplied signal
+    types. It only advises on `spend_without_return` and `unattributed_leads`;
+    `missing_data` is context.
+11. **Business figures are never campaign results.** `campaignEra` prints the
+    Ads start date under the KPI cards, and the advisor is told not to divide
+    leads/jobs/revenue by spend. This exists because all 125 leads predate the
+    campaign.
+12. **Lead source is operator-entered** into `leads.attribution.source`
+    (`google_ads`, `organic`, `meta`, `tiktok`, `referral`, `repeat`, `walkin`,
+    `unknown`), merged into the blob the website wrote. An empty selection is a
+    no-op, never a delete. Lead duplication deliberately does not copy it.
+13. **The GBP smart campaign stays** (`6780890500`). The owner calls it an
+    experiment to promote the Business Profile.
+14. **Site prices are tokens** (`PROPERTY_PRICING`), never literals. This is a
+    legal/accuracy constraint, not a style preference.
+15. **Migration numbers shifted**: 018 GA4, 019 Ads, 020 `growth_insights`,
+    021 drop lead fields. The plan’s 016/017 refer to an earlier draft.
+
+---
+
+## 5. Open work
+
+### Owner (in progress)
+
+- **Photographs.** The site has none. Highest conversion/trust impact.
+- **Reviews.** No new Geserin reviews yet. Needed for the local pack and proof.
+
+### Time-gated — nothing to build
+
+- **Ads coverage** reaches 28 days around **2026-12-24**; before that the funnel’s
+  search/site chains stay gated and Ads conclusions are unsupported.
+- **GSC** needs 2–4 weeks of crawl before target terms show impressions.
+- **First lead** is the end-to-end conversion test (site → Measurement Protocol →
+  GA4 → Ads, 24–48 h lag).
+
+### Optional / parked
+
+- **Weekly insights cron + insight history UI** (plan PR 8). Only worth doing
+  once there is data to summarise. `growth_insights` already stores every
+  generation, so history is partly solved.
+- **Ads refinement** after 3–5 days of search terms: tighten broad
+  `pindah rumah` / `jasa pindah` if they leak past the negatives.
+- **indo-mover.com** left alone by the owner’s decision. It is still live and
+  still the domain Google has history for. If it is later retired, a path-mapped
+  301 to geserin.com consolidates authority — but that is the owner’s call.
+- **Console hygiene** (owner, browser only): delete the old OAuth client in
+  project `264092734246`; retire SA `gsc-869@indo-mover.iam.gserviceaccount.com`;
+  delete the old leaked Places key; revoke the Supabase session token that was
+  pasted into chat.
+
+---
+
+## 6. Runbook
+
+```bash
+# Daily sync (Vercel cron, 01:00 UTC = 08:00 Jakarta)
+#   GET /api/cron/seo-sync   — chains GSC → GA4 → Ads, bearer CRON_SECRET
+#   vercel.json; 60 s cap; emits skipped_budget instead of dying mid-run.
+
+# Backfills (local, service-role key in .env.local)
+npm run seo:backfill
+npm run ga4:backfill
+npm run ads:backfill
+
+# Index status for every sitemap URL (URL Inspection API)
+npm run seo:inspect
+npm run seo:inspect -- --json
+
+# Totals check against the Google UIs
+npm run analytics:report
+
+# Deploy: merge to main → Vercel. Env changes need an explicit redeploy.
+vercel ls geserin-ops --yes
+vercel logs <deployment-url>
+```
+
+Migrations are applied **by hand** in the Supabase SQL editor — there is no
+`DATABASE_URL` and `supabase migration list` targets local Docker only. Apply new
+files in order; never re-run 001–015.
+
+---
+
+## 7. Traps
+
+- **Ads v26 refuses `ConversionAction.status` mutations** (400, “error code is
+  not in this version”). Use `primary_for_goal` with
+  `updateMask: "primary_for_goal"`. `LEAD_FORM_SUBMIT` actions are system-managed
+  and cannot be mutated at all.
+- **`AD_GROUP_CRITERION_RARELY_SERVED` is not an error.** It means low volume.
+  Do not “fix” it by raising bids under Maximize clicks.
+- **`leads_with_customer` is `SELECT l.*`.** Any column change on `leads` must
+  drop and recreate the view, or the ALTER fails. No `CASCADE`.
+- **`vercel env pull` returns redacted placeholders** for Secret-type vars; read
+  the real value from the dashboard or use `vercel env update -y` with stdin.
+- **`gh pr merge` intermittently fails via GraphQL**; use
+  `gh api -X PUT …/pulls/N/merge`.
+- **CI catches duplicate i18n keys** that a targeted `biome check` misses. Run
+  `biome check .` before pushing.
+- **`todayInJakarta()`** (`src/lib/utils.ts`) is the only “today”. Server time is
+  not the business day.
+- **`ops.indo-mover.com` must keep resolving** for `/verify/<token>` links baked
+  into issued PDFs and calendar events. Do not delete that project until the
+  hostname moves and verification is proven.
+- **The dashboard is served at `dashboard.geserin.com`.** `ops.geserin.com` does
+  not resolve and is not needed; `ops.indo-mover.com` is the only legacy hostname
+  that must stay alive (for `/verify`).
+- **The cron route is still named `seo-sync`** even though it chains three
+  sources. Renaming is deferred until runtime approaches the 60 s cap.
+- **The site repo is a different checkout.** Site copy/pricing rules live there;
+  do not edit its files from the ops session.
+
+---
+
+## 8. Next actions, in order
+
+| When | Action |
+|---|---|
+| Now | Owner: photos + review requests |
+| 2026-11-30 → 12-01 | Check Ads search terms; re-check `jasa pindah kantor semarang` eligibility; confirm the first lead appears in GA4 and then Ads |
+| 2026-12-01 | `npm run seo:inspect` again — the 7 discovered pages should index |
+| ~2026-12-24 | Ads coverage reaches 28 days; read the funnel for the first time |
+| When data justifies it | Weekly insights cron (plan PR 8) |
+| Anytime | Console hygiene + indo-mover decision |
+
+---
+
+## 9. File map
+
+| Concern | File |
+|---|---|
+| Coverage gate, chains, ratios | `src/lib/growth/funnel.ts` |
+| Overview assembly, `campaignEra`, advisor context | `src/lib/growth/overview.ts` |
+| Signal rules + `ADVISORY_SIGNAL_TYPES` | `src/lib/growth/signals.ts` |
+| Snapshot (GSC/GA4/Ads/leads/jobs) | `src/lib/growth/queries.ts` |
+| Advisor (grounded, schema-pinned) | `src/lib/ai/advisor.ts` |
+| Overview page + action + components | `src/app/(dashboard)/growth/overview/` |
+| Stored insights | `src/lib/growth/insights.ts`, migration 020 |
+| Ads client/sync/normalize | `src/lib/google-ads/` |
+| GA4 client/sync/normalize | `src/lib/ga4/` |
+| GSC client/sync/normalize | `src/lib/search-console/` |
+| Lead source helpers | `src/lib/leadSource.ts` |
+| Intake contract | `src/lib/lead-intake.ts`, `src/app/api/leads/intake/route.ts` |
+| Migrations | `supabase/migrations/018…021` |
+| Site tracking + WhatsApp ref | site repo `src/lib/tracking.ts`, `src/lib/lead-intake.ts` |
+
+---
+
+## 10. Session log (this round)
+
+| Repo PR | What |
+|---|---|
+| ops #22 | Lead Source field on all three capture forms; `leads.attribution.source` |
+| ops #23 | Campaign-era note + advisor guard (pre-campaign figures ≠ campaign results) |
+| ops #24 | Kit `Select` draws its own chevron; focus ring no longer touches it |
+| ops #25 | Drop `lead_type` / `origin_channel` + migration 021, recreate the view |
+| ops (data) | 13 keywords added to `seo_target_keywords`, all 18 mapped to pages |
+| ads (account) | 5 phrase keywords, 3 broad twins removed, 16 negatives, dead conversion demoted |
