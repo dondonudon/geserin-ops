@@ -108,6 +108,35 @@ export function unattributedLeadsSignal(input: {
 	};
 }
 
+/**
+ * Findings an owner can act on.
+ *
+ * `missing_data` is deliberately excluded. It describes the *dashboard* — a source
+ * is younger than the window — not the business. Asked to advise on it, the model
+ * produced "confirm the GA4 tag is installed" and "verify site ownership" three
+ * times over, all wrong: nothing is broken, there is simply no history yet. Data
+ * quality is context for the advisor (so it hedges), never an advice item.
+ */
+export const ADVISORY_SIGNAL_TYPES = ["spend_without_return", "unattributed_leads"] as const;
+
+const ADVISORY = new Set<string>(ADVISORY_SIGNAL_TYPES);
+
+export function advisorySignals(signals: Signal[]): Signal[] {
+	return signals.filter((signal) => ADVISORY.has(signal.type));
+}
+
+/** One line per data-quality gap, for the advisor's context block. */
+export function dataQualitySummary(signals: Signal[]): string[] {
+	return signals
+		.filter((signal) => signal.type === "missing_data")
+		.map(
+			(signal) =>
+				`${String(signal.metrics.source)} covers ${Number(signal.metrics.coveredDays ?? 0)} of ${Number(
+					signal.metrics.windowDays ?? 0,
+				)} days (starts ${String(signal.metrics.dataFrom ?? "unknown")})`,
+		);
+}
+
 const RANK: Record<SignalPriority, number> = { high: 0, medium: 1, low: 2 };
 
 /** Stable ordering: priority first, then type, so the panel does not reshuffle. */

@@ -101,10 +101,26 @@ export function buildAdvisorPrompt(input: AdvisorInput): string {
 		"- Use only the findings listed. Do not add findings, numbers, or causes.",
 		"- Repeat signal_type exactly as given.",
 		"- Never state a cause that the finding does not already imply.",
+		"- One item per finding. why: one sentence, at most 25 words.",
+		"  action: one sentence, at most 25 words. Brevity is part of the job: this",
+		"  is read on a phone by a business owner.",
 		"- Keep the owner's constraints in mind: this is a small moving business in",
 		"  Semarang competing with an established competitor.",
 		"",
 		`Period: ${input.period.startDate} to ${input.period.endDate} (${input.period.days} days)`,
+		"",
+		// The model cannot infer what a finding means from a name, and left to guess
+		// it read a young property as a broken credential ("re-authenticate GSC").
+		// So the meaning is stated, once per type, and the action has to live with it.
+		"Finding types and what they mean:",
+		"- missing_data: the source's FIRST recorded day is inside the period, so the",
+		"  period is only partly covered. This is a history problem, not a credentials",
+		"  or configuration problem — there is simply nothing before that date yet.",
+		"- spend_without_return: spend accrued with no recorded conversion. Either no",
+		"  conversion is being tracked, or the campaign is buying nothing. Say which of",
+		"  the two the owner should check first, using the numbers given.",
+		"- unattributed_leads: leads exist but none arrived through the website intake,",
+		"  so no channel can be credited for any of them.",
 		"",
 		"Findings:",
 		signalLines || "(none)",
@@ -165,7 +181,10 @@ const clip = (value: unknown): string =>
  * best-effort repairs: a partially understood insight is worse than a visible
  * "the last run failed", because it reads as advice.
  */
-export function parseAdvisorResponse(raw: string): AdvisorParseResult {
+export function parseAdvisorResponse(
+	raw: string,
+	allowed: readonly AdvisorSignalType[] = ADVISOR_SIGNAL_TYPES,
+): AdvisorParseResult {
 	let parsed: unknown;
 	try {
 		parsed = JSON.parse(raw);
@@ -179,6 +198,11 @@ export function parseAdvisorResponse(raw: string): AdvisorParseResult {
 	if (!headline) return { ok: false, reason: "invalid_shape" };
 	if (!Array.isArray(body.items)) return { ok: false, reason: "invalid_shape" };
 
+	// A type may appear once per supplied finding of that type: three sources with
+	// missing data justify three items; a fourth would be an invented finding.
+	const remaining = new Map<AdvisorSignalType, number>();
+	for (const type of allowed) remaining.set(type, (remaining.get(type) ?? 0) + 1);
+
 	const items: AdvisorItem[] = [];
 	for (const entry of body.items.slice(0, MAX_ITEMS)) {
 		if (typeof entry !== "object" || entry === null) return { ok: false, reason: "invalid_shape" };
@@ -186,6 +210,9 @@ export function parseAdvisorResponse(raw: string): AdvisorParseResult {
 		// An unknown signal_type means the model invented a finding. Rejecting the
 		// whole answer is the point: silently dropping it would hide the drift.
 		if (!isSignalType(item.signal_type)) return { ok: false, reason: "invalid_shape" };
+		const budget = remaining.get(item.signal_type) ?? 0;
+		if (budget <= 0) return { ok: false, reason: "invalid_shape" };
+		remaining.set(item.signal_type, budget - 1);
 		if (!isPriority(item.priority)) return { ok: false, reason: "invalid_shape" };
 		const why = clip(item.why);
 		const action = clip(item.action);
@@ -205,6 +232,8 @@ export type AdvisorErrorCode =
 	| "HTTP_ERROR"
 	| "TIMEOUT"
 	| "NETWORK"
+	| "TRUNCATED"
+	| "NO_FINDINGS"
 	| "INVALID_RESPONSE";
 
 export type AdvisorResult =
@@ -253,6 +282,13 @@ export async function generateAdvisorInsights(
 	const timeoutMs = deps.timeoutMs ?? ADVISOR_TIMEOUT_MS;
 	const started = now();
 
+	// No findings ⇒ nothing to prioritise. Never spend a call to be told so.
+	if (input.signals.length === 0) {
+		return { status: "failed", errorCode: "NO_FINDINGS", model: config.model, latencyMs: 0 };
+	}
+
+	const allowedTypes = Array.from(new Set(input.signals.map((signal) => signal.type)));
+
 	const controller = new AbortController();
 	const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -266,9 +302,15 @@ export async function generateAdvisorInsights(
 					contents: [{ role: "user", parts: [{ text: buildAdvisorPrompt(input) }] }],
 					generationConfig: {
 						temperature: 0.2,
-						maxOutputTokens: 1200,
+						maxOutputTokens: 1024,
 						responseMimeType: "application/json",
-						responseSchema: advisorResponseSchema(),
+						responseSchema: advisorResponseSchema(allowedTypes),
+						// Gemini 3 spends "thinking" tokens out of the same output budget —
+						// 507 of them for a 130-token answer, which is what truncated the
+						// first live run into unparseable JSON. This task is prioritising
+						// and phrasing, not reasoning from scratch, so thinking buys nothing
+						// here and costs both truncation risk and latency (3.4 s → 1.5 s).
+						thinkingConfig: { thinkingBudget: 0 },
 					},
 				}),
 				signal: controller.signal,
@@ -287,12 +329,25 @@ export async function generateAdvisorInsights(
 		}
 
 		const body = (await response.json()) as {
-			candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+			candidates?: Array<{
+				finishReason?: string;
+				content?: { parts?: Array<{ text?: string }> };
+			}>;
 			usageMetadata?: { totalTokenCount?: number };
 		};
 
-		const text = body.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-		const parsed = parseAdvisorResponse(text);
+		const candidate = body.candidates?.[0];
+		// A cut-off answer is invalid JSON, which would otherwise be reported as a
+		// schema problem. Name the real cause: the output budget, not the schema.
+		if (candidate?.finishReason === "MAX_TOKENS" || candidate?.finishReason === "LENGTH") {
+			return { status: "failed", errorCode: "TRUNCATED", model: config.model, latencyMs };
+		}
+
+		const text = candidate?.content?.parts?.[0]?.text ?? "";
+		const parsed = parseAdvisorResponse(
+			text,
+			input.signals.map((signal) => signal.type),
+		);
 		if (!parsed.ok) {
 			return {
 				status: "failed",

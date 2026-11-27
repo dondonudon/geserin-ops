@@ -4,6 +4,7 @@ import { resolveAdvisorConfig } from "@/lib/ai/advisor";
 import { getLatestInsight } from "@/lib/growth/insights";
 import { buildOverview, coverageOf } from "@/lib/growth/overview";
 import { getGrowthSnapshot } from "@/lib/growth/queries";
+import { advisorySignals } from "@/lib/growth/signals";
 import { isRangePreset, resolveDashboardRange } from "@/lib/search-console/dates";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/utils";
@@ -94,6 +95,7 @@ export default async function GrowthOverviewPage({
 			<AdvisorPanel
 				insight={insight}
 				configured={resolveAdvisorConfig(process.env) !== null}
+				canAdvise={advisorySignals(signals).length > 0}
 				action={generateGrowthInsights.bind(null, preset)}
 			/>
 		</div>

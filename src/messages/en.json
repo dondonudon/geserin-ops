@@ -384,6 +384,7 @@
 				"generating": "Thinking…",
 				"empty": "No advice generated for this period yet. The findings above are what it will work from.",
 				"notConfigured": "The advisor is not configured on this deployment (GEMINI_API_KEY missing).",
+				"nothingActionable": "Nothing actionable to advise on this period yet. Data-quality gaps are shown above as context, not advice.",
 				"failed": "The last run failed ({code}). No advice is shown rather than stale advice.",
 				"failedAt": "{model} · {date}",
 				"provenance": "{model} · {date} · {tokens} tokens · {latency}s"

@@ -384,6 +384,7 @@
 				"generating": "Memproses…",
 				"empty": "Belum ada saran untuk periode ini. Temuan di atas adalah bahan yang akan dipakai.",
 				"notConfigured": "Penasihat belum dikonfigurasi pada deployment ini (GEMINI_API_KEY belum ada).",
+				"nothingActionable": "Belum ada temuan yang bisa ditindaklanjuti pada periode ini. Celah kualitas data ditampilkan di atas sebagai konteks, bukan saran.",
 				"failed": "Proses terakhir gagal ({code}). Saran lama tidak ditampilkan agar tidak menyesatkan.",
 				"failedAt": "{model} · {date}",
 				"provenance": "{model} · {date} · {tokens} token · {latency} dtk"

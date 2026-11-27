@@ -19,10 +19,12 @@ import { SignalSentence } from "./SignalSentence";
 export async function AdvisorPanel({
 	insight,
 	configured,
+	canAdvise,
 	action,
 }: {
 	insight: GrowthInsight | null;
 	configured: boolean;
+	canAdvise: boolean;
 	action: () => Promise<void>;
 }) {
 	const t = await getTranslations("pages.growthOverview.advisor");
@@ -36,13 +38,14 @@ export async function AdvisorPanel({
 			}).format(new Date(insight.createdAt))
 		: null;
 
-	const button = configured ? (
-		<GenerateInsightsButton
-			action={action}
-			label={insight ? t("regenerate") : t("generate")}
-			pendingLabel={t("generating")}
-		/>
-	) : null;
+	const button =
+		configured && canAdvise ? (
+			<GenerateInsightsButton
+				action={action}
+				label={insight ? t("regenerate") : t("generate")}
+				pendingLabel={t("generating")}
+			/>
+		) : null;
 
 	return (
 		<Card>
@@ -50,7 +53,13 @@ export async function AdvisorPanel({
 
 			{!configured && <p className="px-5 pb-5 text-sm text-ink-muted">{t("notConfigured")}</p>}
 
-			{configured && !insight && <p className="px-5 pb-5 text-sm text-ink-muted">{t("empty")}</p>}
+			{configured && !canAdvise && (
+				<p className="px-5 pb-5 text-sm text-ink-muted">{t("nothingActionable")}</p>
+			)}
+
+			{configured && canAdvise && !insight && (
+				<p className="px-5 pb-5 text-sm text-ink-muted">{t("empty")}</p>
+			)}
 
 			{configured && insight && insight.status === "failed" && (
 				<div className="px-5 pb-5 space-y-1">

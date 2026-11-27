@@ -74,6 +74,15 @@ describe("buildAdvisorPrompt", () => {
 		expect(prompt).toContain("2026-10-30 to 2026-11-26 (28 days)");
 	});
 
+	it("explains what each finding means, so the action cannot misread it", () => {
+		const prompt = buildAdvisorPrompt(INPUT);
+
+		// Live, without this the model answered "re-authenticate GSC" to a finding
+		// that only says the property is younger than the period.
+		expect(prompt).toContain("history problem, not a credentials");
+		expect(prompt).toContain("none arrived through the website intake");
+	});
+
 	it("forbids inventing findings", () => {
 		const prompt = buildAdvisorPrompt(INPUT);
 
@@ -137,6 +146,53 @@ describe("parseAdvisorResponse", () => {
 			ok: false,
 			reason: "invalid_shape",
 		});
+	});
+
+	it("rejects a known type that was not among the supplied findings", () => {
+		// Live, the model added a spend_without_return item for a period where that
+		// finding had not fired. Restricting the budget per supplied finding is what
+		// makes "one item per finding" enforceable rather than advisory.
+		const answer = {
+			headline: "H",
+			items: [
+				{
+					signal_type: "spend_without_return",
+					priority: "high",
+					why: "Spend with nothing back.",
+					action: "Check tracking.",
+				},
+			],
+		};
+
+		expect(parseAdvisorResponse(JSON.stringify(answer), ["missing_data"]).ok).toBe(false);
+	});
+
+	it("allows one item per supplied finding of that type, and no more", () => {
+		const answer = {
+			headline: "H",
+			items: [
+				{ signal_type: "missing_data", priority: "high", why: "A.", action: "Do A." },
+				{ signal_type: "missing_data", priority: "high", why: "B.", action: "Do B." },
+			],
+		};
+
+		// Two supplied findings of that type justify two items.
+		expect(parseAdvisorResponse(JSON.stringify(answer), ["missing_data", "missing_data"]).ok).toBe(
+			true,
+		);
+		// One does not.
+		expect(parseAdvisorResponse(JSON.stringify(answer), ["missing_data"]).ok).toBe(false);
+	});
+
+	it("refuses to call the provider when there are no findings", async () => {
+		const fetchImpl = vi.fn();
+		const result = await generateAdvisorInsights(
+			{ ...INPUT, signals: [] },
+			{ config: CONFIG, fetchImpl: fetchImpl as unknown as typeof fetch },
+		);
+
+		expect(result).toMatchObject({ status: "failed", errorCode: "NO_FINDINGS" });
+		expect(fetchImpl).not.toHaveBeenCalled();
 	});
 
 	it("rejects an item missing its rationale or action", () => {
@@ -218,6 +274,24 @@ describe("generateAdvisorInsights", () => {
 		});
 
 		expect(result).toMatchObject({ status: "failed", errorCode: "INVALID_RESPONSE" });
+	});
+
+	it("names truncation instead of blaming the schema", async () => {
+		const result = await generateAdvisorInsights(INPUT, {
+			config: CONFIG,
+			// A cut-off answer is invalid JSON; reporting INVALID_RESPONSE here would
+			// send the next reader hunting for a shape mismatch that does not exist.
+			fetchImpl: respondWith({
+				candidates: [
+					{
+						finishReason: "MAX_TOKENS",
+						content: { parts: [{ text: '{"headline":"H","items":[' }] },
+					},
+				],
+			}),
+		});
+
+		expect(result).toMatchObject({ status: "failed", errorCode: "TRUNCATED" });
 	});
 
 	it("reports a timeout when the provider aborts", async () => {

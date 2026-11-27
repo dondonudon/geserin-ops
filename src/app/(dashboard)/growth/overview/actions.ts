@@ -8,6 +8,7 @@ import {
 } from "@/lib/ai/advisor";
 import { advisorContext, buildOverview } from "@/lib/growth/overview";
 import { getGrowthSnapshot } from "@/lib/growth/queries";
+import { advisorySignals, dataQualitySummary } from "@/lib/growth/signals";
 import { isRangePreset, resolveDashboardRange } from "@/lib/search-console/dates";
 import { createClient } from "@/lib/supabase/server";
 import { todayInJakarta } from "@/lib/utils";
@@ -38,9 +39,11 @@ export async function generateGrowthInsights(range: string): Promise<void> {
 	const window = resolveDashboardRange(range, todayInJakarta());
 	const snapshot = await getGrowthSnapshot(supabase, window.current);
 	const { signals } = buildOverview(snapshot);
-	if (signals.length === 0) return;
+	// Data-quality findings are context, not advice — see `advisorySignals`.
+	const actionable = advisorySignals(signals);
+	if (actionable.length === 0) return;
 
-	const advisorSignals: AdvisorSignal[] = signals.map((signal) => ({
+	const advisorSignals: AdvisorSignal[] = actionable.map((signal) => ({
 		type: signal.type,
 		priority: signal.priority,
 		metrics: signal.metrics,
@@ -53,7 +56,12 @@ export async function generateGrowthInsights(range: string): Promise<void> {
 				endDate: window.current.endDate,
 				days: window.days,
 			},
-			context: advisorContext(snapshot),
+			context: {
+				...advisorContext(snapshot),
+				...(dataQualitySummary(signals).length > 0
+					? { data_quality_gaps: dataQualitySummary(signals).join("; ") }
+					: {}),
+			},
 			signals: advisorSignals,
 		},
 		{ config },
@@ -65,7 +73,7 @@ export async function generateGrowthInsights(range: string): Promise<void> {
 		created_by: user.id,
 		// The findings the model was shown, numbers included, so the panel can
 		// render them later without re-querying a window that may have moved on.
-		signal_snapshot: signals,
+		signal_snapshot: actionable,
 	};
 
 	if (result.status === "completed") {
