@@ -1177,6 +1177,54 @@ export type Database = {
 					},
 				];
 			};
+			growth_insights: {
+				Row: {
+					id: string;
+					period_start: string;
+					period_end: string;
+					model: string;
+					status: string;
+					headline: string | null;
+					items: Json;
+					signal_snapshot: Json;
+					error_code: string | null;
+					latency_ms: number | null;
+					total_tokens: number | null;
+					created_by: string | null;
+					created_at: string;
+				};
+				Insert: {
+					id?: string;
+					period_start: string;
+					period_end: string;
+					model: string;
+					status: string;
+					headline?: string | null;
+					items?: Json;
+					signal_snapshot?: Json;
+					error_code?: string | null;
+					latency_ms?: number | null;
+					total_tokens?: number | null;
+					created_by?: string | null;
+					created_at?: string;
+				};
+				Update: {
+					id?: string;
+					period_start?: string;
+					period_end?: string;
+					model?: string;
+					status?: string;
+					headline?: string | null;
+					items?: Json;
+					signal_snapshot?: Json;
+					error_code?: string | null;
+					latency_ms?: number | null;
+					total_tokens?: number | null;
+					created_by?: string | null;
+					created_at?: string;
+				};
+				Relationships: [];
+			};
 			ga4_properties: {
 				Row: {
 					property_id: string;
