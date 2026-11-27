@@ -6,18 +6,26 @@
 > business data (leads → jobs → revenue), and an AI "Growth Advisor" that turns
 > deterministic signals into prioritized recommendations.
 
-> **Status (2026-11-25): IN PROGRESS.** PR 2 (GA4 ingestion) and PR 4 (Ads
-> ingestion) are merged; migrations 018 and 019 are applied. Phase 0 is complete
-> except Google Ads **project access**, which is now a Cloud-project setting
-> (`Explorer`) rather than a developer token — developer tokens were sunset
-> 2026-09-09. See `docs/growth-phase0-setup.md` for the external setup checklist.
+> **Status (2026-11-27): COMPLETE.** All phases delivered; the dashboard is live
+> at `https://dashboard.geserin.com`. Plan PRs map to repo PRs as follows:
+> PR 1 → env + Phase 0 checklist (current access facts live in
+> [`HANDOFF.md`](./HANDOFF.md) §2); PR 2 → #11; PR 3 → #16; PR 4 → #12
+> (auth fixes #13–#15, #17); PR 5 → #19; PR 6 → #20; PR 7 → #21; **PR 8
+> (weekly insights cron) is deliberately parked** — there is not yet data worth
+> summarising. Migrations 018, 019, 020 and 021 are applied.
+>
+> **For current state, decisions and remaining work, read
+> [`HANDOFF.md`](./HANDOFF.md) first.** This file is the historical design record.
+>
+> Historical note: developer tokens were sunset 2026-09-09, so Ads uses a
+> service account; the API customer id is a property of the call, not the process.
 
 ---
 
 ## 1. Purpose & scope
 
 The owner recently activated **Google Ads** and **Google Analytics 4** for the
-public marketing site `geserin.com` (repo: `geserin-www`, a Vite/React SPA —
+public marketing site `geserin.com` (repo: `dondonudon/geserin`, Next.js — a
 separate codebase, not touched by this plan). The Growth section should become
 the single place to digest all three Google sources **plus** the business data
 only Geserin Ops has.
@@ -110,7 +118,7 @@ Longest lead times first. Nothing in this section needs code.
    the API grants *Test* (test accounts only), and *Explorer* is self-serve on
    the [Google Ads API Overview](https://console.cloud.google.com/google/ads-apis/overview)
    page with automated review. `ADS_DEVELOPER_TOKEN` is optional and ignored if
-   sent — see `docs/growth-phase0-setup.md` §D.
+   sent — the current access facts are in `HANDOFF.md` §2.
 2. ~~**OAuth client + refresh token**~~ — **not required either.** A service
    account works without Workspace domain-wide delegation; you add its email as
    a **user inside the Ads account** (`Admin → Access and security`). Google
@@ -398,6 +406,9 @@ Unit tests in `src/lib/__tests__/` (Vitest), prioritizing pure logic:
 | 6 | `/growth/overview` funnel page + `signals.ts` cross-source rules + tests |
 | 7 | Migration `018` (`growth_insights`) + `ai/advisor.ts` + manual "Generate insights" action + advisor panel + i18n |
 | 8 | (Later, optional) weekly insights cron + insight history UI |
+
+**Delivery status:** rows 1–7 are shipped (see the mapping at the top of this
+file). Row 8 is **not built** and is parked until there is data to summarise.
 
 Phases 1–3 (PRs 2–3) are unblocked today; PR 4 waits on the Google dev token;
 PR 7 is unblocked after PR 6 and needs only `GEMINI_API_KEY`.
