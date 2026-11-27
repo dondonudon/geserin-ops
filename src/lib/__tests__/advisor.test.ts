@@ -83,6 +83,16 @@ describe("buildAdvisorPrompt", () => {
 		expect(prompt).toContain("none arrived through the website intake");
 	});
 
+	it("forbids reading pre-campaign business figures as campaign results", () => {
+		const prompt = buildAdvisorPrompt(INPUT);
+
+		// The 42 leads in the period all predate the campaign that started on the
+		// 26th; putting them beside ad spend is how the owner reads a paid result
+		// that never happened.
+		expect(prompt).toContain("ads_first_day");
+		expect(prompt).toContain("never divide them by");
+	});
+
 	it("forbids inventing findings", () => {
 		const prompt = buildAdvisorPrompt(INPUT);
 

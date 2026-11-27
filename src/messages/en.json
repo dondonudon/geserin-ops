@@ -377,6 +377,7 @@
 			"title": "Growth Overview",
 			"subtitle": "Search → site → business, with only the joins the data can prove",
 			"disclaimer": "Period totals, not per-user attribution. Stages count different populations, and nothing links a session to a lead yet.",
+			"campaignEra": "Google Ads started serving on {date}. The leads, jobs and revenue below cover all {days} days, including activity from before the campaign.",
 			"advisor": {
 				"title": "Advisor",
 				"generate": "Generate advice",
