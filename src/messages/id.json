@@ -373,6 +373,90 @@
 		}
 	},
 	"pages": {
+		"growthOverview": {
+			"title": "Ringkasan Pertumbuhan",
+			"subtitle": "Pencarian → situs → bisnis, hanya dengan sambungan yang bisa dibuktikan data",
+			"disclaimer": "Total per periode, bukan atribusi per pengguna. Tiap tahap menghitung populasi berbeda, dan belum ada yang menghubungkan sesi ke prospek.",
+			"range": {
+				"label": "Rentang tanggal",
+				"28d": "28 hari terakhir",
+				"3m": "3 bulan terakhir"
+			},
+			"kpi": {
+				"adsSpend": "Belanja iklan",
+				"leads": "Prospek",
+				"jobs": "Pekerjaan selesai",
+				"revenue": "Pendapatan",
+				"vsPrevious": "vs periode sebelumnya",
+				"new": "Baru",
+				"noChange": "Tidak berubah",
+				"notComparable": "Belum bisa dibandingkan",
+				"daysOfData": "{covered} dari {total} hari data"
+			},
+			"funnel": {
+				"title": "Corong",
+				"caption": "Celah berarti riwayat belum ada, bukan nol",
+				"step": "{value} dari tahap di atas",
+				"perUnit": "{value} per pekerjaan",
+				"gapNever": "belum ada data",
+				"gapSince": "mulai {date} · {covered} dari {total} hari",
+				"stages": {
+					"impressions": "Tayangan",
+					"clicks": "Klik",
+					"sessions": "Sesi",
+					"site_leads": "Prospek situs",
+					"leads": "Prospek (CRM)",
+					"jobs": "Pekerjaan selesai",
+					"revenue": "Pendapatan"
+				},
+				"chains": {
+					"search": "dari pencarian",
+					"site": "di situs",
+					"business": "di bisnis"
+				},
+				"sources": {
+					"gsc": "Search Console",
+					"ads": "Google Ads",
+					"ga4": "Google Analytics",
+					"leads": "Tabel prospek",
+					"jobs": "Tabel pekerjaan",
+					"combined": "organik + berbayar"
+				},
+				"breaks": {
+					"searchToSite": "Bukan konversi: klik hanya dari pencarian, sedangkan sesi mencakup trafik langsung dan rujukan. Dihitung sebagai dua rantai, bukan satu tahap.",
+					"siteToBusiness": "Bukan konversi: prospek situs adalah event GA4, prospek CRM diketik dari WhatsApp. {website} dari {total} prospek pada periode ini masuk lewat website.",
+					"generic": "Bukan konversi: dua tahap ini menghitung populasi berbeda."
+				}
+			},
+			"signals": {
+				"title": "Sinyal",
+				"caption": "Aturan yang menyala, beserta angkanya",
+				"empty": "Tidak ada sinyal pada periode ini.",
+				"priority": {
+					"high": "Prioritas tinggi",
+					"medium": "Prioritas sedang",
+					"low": "Prioritas rendah"
+				},
+				"sources": {
+					"gsc": "Search Console",
+					"ads": "Google Ads",
+					"ga4": "Google Analytics",
+					"leads": "Tabel prospek",
+					"jobs": "Tabel pekerjaan",
+					"combined": "gabungan sumber"
+				},
+				"items": {
+					"missingData": "{source} hanya mencakup {covered} dari {total} hari (mulai {date}), jadi tahapnya tidak digambar dan tidak dipakai membagi.",
+					"spendWithoutReturn": "{spend} terpakai tanpa konversi tercatat (ambang {threshold}). Entah pelacakan konversi belum ada atau kampanyenya tidak membeli apa pun.",
+					"unattributedLeads": "{total} prospek, tidak satu pun dari intake website. Semua diketik manual, jadi tidak ada kanal yang bisa dikreditkan.",
+					"unknown": "Sebuah aturan menyala tanpa deskripsi."
+				}
+			},
+			"empty": {
+				"noSources": "Belum ada sumber pertumbuhan yang tersinkron.",
+				"noSourcesHint": "Jalankan sinkronisasi harian sekali dan hubungkan Search Console, GA4, atau Google Ads."
+			}
+		},
 		"seo": {
 			"title": "Performa SEO",
 			"subtitle": "Data Google Search Console untuk {site}",
