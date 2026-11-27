@@ -17,6 +17,7 @@
 		"reports": "Reports",
 		"growth": "Growth",
 		"seo": "SEO",
+		"overview": "Overview",
 		"analytics": "Analytics",
 		"ads": "Ads",
 		"settings": "Settings",
@@ -373,6 +374,90 @@
 		}
 	},
 	"pages": {
+		"growthOverview": {
+			"title": "Growth Overview",
+			"subtitle": "Search → site → business, with only the joins the data can prove",
+			"disclaimer": "Period totals, not per-user attribution. Stages count different populations, and nothing links a session to a lead yet.",
+			"range": {
+				"label": "Date range",
+				"28d": "Last 28 days",
+				"3m": "Last 3 months"
+			},
+			"kpi": {
+				"adsSpend": "Ads spend",
+				"leads": "Leads",
+				"jobs": "Jobs delivered",
+				"revenue": "Revenue",
+				"vsPrevious": "vs previous period",
+				"new": "New",
+				"noChange": "No change",
+				"notComparable": "Not comparable yet",
+				"daysOfData": "{covered} of {total} days of data"
+			},
+			"funnel": {
+				"title": "Funnel",
+				"caption": "A gap is missing history, not zero",
+				"step": "{value} of the stage above",
+				"perUnit": "{value} per job",
+				"gapNever": "no data yet",
+				"gapSince": "starts {date} · {covered} of {total} days",
+				"stages": {
+					"impressions": "Impressions",
+					"clicks": "Clicks",
+					"sessions": "Sessions",
+					"site_leads": "Site leads",
+					"leads": "Leads (CRM)",
+					"jobs": "Jobs delivered",
+					"revenue": "Revenue"
+				},
+				"chains": {
+					"search": "from search",
+					"site": "on site",
+					"business": "in the business"
+				},
+				"sources": {
+					"gsc": "Search Console",
+					"ads": "Google Ads",
+					"ga4": "Google Analytics",
+					"leads": "Leads table",
+					"jobs": "Jobs table",
+					"combined": "organic + paid"
+				},
+				"breaks": {
+					"searchToSite": "Not a conversion: clicks are search only, while sessions include direct and referral traffic. Counted here as two chains, not one step.",
+					"siteToBusiness": "Not a conversion: site leads are GA4 events, CRM leads are typed in from WhatsApp. {website} of {total} leads in this period came through the website.",
+					"generic": "Not a conversion: these two stages count different populations."
+				}
+			},
+			"signals": {
+				"title": "Signals",
+				"caption": "Rules that fired, with the numbers behind them",
+				"empty": "No signal fired in this period.",
+				"priority": {
+					"high": "High priority",
+					"medium": "Medium priority",
+					"low": "Low priority"
+				},
+				"sources": {
+					"gsc": "Search Console",
+					"ads": "Google Ads",
+					"ga4": "Google Analytics",
+					"leads": "Leads table",
+					"jobs": "Jobs table",
+					"combined": "combined sources"
+				},
+				"items": {
+					"missingData": "{source} only covers {covered} of {total} days (starts {date}), so its stage is not plotted or divided with.",
+					"spendWithoutReturn": "{spend} spent with no recorded conversion (threshold {threshold}). Either conversion tracking is missing or the campaign is buying nothing.",
+					"unattributedLeads": "{total} leads, none from the website intake. Every lead is hand-entered, so no channel can be credited.",
+					"unknown": "A rule fired without a description."
+				}
+			},
+			"empty": {
+				"noSources": "No growth source has synced yet.",
+				"noSourcesHint": "Run the daily sync once and connect Search Console, GA4 or Google Ads."
+			}
+		},
 		"seo": {
 			"title": "SEO Performance",
 			"subtitle": "Google Search Console data for {site}",

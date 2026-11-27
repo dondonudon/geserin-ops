@@ -1,6 +1,9 @@
 import { redirect } from "next/navigation";
 
-/** Growth currently has a single screen; land on the SEO dashboard. */
+/**
+ * Growth lands on the overview: it is the only screen that answers "is any of
+ * this working", and it links onward to the per-source tabs.
+ */
 export default function GrowthPage() {
-	redirect("/growth/seo");
+	redirect("/growth/overview");
 }
