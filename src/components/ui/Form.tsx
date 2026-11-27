@@ -59,8 +59,11 @@ export function Select({
 	children,
 	...props
 }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+	// The chevron is drawn in globals.css (`.select-chevron`): the native arrow
+	// sits flush against the border, ignores padding, and ends up touching the
+	// focus ring. `pr-10` reserves the room the icon needs.
 	return (
-		<select className={cn(controlBase, "pr-8", className)} {...props}>
+		<select className={cn(controlBase, "select-chevron pr-10", className)} {...props}>
 			{children}
 		</select>
 	);

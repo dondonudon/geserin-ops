@@ -1247,7 +1247,7 @@
 			"leadType": "Tipe prospek",
 			"originChannel": "Kanal asal",
 			"source": "Sumber",
-			"sourceHint": "Salin tag [Ref: …] dari pesan WhatsApp.",
+			"sourceHint": "Sesuaikan dengan tag [Ref: …] di pesan WhatsApp.",
 			"sourceUnset": "Belum dicatat",
 			"notes": "Catatan",
 			"createLead": "Buat prospek",

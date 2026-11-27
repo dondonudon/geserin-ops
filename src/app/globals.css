@@ -162,6 +162,25 @@ textarea::placeholder {
 	color: var(--text-faint);
 }
 
+/* ── Kit select: own chevron ────────────────────────────────────────────── */
+/* A native select draws its arrow on the border edge, outside the box's
+   padding — with the kit's focus ring it reads as touching the border. Draw
+   the chevron as a background layer at 12px and reserve text space with
+   `pr-10` on the element. Colors mirror --text-muted; data URIs cannot read
+   CSS variables, hence the light/dark pair. */
+.select-chevron {
+	-webkit-appearance: none;
+	appearance: none;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0.75rem center;
+	background-size: 1rem;
+}
+
+.dark .select-chevron {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
 /* ── Accessibility: honor reduced-motion ────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
 	*,
