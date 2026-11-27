@@ -1247,7 +1247,7 @@
 			"leadType": "Lead type",
 			"originChannel": "Origin channel",
 			"source": "Source",
-			"sourceHint": "Copy the [Ref: …] tag from the WhatsApp message.",
+			"sourceHint": "Match the [Ref: …] tag in the WhatsApp message.",
 			"sourceUnset": "Not recorded",
 			"notes": "Notes",
 			"createLead": "Create lead",
