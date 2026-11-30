@@ -58,6 +58,8 @@ export type Database = {
 						| "proposal_sent"
 						| "converted"
 						| "closed_lost";
+					closed_at: string | null;
+					closed_reason: string | null;
 					notes: string | null;
 					intake_source: string | null;
 					attribution: Json | null;
@@ -77,6 +79,8 @@ export type Database = {
 						| "proposal_sent"
 						| "converted"
 						| "closed_lost";
+					closed_at?: string | null;
+					closed_reason?: string | null;
 					notes?: string | null;
 					intake_source?: string | null;
 					attribution?: Json | null;
@@ -96,6 +100,8 @@ export type Database = {
 						| "proposal_sent"
 						| "converted"
 						| "closed_lost";
+					closed_at?: string | null;
+					closed_reason?: string | null;
 					notes?: string | null;
 					intake_source?: string | null;
 					attribution?: Json | null;

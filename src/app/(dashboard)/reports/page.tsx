@@ -17,6 +17,7 @@ import {
 	THead,
 	TR,
 } from "@/components/ui";
+import { summarizeLostDeals } from "@/lib/lostDeals";
 import { formatMonthLabel, formatReportStamp, monthRange, parseMonth } from "@/lib/month";
 import { summarizeProfit } from "@/lib/profit";
 import { createClient } from "@/lib/supabase/server";
@@ -47,7 +48,8 @@ export default async function ReportsPage({
 		{ data: monthlyExpenses },
 		{ data: leadConversion },
 		{ data: outstandingInvoices },
-		{ data: lostProposals },
+		{ data: lostProposalsThisMonth },
+		{ data: lostLeadsThisMonth },
 		{ data: revenueTargetRow },
 		{ data: defaultTargetRow },
 		{ data: yearJobsData },
@@ -83,11 +85,21 @@ export default async function ReportsPage({
 			.select("outstanding, due_date")
 			.gt("outstanding", 0)
 			.limit(500),
-		// Proposals lost/expired this month, filtered by closed_at
+		// Proposals lost/expired this month, filtered by closed_at. Newest first so the
+		// loss rollup sees a lead's most recent reason when it burned several quotes.
 		supabase
 			.from("proposals")
-			.select("closed_reason")
+			.select("lead_id, closed_reason")
 			.in("status", ["lost", "expired"])
+			.gte("closed_at", monthStart)
+			.lt("closed_at", monthEnd)
+			.order("closed_at", { ascending: false }),
+		// Leads closed this month. This is the only record of a deal lost before a
+		// proposal ever existed — the "customer never replied" case on a `new` lead.
+		supabase
+			.from("leads")
+			.select("id, closed_reason")
+			.eq("status", "closed_lost")
 			.gte("closed_at", monthStart)
 			.lt("closed_at", monthEnd),
 		// Per-month revenue target
@@ -167,12 +179,17 @@ export default async function ReportsPage({
 		funnelCounts[lead.status] = (funnelCounts[lead.status] ?? 0) + 1;
 	}
 	// Terminal statuses use authoritative month sources so the funnel total = Σ entries:
-	//   converted  → jobs.move_date this month  (matches profit table)
-	//   closed_lost → proposals.closed_at this month (matches Lost proposals section)
+	//   converted   → jobs.move_date this month (matches profit table)
+	//   closed_lost → deals lost this month, deduplicated per lead (a lead closed at
+	//                 `new` has no proposal row at all — see src/lib/lostDeals.ts)
 	const convertedLeads = (monthJobsData ?? []).length;
 	if (convertedLeads > 0) funnelCounts.converted = convertedLeads;
-	const lostThisMonth = (lostProposals ?? []).length;
-	if (lostThisMonth > 0) funnelCounts.closed_lost = lostThisMonth;
+	const { count: totalLost, reasons: lostReasons } = summarizeLostDeals(
+		lostLeadsThisMonth ?? [],
+		lostProposalsThisMonth ?? [],
+		t("lostDeals.noReason"),
+	);
+	if (totalLost > 0) funnelCounts.closed_lost = totalLost;
 	const totalLeads = Object.values(funnelCounts).reduce((s, c) => s + c, 0);
 	const conversionRate = totalLeads > 0 ? Math.round((convertedLeads / totalLeads) * 100) : 0;
 
@@ -236,14 +253,6 @@ export default async function ReportsPage({
 		else aging["90+"] += outstanding;
 	}
 	const totalOutstanding = Object.values(aging).reduce((s, v) => s + v, 0);
-
-	const lostReasons: Record<string, number> = {};
-	const noReasonLabel = t("lostProposals.noReason");
-	for (const p of lostProposals ?? []) {
-		const key = p.closed_reason?.trim() || noReasonLabel;
-		lostReasons[key] = (lostReasons[key] ?? 0) + 1;
-	}
-	const totalLost = Object.values(lostReasons).reduce((s, v) => s + v, 0);
 
 	// Yearly profit data for chart — one entry per month, operating profit on the
 	// same accrual basis as the KPI: gross (Σ job current_profit accrued to move_date)
@@ -572,16 +581,16 @@ export default async function ReportsPage({
 				{/* Lost reasons */}
 				<Card>
 					<CardHeader
-						title={t("lostProposals.title")}
+						title={t("lostDeals.title")}
 						action={
 							<span className="text-xs text-ink-muted tabular-nums">
-								{t("lostProposals.totalCount", { count: totalLost })}
+								{t("lostDeals.totalCount", { count: totalLost })}
 							</span>
 						}
 					/>
 					<div className="p-5">
 						{totalLost === 0 ? (
-							<p className="text-sm text-ink-faint">{t("lostProposals.empty")}</p>
+							<p className="text-sm text-ink-faint">{t("lostDeals.empty")}</p>
 						) : (
 							<ul className="space-y-2">
 								{Object.entries(lostReasons)

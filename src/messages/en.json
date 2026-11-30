@@ -891,10 +891,10 @@
 				"current": "Current",
 				"overdue": "{range} days overdue"
 			},
-			"lostProposals": {
-				"title": "Lost proposals — why",
+			"lostDeals": {
+				"title": "Lost deals — why",
 				"totalCount": "{count} total",
-				"empty": "No lost or expired proposals.",
+				"empty": "No lost or expired deals this month.",
 				"noReason": "No reason given"
 			},
 			"profitBreakdown": {
@@ -1441,7 +1441,10 @@
 			"estimationInProgress": "Estimation in progress",
 			"openProposal": "Open Proposal →",
 			"convertedToJob": "✓ Converted to job",
-			"closedLost": "Closed — lost"
+			"closedLost": "Closed — lost",
+			"closedReason": "Reason: {reason}",
+			"markLost": "Mark Lost",
+			"approvedProposalHint": "This deal has an approved proposal — convert it to a job, or mark the proposal lost."
 		},
 		"proposalActions": {
 			"title": "Actions",

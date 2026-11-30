@@ -891,10 +891,10 @@
 				"current": "Lancar",
 				"overdue": "{range} hari lewat"
 			},
-			"lostProposals": {
-				"title": "Proposal gagal — alasan",
+			"lostDeals": {
+				"title": "Prospek gagal — alasan",
 				"totalCount": "{count} total",
-				"empty": "Tidak ada proposal yang gagal atau kedaluwarsa.",
+				"empty": "Tidak ada prospek yang gagal bulan ini.",
 				"noReason": "Tanpa alasan"
 			},
 			"profitBreakdown": {
@@ -1441,7 +1441,10 @@
 			"estimationInProgress": "Estimasi sedang berjalan",
 			"openProposal": "Buka Proposal →",
 			"convertedToJob": "✓ Sudah jadi pekerjaan",
-			"closedLost": "Ditutup — gagal"
+			"closedLost": "Ditutup — gagal",
+			"closedReason": "Alasan: {reason}",
+			"markLost": "Tandai Gagal",
+			"approvedProposalHint": "Proposal deal ini sudah disetujui — ubah menjadi pekerjaan, atau tandai proposalnya gagal."
 		},
 		"proposalActions": {
 			"title": "Aksi",
