@@ -153,9 +153,9 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 							<h2 className="text-xs font-semibold text-ink-muted uppercase tracking-wide mb-3">
 								{t("moveDetails")}
 							</h2>
-							<div className="grid grid-cols-2 gap-4 text-sm">
+							<div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
 								{moveStops.map((stop) => (
-									<div key={stop.label}>
+									<div key={stop.label} className="min-w-0">
 										<p className="text-ink-muted">{stop.label}</p>
 										<AddressLink
 											address={stop.address}
@@ -165,13 +165,13 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 										/>
 									</div>
 								))}
-								<div>
+								<div className="min-w-0">
 									<p className="text-ink-muted">{t("source")}</p>
 									<p className="font-medium mt-0.5 text-ink">
 										{leadSource ? tSource(leadSource) : "—"}
 									</p>
 								</div>
-								<div>
+								<div className="min-w-0">
 									<p className="text-ink-muted">{t("preferredDate")}</p>
 									<p className="font-medium mt-0.5 text-ink">
 										{lead.preferred_date ? formatDate(lead.preferred_date) : "—"}
@@ -181,7 +181,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 							{lead.notes && (
 								<div className="text-sm mt-3 pb-2">
 									<p className="text-ink-muted">{tLabels("notes")}</p>
-									<p className="mt-0.5 whitespace-pre-wrap text-ink">{lead.notes}</p>
+									<p className="mt-0.5 whitespace-pre-wrap break-words text-ink">{lead.notes}</p>
 								</div>
 							)}
 						</div>

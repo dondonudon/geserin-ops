@@ -69,7 +69,7 @@ export default async function JobTimelinePage({ params }: { params: Promise<{ id
 									<div className="pb-4 flex-1">
 										<p className="font-medium text-ink">{label}</p>
 										{row.notes && (
-											<p className="text-ink-muted text-xs mt-0.5 whitespace-pre-wrap">
+											<p className="text-ink-muted text-xs mt-0.5 whitespace-pre-wrap break-words">
 												{row.notes}
 											</p>
 										)}

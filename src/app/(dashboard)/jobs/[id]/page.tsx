@@ -266,10 +266,10 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
 			{/* Move summary — full-width, addresses only */}
 			{proposal?.leads && (
-				<Card className="p-5 grid grid-cols-2 gap-4 text-sm">
+				<Card className="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
 					{moveStops.length > 0 ? (
 						moveStops.map((stop) => (
-							<div key={stop.label}>
+							<div key={stop.label} className="min-w-0">
 								<p className="text-ink-muted">{stop.label}</p>
 								<AddressLink
 									address={stop.address}
@@ -281,11 +281,11 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 						))
 					) : (
 						<>
-							<div>
+							<div className="min-w-0">
 								<p className="text-ink-muted">{t("pickup")}</p>
 								<p className="font-medium mt-0.5">—</p>
 							</div>
-							<div>
+							<div className="min-w-0">
 								<p className="text-ink-muted">{t("destination")}</p>
 								<p className="font-medium mt-0.5">—</p>
 							</div>
