@@ -7,6 +7,7 @@ import { PendingLink } from "@/components/shared/PendingLink";
 import { WhatsAppButton } from "@/components/shared/WhatsAppButton";
 import { Button, buttonStyles, Card, Field, FormError, Input, Select } from "@/components/ui";
 import { syncJobToCalendar } from "@/lib/gcal/actions";
+import { LOST_REASONS } from "@/lib/lostReasons";
 import { createClient } from "@/lib/supabase/client";
 import { formatRupiah, mapDbError } from "@/lib/utils";
 
@@ -415,17 +416,6 @@ function MarkLostModal({
 	const [note, setNote] = useState("");
 	const [saving, setSaving] = useState(false);
 
-	// Value strings are stored verbatim in the DB — preserve them. Labels are translated.
-	const REASONS: {
-		value: string;
-		labelKey: "priceTooHigh" | "wentWithCompetitor" | "noResponse" | "other";
-	}[] = [
-		{ value: "Price too high", labelKey: "priceTooHigh" },
-		{ value: "Went with competitor", labelKey: "wentWithCompetitor" },
-		{ value: "No response", labelKey: "noResponse" },
-		{ value: "Other", labelKey: "other" },
-	];
-
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();
 		setSaving(true);
@@ -436,7 +426,14 @@ function MarkLostModal({
 				.from("proposals")
 				.update({ status: "lost", closed_reason: fullReason, closed_at: new Date().toISOString() })
 				.eq("id", proposalId),
-			supabase.from("leads").update({ status: "closed_lost" }).eq("id", leadId),
+			supabase
+				.from("leads")
+				.update({
+					status: "closed_lost",
+					closed_at: new Date().toISOString(),
+					closed_reason: fullReason,
+				})
+				.eq("id", leadId),
 		]);
 		onDone();
 	}
@@ -455,7 +452,7 @@ function MarkLostModal({
 				<form onSubmit={handleSubmit} className="space-y-4" autoComplete="off">
 					<Field label={tModal("reason")} htmlFor="lost-reason">
 						<Select id="lost-reason" value={reason} onChange={(e) => setReason(e.target.value)}>
-							{REASONS.map((r) => (
+							{LOST_REASONS.map((r) => (
 								<option key={r.value} value={r.value}>
 									{tModal(`reasons.${r.labelKey}`)}
 								</option>

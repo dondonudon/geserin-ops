@@ -199,6 +199,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 							status: lead.status,
 							customer_id: lead.customer_id!,
 							preferred_date: lead.preferred_date,
+							closed_reason: lead.closed_reason,
 						}}
 						survey={survey}
 						proposals={proposals ?? []}

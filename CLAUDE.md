@@ -100,7 +100,7 @@ Always prefer these over raw HTML + classes:
 
 These are enforced at the DB level and in app logic:
 
-1. **Lead status mirrors reality.** `converted` ⟺ a job exists; `proposal_sent` ⟺ at least one non-terminal proposal.
+1. **Lead status mirrors reality.** `converted` ⟺ a job exists; `proposal_sent` ⟺ at least one non-terminal proposal. `closed_lost` is legal from **any** non-terminal status — a deal can die at `new` (customer never replied) before a survey or proposal exists — and `leads.closed_at` / `leads.closed_reason` record when and why. Only an approved proposal blocks a lead-level close (it must become a job or be lost on the proposal).
 2. **Proposals lock on approval.** `final_price`, `proposal_number`, and the estimation snapshot become immutable once `status = 'approved'`.
 3. **Job base revenue locked at conversion.** `jobs.base_revenue` is copied from `proposal.final_price` at job creation and never touched again. `jobs.revenue` is derived by a BEFORE trigger: `base_revenue + Σ job_adjustments.amount` (signed — charges positive, discounts negative). Write `base_revenue`; read `revenue` for totals.
 4. **One active master invoice per job.** Enforced by a partial unique index on `invoices(job_id) WHERE parent_invoice_id IS NULL AND status <> 'cancelled'`. A job may have one master (grand total) plus N children (termin — DP, Pelunasan, …). Children carry `parent_invoice_id = master.id`. Payments attach to **leaf** invoices only (children when any exist, else the master itself). Master `paid_amount` is derived by trigger rollup — never paid directly. A master that has live children is a **container**: its `total_amount` is derived from `jobs.revenue` (migration `017`), so a job adjustment never leaves it stale, and Σ live termins must never exceed it (under-allocation is legal — an unsplit or partially billed split is a normal resting state). Views and AR functions must use leaf-only filters to avoid double-counting master + children; the `invoice_outstanding` view and `get_invoice_status_breakdown()` / `get_ar_totals()` RPCs already do this.
@@ -450,6 +450,21 @@ Images resized client-side to ≤1600px before upload via `resizeImage` from `li
 ---
 
 ## Active development context (as of 2026-08)
+
+- **Leads can be closed at any stage** (migration `023`): a lead used to reach
+  `closed_lost` only through one of its proposals (ProposalActionPanel's Mark Lost), so a
+  lead whose customer never replied while it was still `new` had no close path in the UI
+  and sat in the funnel forever. Now `leads.closed_at` / `leads.closed_reason` exist, the
+  lead panel offers **Mark Lost** for every non-terminal status (hidden when an approved
+  proposal is waiting to become a job), and a `stamp_lead_closed_at` BEFORE trigger
+  fills/clears the pair on status changes. `close_draft_proposals_on_lead_lost()` now
+  copies the lead's reason onto the proposals it auto-closes instead of stamping
+  `'Lead closed as lost'`. Loss reporting is by **deal, not proposal row** —
+  `src/lib/lostDeals.ts` dedupes per lead (a re-quote counts once, and a lead closed at
+  `new` finally reaches the funnel's `closed_lost` row and the "Lost deals — why" card).
+  The backfill fills `closed_at` from each lead's newest lost/expired proposal; leads with
+  no lost proposal keep `NULL` on purpose (no knowable close date). **Apply migration
+  `023` to Supabase before deploying.**
 
 - **Profit & loss + yearly report shipped** (2026-11, no migration): `/reports` gained a
   second-level tab bar (`Overview · P&L · Yearly`, mounted by `reports/layout.tsx`).
