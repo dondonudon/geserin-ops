@@ -36,7 +36,7 @@ export function AddressLink({
 					className="mt-0.5 shrink-0 text-ink-faint group-hover:text-primary-text"
 					aria-hidden="true"
 				/>
-				<span className="group-hover:underline">{text}</span>
+				<span className="group-hover:underline break-words min-w-0">{text}</span>
 			</a>
 		);
 	}
