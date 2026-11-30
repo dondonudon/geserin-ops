@@ -232,6 +232,7 @@ export async function syncAdsCustomer(
 			clicks: r.clicks,
 			cost_idr: r.cost_idr,
 			conversions: r.conversions,
+			all_conversions: r.all_conversions,
 			synced_at: now().toISOString(),
 		}));
 		for (const batch of chunk(inserts, batchSize)) await store.upsertCampaignDaily(batch);

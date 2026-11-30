@@ -8,7 +8,13 @@ function row(): AdsCampaignRow {
 	return {
 		campaign: { id: "111", name: "Search" },
 		segments: { date: "2026-11-20" },
-		metrics: { impressions: "10", clicks: "2", costMicros: "2500000", conversions: "1" },
+		metrics: {
+			impressions: "10",
+			clicks: "2",
+			costMicros: "2500000",
+			conversions: "0",
+			allConversions: "1",
+		},
 	};
 }
 

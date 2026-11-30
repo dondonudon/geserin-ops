@@ -28,7 +28,10 @@ export type GrowthSnapshot = {
 		spendIdr: number;
 		clicks: number;
 		impressions: number;
+		/** Primary conversions — 0 when no action is included in the Conversions column. */
 		conversions: number;
+		/** Every recorded conversion; the figure the dashboard reports. */
+		allConversions: number;
 		dataFrom: string | null;
 	};
 	ga4: { sessions: number; conversions: number; dataFrom: string | null };
@@ -175,6 +178,7 @@ export async function getGrowthSnapshot(db: Db, window: DateWindow): Promise<Gro
 			clicks: ads.clicks,
 			impressions: ads.impressions,
 			conversions: ads.conversions,
+			allConversions: ads.allConversions,
 			dataFrom: adsFrom,
 		},
 		ga4: { sessions: ga4.sessions, conversions: ga4.conversions, dataFrom: ga4From },

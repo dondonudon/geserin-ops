@@ -45,7 +45,8 @@ const TOKEN_SKEW_MS = 60_000;
 
 export const DEFAULT_GAQL = `
 	SELECT campaign.id, campaign.name, segments.date,
-	       metrics.impressions, metrics.clicks, metrics.cost_micros, metrics.conversions
+	       metrics.impressions, metrics.clicks, metrics.cost_micros,
+	       metrics.conversions, metrics.all_conversions
 	FROM campaign
 	WHERE segments.date BETWEEN '{start}' AND '{end}'
 `;
@@ -430,4 +431,77 @@ export async function searchStream(
 /** Build the campaign report query for a date range (YYYY-MM-DD). */
 export function buildCampaignQuery(startDate: string, endDate: string): string {
 	return DEFAULT_GAQL.replace("{start}", startDate).replace("{end}", endDate);
+}
+
+/** A thin reflect of the mutate response: Google returns one entry per operation. */
+export type MutateResult = {
+	results?: Array<Record<string, unknown>>;
+	/** Present when `partialFailure` is set and some operations were rejected. */
+	partialFailureError?: { code?: number; message?: string };
+};
+
+/** Resource names the mutate endpoint accepts, e.g. `campaignCriteria`. */
+export type MutateResource =
+	| "campaigns"
+	| "adGroups"
+	| "adGroupCriteria"
+	| "campaignCriteria"
+	| "conversionActions"
+	| "campaignBudgets";
+
+/**
+ * Apply mutations to one Ads resource.
+ *
+ * The counterpart to `searchStream`: same auth, same error normalization, one
+ * resource per call. Mutations are sent with `partialFailure` so a single
+ * rejected operation does not silently discard the rest — the response names the
+ * failures and the caller decides whether that is acceptable.
+ */
+export async function mutateAds(
+	resource: MutateResource,
+	operations: Array<Record<string, unknown>>,
+	options: SearchStreamOptions = {},
+): Promise<MutateResult> {
+	const auth = options.auth ?? resolveAdsAuth();
+	const fetchImpl = options.fetchImpl ?? fetch;
+	const version = options.version ?? process.env.ADS_API_VERSION ?? DEFAULT_ADS_API_VERSION;
+	const token =
+		options.accessToken ?? (await getAccessToken(auth, fetchImpl, options.now ?? Date.now));
+
+	const developerToken =
+		auth.kind === "service-account" ? auth.developerToken : auth.credentials.developerToken;
+	const customerId =
+		options.customerId ??
+		(auth.kind === "service-account" ? auth.customerId : auth.credentials.customerId);
+	if (!customerId) {
+		throw new AdsError(
+			"MISSING_CONFIGURATION",
+			"No customer id for this request: pass one per call, or set ADS_CUSTOMER_ID as a default",
+		);
+	}
+	const loginCustomerId =
+		auth.kind === "service-account" ? auth.loginCustomerId : auth.credentials.loginCustomerId;
+
+	const headers: Record<string, string> = {
+		Authorization: `Bearer ${token}`,
+		"content-type": "application/json",
+	};
+	if (developerToken) headers["developer-token"] = developerToken;
+	if (loginCustomerId) headers["login-customer-id"] = loginCustomerId;
+
+	const res = await fetchImpl(
+		`https://googleads.googleapis.com/${version}/customers/${customerId}/${resource}:mutate`,
+		{ method: "POST", headers, body: JSON.stringify({ operations, partialFailure: true }) },
+	);
+
+	if (!res.ok) {
+		const detail = await res.text().catch(() => "");
+		throw new AdsError(
+			normalizeErrorCode(res.status, detail),
+			`Google Ads mutate error (${res.status})${detail ? `: ${detail.slice(0, 300)}` : ""}`,
+			res.status,
+		);
+	}
+
+	return (await res.json()) as MutateResult;
 }

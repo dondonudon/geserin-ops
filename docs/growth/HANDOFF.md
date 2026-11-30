@@ -266,6 +266,14 @@ files in order; never re-run 001–015.
   not in this version”). Use `primary_for_goal` with
   `updateMask: "primary_for_goal"`. `LEAD_FORM_SUBMIT` actions are system-managed
   and cannot be mutated at all.
+- **`metrics.conversions` is 0 on this account, by configuration.**
+  `conversion_action.include_in_conversions_metric` is `false` for every action
+  and the API rejects mutating it (“field attempted to be mutated is immutable”),
+  so the Conversions column can only be changed in the Ads UI. The dashboard
+  therefore stores and reports `metrics.all_conversions` (migration 022); the
+  primary figure stays in its own column so neither definition is redefined.
+  The advisor and `spendWithoutReturn` read all conversions for the same
+  reason — otherwise the signal fires on every period.
 - **`AD_GROUP_CRITERION_RARELY_SERVED` is not an error.** It means low volume.
   Do not “fix” it by raising bids under Maximize clicks.
 - **`leads_with_customer` is `SELECT l.*`.** Any column change on `leads` must

@@ -5,7 +5,14 @@ import type { GrowthSnapshot } from "@/lib/growth/queries";
 const WINDOW = { startDate: "2026-10-30", endDate: "2026-11-26" };
 
 function adsOn(dataFrom: string | null): GrowthSnapshot["ads"] {
-	return { spendIdr: 73_932, clicks: 15, impressions: 1_342, conversions: 0, dataFrom };
+	return {
+		spendIdr: 73_932,
+		clicks: 15,
+		impressions: 1_342,
+		conversions: 0,
+		allConversions: 6,
+		dataFrom,
+	};
 }
 
 function snapshot(overrides: Partial<GrowthSnapshot> = {}): GrowthSnapshot {
