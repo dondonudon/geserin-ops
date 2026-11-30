@@ -1,4 +1,4 @@
-# Geserin — handoff (2026-11-27)
+# Geserin — handoff (2026-11-30)
 
 Read this before touching anything. It records what is live, what was decided and
 why, and what is left. The dashboard plan (`docs/growth/dashboard-plan.md`) is
@@ -16,10 +16,15 @@ and historical `/verify` links).
 
 - **Growth dashboard:** complete, deployed at `https://dashboard.geserin.com`.
   All eight plan PRs delivered except the optional weekly-insights cron (parked).
-- **Public site:** live, 17 URLs, **9 indexed** on 2026-11-27. It is 2 days old in
-  Google's eyes and earns brand queries only.
-- **Google Ads:** live since 2026-11-26. Rp73,932 spent, 0 conversions, 0 leads
-  since launch. Nothing is broken; there has been no time to convert.
+- **Public site:** live, 17 URLs, **14 indexed** on 2026-11-30 (2 discovered, 1
+  unknown). It earns brand queries only — 46 impressions / 0 clicks on the target
+  property for 20–27 Nov.
+- **Google Ads:** live since 2026-11-26. Through 29 Nov: **Rp289,741** spent, 89
+  clicks, **one lead** (28 Nov) — and that lead is visible in Ads, so the
+  site → GA4 → Ads chain is proven. Volume is budget-limited: 83.5% of impression
+  share is lost to budget, 0.1% to rank.
+- **GA4 paid funnel:** 31 real sessions / 16 engaged on the search campaign. A
+  further 43 "paid" sessions were address-bar URL probing, not spend (§3 update).
 - **Remaining work is human or time:** photos, reviews, and ~3 weeks of data.
 
 ---
@@ -96,7 +101,70 @@ Env var names (values in Vercel; `.env.local` locally):
 
 ---
 
-## 3. Verified state — 2026-11-27
+## 3. Verified state — updated 2026-11-30
+
+### Update — 2026-11-30 (supersedes the 27 Nov numbers where they differ)
+
+**Ads — 26–29 Nov, data through 29 Nov.** (Filtered `status = 'ENABLED'` is not
+applied: paused campaigns keep their spend history.)
+
+| Campaign | Impressions | Clicks | Cost | CTR | CPC | Leads |
+|---|---|---|---|---|---|---|
+| Campaign #1 (Search, `24555040720`) | 1,119 | 66 | Rp204,161 | 5.9% | Rp3,093 | 1 |
+| Geserin GBP (Smart, `6780890500`) | 5,057 | 23 | Rp85,580 | 0.45% | Rp3,721 | 0 |
+| **Total** | **6,176** | **89** | **Rp289,741** | | | **1** |
+
+- The lead: 28 Nov 13:04, `/jasa-pindah-rumah-semarang#simulasi`,
+  `source_section: cost_estimator_cta`, gclid + `gad_campaignid=24555040720`, and
+  it reads back in Ads as `Geserin (web) generate_lead` = 1. **The chain is proven
+  end to end.** The CRM row is still `new`.
+- All conversions (migration 022): 16 search + 27 smart = 43. Search's 16 are the
+  lead, 4 calls, 4 directions, 7 "other engagements".
+- Impression share **16.4%**, **83.5% lost to budget**, 0.1% to rank. Volume is
+  money-limited; never read low impressions as a rank problem.
+- Search-term intent, 53% of spend disclosed: 50% courier/rental brands, 40%
+  generic `jasa angkut` transport, **9% moving**. `jasa angkut barang` broad alone
+  took 34 of 66 clicks and Rp102,686 with no lead — removed 30 Nov and re-added as
+  phrase.
+- **34 campaign negatives**, in two batches: 16 on 26 Nov (job seekers, DIY,
+  rental, admin moves), 18 on 30 Nov (lalamove, jnt, jne, sicepat, anteraja, ninja
+  xpress, paxel, gobox, baraka, indah cargo, qmove, `rental`, `sewa mobil`,
+  `sewa pick up`, `pick up`, `delivery`, `kirim paket`, `jasa kirim`).
+- **40 keywords**: 32 broad enabled, 6 phrase enabled, 2 broad removed. **All 66
+  clicks came from broad.** `jasa pindah kantor`, `jasa pindahan kantor` and
+  `jasa pindahan apartemen` have **never served an impression** — office and
+  apartment are not demand yet, so splitting the ad group by them would create
+  empty rooms.
+- One ad group (`204859667240`), one RSA (`832759365557`), EXCELLENT, final URL
+  always `/jasa-pindah-rumah-semarang`. Geo: Jakarta (province), Yogyakarta
+  (province), Semarang (city), Surakarta (city).
+
+**GA4 paid funnel, 25–29 Nov.** This is the part that was misread before 30 Nov.
+
+| Step | Count |
+|---|---|
+| Clicks (Ads, search) | 66 |
+| Sessions (`google / cpc`, `Campaign #1`) | 31 |
+| Engaged sessions | 16 (52%) |
+| `calculator_interact` | 6 events, 5 users |
+| `form_start` | 5 |
+| Leads | 1 |
+
+- **43 further "paid" sessions were not paid traffic.** All 43 sit inside 13
+  minutes: 25 Nov 23:07–23:40 and 26 Nov 00:01–00:03, one minute carrying 21 of
+  them. 43/43 desktop Chrome, OS and city `(not set)`, 0 engaged, and the landing
+  paths are prefixes — `/`, `/j`, `/ja`, `/jas`, `/jasa-p`, …, `/jasa-pindah-se`.
+  That is someone typing `/jasa-pindah-rumah-semarang` into the address bar while a
+  stale `_gcl_aw` was attached, so GA4 stamped each hit `google / cpc` with no
+  campaign. It inflated "paid traffic" by 57% and produced the 404 landing-page
+  rows.
+- `generate_lead` fired 9 times and **every one landed in `Unassigned`**: the
+  Measurement Protocol payload carried `client_id` but no `session_id`, so the
+  conversion counted while no campaign, page or query owned it. Fixed 30 Nov (site
+  PR #14, deployed) — see decision 3.
+
+**Snapshot below: 2026-11-27.** Where the subsections that follow disagree with
+the update above, the update wins.
 
 ### Site / search
 
@@ -162,7 +230,12 @@ Env var names (values in Vercel; `.env.local` locally):
    only. No hreflang on Indonesian-only pages.
 3. **`generate_lead` is sent server-side** to `/api/analytics/lead` via the
    Measurement Protocol. Client-side gtag batches and loses the event on the
-   300 ms WhatsApp hand-off.
+   300 ms WhatsApp hand-off. Since 2026-11-30 (site PR #14) the payload also
+   carries **`session_id`**, read with `gtag('get', …, 'session_id')` and cached:
+   primed at init and again on the first `pointerdown` (once, capture, passive),
+   never awaited. Without it, MP attaches the event to a client but to no session,
+   and every lead lands in `Unassigned` — the conversion counts, the campaign does
+   not. A missing id is omitted rather than guessed.
 4. **Ads auth is a service account** (`ADS_SERVICE_ACCOUNT_KEY` falls back to
    `GSC_SERVICE_ACCOUNT_KEY`). It was read-only until 2026-11-27, when the owner
    granted Admin. The API customer id is a property of the **call**, not the
@@ -210,8 +283,10 @@ Env var names (values in Vercel; `.env.local` locally):
 - **Ads coverage** reaches 28 days around **2026-12-24**; before that the funnel’s
   search/site chains stay gated and Ads conclusions are unsupported.
 - **GSC** needs 2–4 weeks of crawl before target terms show impressions.
-- **First lead** is the end-to-end conversion test (site → Measurement Protocol →
-  GA4 → Ads, 24–48 h lag).
+- **First lead** was the end-to-end conversion test (site → Measurement Protocol →
+  GA4 → Ads, 24–48 h lag). It passed on 28 Nov. What is still unproven is GA4-side
+  attribution: the first lead *after* the 30 Nov `session_id` fix should carry a
+  channel and landing page instead of `Unassigned`.
 
 ### Optional / parked
 
@@ -274,6 +349,18 @@ files in order; never re-run 001–015.
   primary figure stays in its own column so neither definition is redefined.
   The advisor and `spendWithoutReturn` read all conversions for the same
   reason — otherwise the signal fires on every period.
+- **`sessionDefaultChannelGroup = 'Paid Search'` does not mean paid sessions.**
+  Any hit with a stale `_gcl_aw` cookie is stamped `google / cpc`, including
+  address-bar typing: 43 of the 74 "paid" sessions on 25–29 Nov were one person
+  prefix-typing `/jasa-pindah-rumah-semarang` on 25–26 Nov — all desktop Chrome,
+  city `(not set)`, 0 engaged, 21 hits in one minute. Always read paid traffic by
+  `sessionCampaignName`, and treat `(not set)` as suspect before concluding
+  anything about a campaign or a landing page.
+- **A Measurement Protocol event without `session_id` is unattributable.** It is
+  counted, key-event-imported into Ads via the gclid, and filed under
+  `Unassigned` — which is why the GA4 funnel was unreadable until site PR #14.
+  When a lead looks missing from a campaign report, check the payload before
+  checking the sync.
 - **`AD_GROUP_CRITERION_RARELY_SERVED` is not an error.** It means low volume.
   Do not “fix” it by raising bids under Maximize clicks.
 - **`leads_with_customer` is `SELECT l.*`.** Any column change on `leads` must
@@ -343,3 +430,9 @@ files in order; never re-run 001–015.
 | ops #25 | Drop `lead_type` / `origin_channel` + migration 021, recreate the view |
 | ops (data) | 13 keywords added to `seo_target_keywords`, all 18 mapped to pages |
 | ads (account) | 5 phrase keywords, 3 broad twins removed, 16 negatives, dead conversion demoted |
+| ops #27 | Shared refresh button + `RefreshResult` contract on SEO / Analytics / Ads |
+| ops #28 | `metrics.all_conversions` (migration 022) + `npm run ads:inspect` |
+| ops #29 | Ad-sourced text no longer overflows the lead/job move-detail cards |
+| site #14 | `generate_lead` MP payload carries `session_id`; leads stop landing in `Unassigned` |
+| ads (account, 30 Nov) | 18 more negatives (courier brands, rental, delivery); `jasa angkut barang` broad → phrase |
+| ads (account, 30 Nov) | Smart campaign kept; verdict deferred to 10 Dec (owner's GBP experiment) |
