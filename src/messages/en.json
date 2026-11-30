@@ -724,7 +724,8 @@
 				"clicks": "Clicks",
 				"ctr": "CTR",
 				"cpc": "CPC",
-				"conversions": "Conversions",
+				"allConversions": "All conversions",
+				"allConversionsHint": "Every conversion Google Ads recorded — website leads, clicks to call, directions and Google-hosted engagements. This account includes no action in its Conversions column, so that column always reads 0.",
 				"new": "New",
 				"empty": "No campaign has served in this range yet."
 			},

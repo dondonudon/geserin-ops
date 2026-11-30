@@ -106,7 +106,10 @@ export function buildSignals(snapshot: GrowthSnapshot, coverage: PeriodCoverage)
 			...missingDataSignals(Object.values(coverage)),
 			spendWithoutReturnSignal({
 				spendIdr: snapshot.ads.spendIdr,
-				conversions: snapshot.ads.conversions,
+				// All conversions, not the primary metric: this account includes no
+				// action in the Conversions column, so `conversions` is 0 by
+				// configuration and would fire this signal on every period.
+				conversions: snapshot.ads.allConversions,
 				coverage: coverage.ads,
 			}),
 			unattributedLeadsSignal({
@@ -158,7 +161,7 @@ export function advisorContext(snapshot: GrowthSnapshot): Record<string, string 
 		ads_spend_idr: snapshot.ads.spendIdr,
 		ads_clicks: snapshot.ads.clicks,
 		ads_impressions: snapshot.ads.impressions,
-		ads_conversions: snapshot.ads.conversions,
+		ads_conversions: snapshot.ads.allConversions,
 		// The date paid traffic began, so the model cannot read the period's
 		// business figures as the campaign's output.
 		...(snapshot.ads.dataFrom ? { ads_first_day: snapshot.ads.dataFrom } : {}),

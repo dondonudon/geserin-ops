@@ -724,7 +724,8 @@
 				"clicks": "Klik",
 				"ctr": "CTR",
 				"cpc": "CPC",
-				"conversions": "Konversi",
+				"allConversions": "Semua konversi",
+				"allConversionsHint": "Setiap konversi yang dicatat Google Ads — lead dari situs, klik untuk menelepon, rute, dan interaksi yang dihosting Google. Akun ini tidak memasukkan aksi apa pun ke kolom Conversions, jadi kolom itu selalu 0.",
 				"new": "Baru",
 				"empty": "Belum ada kampanye yang tayang pada rentang ini."
 			},

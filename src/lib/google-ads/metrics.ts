@@ -23,6 +23,8 @@ export type AdsMetricRow = {
 	clicks: number;
 	cost_idr: number;
 	conversions: number;
+	/** Everything Ads recorded, including actions excluded from its Conversions column. */
+	all_conversions: number;
 };
 
 export type AdsTotals = {
@@ -30,7 +32,10 @@ export type AdsTotals = {
 	clicks: number;
 	/** Whole rupiah. */
 	spendIdr: number;
+	/** Primary conversions only — 0 on an account that includes no action in that column. */
 	conversions: number;
+	/** Every recorded conversion. This is the figure the dashboard reports. */
+	allConversions: number;
 	/**
 	 * Cost per click, weighted: `Σcost / Σclicks`. 0 when nothing was clicked —
 	 * not `Infinity`, and not a silent `NaN` leaking into the UI.
@@ -53,6 +58,7 @@ export function summarizeAds(rows: AdsMetricRow[]): AdsTotals {
 		clicks,
 		spendIdr,
 		conversions: sum(rows, (row) => row.conversions),
+		allConversions: sum(rows, (row) => row.all_conversions),
 		cpcIdr: clicks > 0 ? spendIdr / clicks : 0,
 		ctr: impressions > 0 ? clicks / impressions : 0,
 	};

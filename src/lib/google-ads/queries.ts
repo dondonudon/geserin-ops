@@ -60,7 +60,7 @@ export async function getAdsCampaignRows(
 		const { data, error } = await db
 			.from("ads_campaign_daily")
 			.select(
-				"customer_id, metric_date, campaign_id, campaign_name, impressions, clicks, cost_idr, conversions",
+				"customer_id, metric_date, campaign_id, campaign_name, impressions, clicks, cost_idr, conversions, all_conversions",
 			)
 			.in("customer_id", customerIds)
 			.gte("metric_date", window.startDate)
@@ -78,6 +78,7 @@ export async function getAdsCampaignRows(
 			clicks: row.clicks,
 			cost_idr: row.cost_idr,
 			conversions: row.conversions,
+			all_conversions: row.all_conversions,
 		}));
 	});
 }

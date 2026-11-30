@@ -13,6 +13,8 @@ export type NormalizedCampaignDaily = {
 	clicks: number;
 	cost_idr: number;
 	conversions: number;
+	/** Everything Ads recorded, including actions excluded from its Conversions column. */
+	all_conversions: number;
 };
 
 export type NormalizeResult<T> = { rows: T[]; skipped: number };
@@ -71,6 +73,7 @@ export function normalizeCampaignRows(
 			clicks: toCount(row.metrics?.clicks),
 			cost_idr: costMicrosToIdr(row.metrics?.costMicros),
 			conversions: toFloat(row.metrics?.conversions),
+			all_conversions: toFloat(row.metrics?.allConversions),
 		});
 	}
 

@@ -19,7 +19,8 @@ function adsRow(overrides: Partial<AdsMetricRow> = {}): AdsMetricRow {
 		impressions: 100,
 		clicks: 10,
 		cost_idr: 50_000,
-		conversions: 1,
+		conversions: 0,
+		all_conversions: 1,
 		...overrides,
 	};
 }
@@ -65,6 +66,7 @@ describe("summarizeAds", () => {
 			clicks: 0,
 			spendIdr: 0,
 			conversions: 0,
+			allConversions: 0,
 			cpcIdr: 0,
 			ctr: 0,
 		});

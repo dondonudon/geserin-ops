@@ -10,7 +10,8 @@ function row(overrides: Partial<AdsCampaignRow> = {}): AdsCampaignRow {
 			impressions: "120",
 			clicks: "7",
 			costMicros: "1500000",
-			conversions: "1.5",
+			conversions: "0",
+			allConversions: "1.5",
 		},
 		...overrides,
 	};
@@ -42,15 +43,19 @@ describe("normalizeCampaignRows", () => {
 			impressions: 120,
 			clicks: 7,
 			cost_idr: 2,
-			conversions: 1.5,
+			conversions: 0,
+			all_conversions: 1.5,
 		});
 	});
 
 	it("keeps fractional conversions", () => {
 		const { rows } = normalizeCampaignRows([
-			row({ metrics: { impressions: "1", clicks: "1", costMicros: "0", conversions: "0.25" } }),
+			row({
+				metrics: { impressions: "1", clicks: "1", costMicros: "0", allConversions: "0.25" },
+			}),
 		]);
-		expect(rows[0]?.conversions).toBe(0.25);
+		expect(rows[0]?.all_conversions).toBe(0.25);
+		expect(rows[0]?.conversions).toBe(0);
 	});
 
 	it("tolerates a missing campaign name", () => {

@@ -42,6 +42,7 @@ export type AdsCampaignRow = {
 		clicks?: string;
 		costMicros?: string;
 		conversions?: string;
+		allConversions?: string;
 	};
 };
 

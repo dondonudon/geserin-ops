@@ -48,42 +48,47 @@ export async function AdsCampaignTable({
 					<EmptyState title={t("empty")} />
 				</div>
 			) : (
-				<Table>
-					<THead>
-						<TH>{t("campaign")}</TH>
-						<TH>{t("account")}</TH>
-						<TH align="right">{t("spend")}</TH>
-						<TH align="right">{t("vsPrevious")}</TH>
-						<TH align="right">{t("impressions")}</TH>
-						<TH align="right">{t("clicks")}</TH>
-						<TH align="right">{t("ctr")}</TH>
-						<TH align="right">{t("cpc")}</TH>
-						<TH align="right">{t("conversions")}</TH>
-					</THead>
-					<TBody>
-						{campaigns.map((row) => {
-							const change = percentChange(
-								row.spendIdr,
-								previousSpend.get(`${row.customerId}\u0000${row.campaignId}`) ?? 0,
-							);
-							return (
-								<TR key={`${row.customerId}\u0000${row.campaignId}`}>
-									<TD className="text-ink">{row.campaignName}</TD>
-									<TD className="text-ink-muted">{labels[row.customerId] ?? row.customerId}</TD>
-									<TD align="right">{money.format(row.spendIdr)}</TD>
-									<TD align="right" className="text-ink-muted">
-										{change === null ? t("new") : signedPct.format(change)}
-									</TD>
-									<TD align="right">{int.format(row.impressions)}</TD>
-									<TD align="right">{int.format(row.clicks)}</TD>
-									<TD align="right">{pct.format(row.ctr)}</TD>
-									<TD align="right">{money.format(row.cpcIdr)}</TD>
-									<TD align="right">{dec.format(row.conversions)}</TD>
-								</TR>
-							);
-						})}
-					</TBody>
-				</Table>
+				<>
+					<Table>
+						<THead>
+							<TH>{t("campaign")}</TH>
+							<TH>{t("account")}</TH>
+							<TH align="right">{t("spend")}</TH>
+							<TH align="right">{t("vsPrevious")}</TH>
+							<TH align="right">{t("impressions")}</TH>
+							<TH align="right">{t("clicks")}</TH>
+							<TH align="right">{t("ctr")}</TH>
+							<TH align="right">{t("cpc")}</TH>
+							<TH align="right">{t("allConversions")}</TH>
+						</THead>
+						<TBody>
+							{campaigns.map((row) => {
+								const change = percentChange(
+									row.spendIdr,
+									previousSpend.get(`${row.customerId}\u0000${row.campaignId}`) ?? 0,
+								);
+								return (
+									<TR key={`${row.customerId}\u0000${row.campaignId}`}>
+										<TD className="text-ink">{row.campaignName}</TD>
+										<TD className="text-ink-muted">{labels[row.customerId] ?? row.customerId}</TD>
+										<TD align="right">{money.format(row.spendIdr)}</TD>
+										<TD align="right" className="text-ink-muted">
+											{change === null ? t("new") : signedPct.format(change)}
+										</TD>
+										<TD align="right">{int.format(row.impressions)}</TD>
+										<TD align="right">{int.format(row.clicks)}</TD>
+										<TD align="right">{pct.format(row.ctr)}</TD>
+										<TD align="right">{money.format(row.cpcIdr)}</TD>
+										<TD align="right">{dec.format(row.allConversions)}</TD>
+									</TR>
+								);
+							})}
+						</TBody>
+					</Table>
+					<p className="border-t border-line px-5 py-3 text-xs text-ink-faint">
+						{t("allConversionsHint")}
+					</p>
+				</>
 			)}
 		</Card>
 	);

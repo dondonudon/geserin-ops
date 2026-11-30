@@ -1063,6 +1063,7 @@ export type Database = {
 					clicks: number;
 					cost_idr: number;
 					conversions: number;
+					all_conversions: number;
 					synced_at: string;
 				};
 				Insert: {
@@ -1074,6 +1075,7 @@ export type Database = {
 					clicks?: number;
 					cost_idr?: number;
 					conversions?: number;
+					all_conversions?: number;
 					synced_at?: string;
 				};
 				Update: {
@@ -1085,6 +1087,7 @@ export type Database = {
 					clicks?: number;
 					cost_idr?: number;
 					conversions?: number;
+					all_conversions?: number;
 					synced_at?: string;
 				};
 				Relationships: [
