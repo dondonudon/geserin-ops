@@ -8,11 +8,7 @@ import { AddressListInput, emptyLocation } from "@/components/shared/AddressList
 import type { LocationValue } from "@/components/shared/LocationInput";
 import { Button, Field, FormError, Input, PageHeader, Select, Textarea } from "@/components/ui";
 import { CUSTOMER_PREFIX_OPTIONS, type CustomerPrefix } from "@/lib/constants";
-import {
-	type CustomerDuplicate,
-	findDuplicateCustomer,
-	formatCustomerLabel,
-} from "@/lib/customerDuplicates";
+import { type CustomerDuplicate, findDuplicateCustomer } from "@/lib/customerDuplicates";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
 import { withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
@@ -82,14 +78,15 @@ export default function NewLeadPage() {
 					.from("customers")
 					.select("id, prefix, name, phone");
 				if (customersErr) throw customersErr;
-				const duplicateCustomer = findDuplicateCustomer(currentCustomers ?? [], {
+				// A repeat customer is the normal case, not an error: match on the
+				// normalised phone (or name) and attach the lead to the record we
+				// already have instead of blocking the operator or creating a twin.
+				const existingCustomer = findDuplicateCustomer(currentCustomers ?? [], {
 					name: form.new_customer_name,
 					phone: form.new_customer_phone,
 				});
-				if (duplicateCustomer) {
-					throw new Error(
-						`Customer already exists: ${formatCustomerLabel(duplicateCustomer)}. Please select them from "Existing customer" instead.`,
-					);
+				if (existingCustomer) {
+					customerId = existingCustomer.id;
 				} else {
 					const { data: newCust, error: custErr } = await supabase
 						.from("customers")
