@@ -31,6 +31,7 @@ function makeLead(overrides: Partial<IntakeLead> = {}): IntakeLead {
 		pageUrl: null,
 		utm: {},
 		sessionId: null,
+		clickRef: null,
 		...overrides,
 	};
 }
@@ -256,6 +257,27 @@ describe("buildAttribution", () => {
 			locale: "id",
 			page_url: "https://geserin.com/",
 		});
+	});
+
+	it("keeps the click ref so the claimed click is auditable from the lead", () => {
+		const blob = buildAttribution(makeLead({ clickRef: "G-8FQ2XK9" }));
+		expect(blob).toMatchObject({ click_ref: "G-8FQ2XK9" });
+	});
+});
+
+describe("parseIntakePayload — click ref", () => {
+	it("carries the token through and rejects an oversized one", () => {
+		const parsed = parseIntakePayload(
+			validPayload({ clickRef: "G-8FQ2XK9", phone: "08123456789" }),
+		);
+		expect(parsed.ok).toBe(true);
+		if (parsed.ok) expect(parsed.value.clickRef).toBe("G-8FQ2XK9");
+
+		const huge = parseIntakePayload(
+			validPayload({ clickRef: "G-".padEnd(40, "A"), phone: "08123456789" }),
+		);
+		expect(huge.ok).toBe(true);
+		if (huge.ok) expect((huge.value.clickRef ?? "").length).toBe(16);
 	});
 });
 

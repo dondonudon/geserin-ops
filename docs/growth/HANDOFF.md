@@ -268,6 +268,13 @@ the update above, the update wins.
     legal/accuracy constraint, not a style preference.
 15. **Migration numbers shifted**: 018 GA4, 019 Ads, 020 `growth_insights`,
     021 drop lead fields. The plan’s 016/017 refer to an earlier draft.
+16. **A hand-entered WhatsApp lead is attributed by a click ref.** The site writes
+    one `click_refs` row per paid session (`POST /api/leads/touch`, on arrival and
+    again on the CTA with the estimator phone), prints `[Ref: G-8FQ2XK9]` on the
+    first line of the message, and the operator pastes it into the lead form. A
+    site-created lead claims its own token from the intake payload. `consumed_by`
+    makes a click claimable exactly once, so **unclaimed means "no lead of any
+    kind"** — not "the operator forgot to paste".
 
 ---
 
@@ -290,6 +297,9 @@ the update above, the update wins.
 
 ### Optional / parked
 
+- **Unclaimed-clicks panel** (click → lead ratio, on the Ads tab). The data exists
+  in `click_refs` from day one; the UI waits until there is more than a trickle.
+  The manual lead form already exposes the underlying lookup by phone.
 - **Weekly insights cron + insight history UI** (plan PR 8). Only worth doing
   once there is data to summarise. `growth_insights` already stores every
   generation, so history is partly solved.
@@ -361,6 +371,12 @@ files in order; never re-run 001–015.
   `Unassigned` — which is why the GA4 funnel was unreadable until site PR #14.
   When a lead looks missing from a campaign report, check the payload before
   checking the sync.
+- **`[Ref: GADS]` proves a paid click, not a campaign.** It is generated only when
+  `gclid` exists or `utm_source` contains google, and it never names the click
+  behind the conversation. Never infer a campaign from geography or timing, and
+  leave the source `unknown` rather than `organic` when the tag is missing —
+  customers edit the message before sending, so a deleted tag is not evidence of
+  organic traffic.
 - **`AD_GROUP_CRITERION_RARELY_SERVED` is not an error.** It means low volume.
   Do not “fix” it by raising bids under Maximize clicks.
 - **`leads_with_customer` is `SELECT l.*`.** Any column change on `leads` must
@@ -391,6 +407,7 @@ files in order; never re-run 001–015.
 | When | Action |
 |---|---|
 | Now | Owner: photos + review requests |
+| Now | Apply migration 024 (`click_refs`), then paste the `[Ref: G-…]` token for every ad chat; no token → look up by phone, else `unknown` |
 | 2026-11-30 → 12-01 | Check Ads search terms; re-check `jasa pindah kantor semarang` eligibility; confirm the first lead appears in GA4 and then Ads |
 | 2026-12-01 | `npm run seo:inspect` again — the 7 discovered pages should index |
 | ~2026-12-24 | Ads coverage reaches 28 days; read the funnel for the first time |
@@ -434,5 +451,7 @@ files in order; never re-run 001–015.
 | ops #28 | `metrics.all_conversions` (migration 022) + `npm run ads:inspect` |
 | ops #29 | Ad-sourced text no longer overflows the lead/job move-detail cards |
 | site #14 | `generate_lead` MP payload carries `session_id`; leads stop landing in `Unassigned` |
+| ops #33 | Click refs: `click_refs` (migration 024) + `/api/leads/touch`, lead-form resolver and phone lookup, intake claims the token |
+| site #16 | WhatsApp message carries `[Ref: G-…]` on the first line; the click record is posted on arrival and again on the CTA |
 | ads (account, 30 Nov) | 18 more negatives (courier brands, rental, delivery); `jasa angkut barang` broad → phrase |
 | ads (account, 30 Nov) | Smart campaign kept; verdict deferred to 10 Dec (owner's GBP experiment) |

@@ -3,10 +3,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { useEffect, useState } from "react";
+import { ClickRefField } from "@/components/leads/ClickRefField";
 import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
 import { Button, Field, FormError, Input, PageHeader, Select, Textarea } from "@/components/ui";
+import { type ClickRefRow, consumeClickRef, mergeClickRefAttribution } from "@/lib/clickRefs";
 import { CUSTOMER_PREFIX_OPTIONS, type CustomerPrefix } from "@/lib/constants";
 import { type CustomerDuplicate, findDuplicateCustomer } from "@/lib/customerDuplicates";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
@@ -44,6 +46,8 @@ export default function NewLeadPage() {
 	const [pickups, setPickups] = useState<LocationValue[]>([{ ...emptyLocation }]);
 	const [destinations, setDestinations] = useState<LocationValue[]>([{ ...emptyLocation }]);
 	const [createNewCustomer, setCreateNewCustomer] = useState(!preselectedCustomerId);
+	const [clickRef, setClickRef] = useState("");
+	const [resolvedClick, setResolvedClick] = useState<ClickRefRow | null>(null);
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -55,6 +59,13 @@ export default function NewLeadPage() {
 			.order("name")
 			.then(({ data }) => setCustomers(data ?? []));
 	}, []);
+
+	// Phone for the click-ref recovery lookup: the new customer being typed, or the
+	// existing customer being attached.
+	const selectedCustomer = customers.find((c) => c.id === form.customer_id);
+	const phoneForLookup = createNewCustomer
+		? form.new_customer_phone.trim()
+		: (selectedCustomer?.phone ?? "");
 
 	function handleChange(
 		e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
@@ -109,18 +120,43 @@ export default function NewLeadPage() {
 				if (!customerId) throw new Error("Please select a customer.");
 			}
 
+			// A click another lead already claimed must not be attached twice. The form
+			// still saves — the operator's own source label carries the lead instead.
+			const claimableClick = resolvedClick && !resolvedClick.consumed_by ? resolvedClick : null;
+
+			// The ref is measured attribution; the operator's pick is a judgement. A
+			// resolved gclid defaults to google_ads, and `source_recorded_by` records
+			// which of the two produced the label.
+			const attribution = claimableClick
+				? withLeadSource(
+						mergeClickRefAttribution(null, claimableClick),
+						form.source || (claimableClick.gclid ? "google_ads" : ""),
+						form.source ? "manual" : "click_ref",
+					)
+				: withLeadSource(null, form.source);
+
 			const { data: lead, error: leadErr } = await supabase
 				.from("leads")
 				.insert({
 					customer_id: customerId,
 					preferred_date: form.preferred_date || null,
-					attribution: withLeadSource(null, form.source),
+					attribution,
 					notes: form.notes.trim() || null,
 					status: "new",
 				})
 				.select("id")
 				.single();
 			if (leadErr) throw leadErr;
+
+			// Claim the click once the lead exists. A refusal means another lead took
+			// it between the lookup and the save; the lead keeps its attribution, so
+			// only the badge is lost and nothing is double-counted.
+			if (claimableClick) {
+				const claimed = await consumeClickRef(supabase, claimableClick.token, lead.id);
+				if (!claimed) {
+					console.warn("[lead-new] click ref already claimed:", claimableClick.token);
+				}
+			}
 
 			await replaceLeadAddresses(supabase, lead.id, pickups, destinations);
 
@@ -278,6 +314,15 @@ export default function NewLeadPage() {
 				</Field>
 
 				{/* Provenance */}
+				<ClickRefField
+					id="click_ref"
+					value={clickRef}
+					onChange={setClickRef}
+					resolved={resolvedClick}
+					onResolved={setResolvedClick}
+					phone={phoneForLookup || undefined}
+				/>
+
 				<LeadSourceField
 					id="source"
 					value={form.source}

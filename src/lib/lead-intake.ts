@@ -58,6 +58,8 @@ export interface IntakeLead {
 	pageUrl: string | null;
 	utm: IntakeUtm;
 	sessionId: string | null;
+	/** Short click-ref token printed in the WhatsApp message, when one existed. */
+	clickRef: string | null;
 }
 
 export type IntakeParseResult = { ok: true; value: IntakeLead } | { ok: false; error: string };
@@ -172,6 +174,7 @@ export function parseIntakePayload(body: unknown): IntakeParseResult {
 			pageUrl: cleanUrl(body.pageUrl),
 			utm: cleanUtm(body.utm),
 			sessionId: cleanText(body.sessionId, 64),
+			clickRef: cleanText(body.clickRef, 16),
 		},
 	};
 }
@@ -252,6 +255,7 @@ export function buildLeadNotes(lead: IntakeLead): string {
 export function buildAttribution(lead: IntakeLead): Record<string, string> {
 	const blob: Record<string, string> = { ...lead.utm };
 	if (lead.sessionId) blob.session_id = lead.sessionId;
+	if (lead.clickRef) blob.click_ref = lead.clickRef;
 	if (lead.sourceSection) blob.source_section = lead.sourceSection;
 	if (lead.locale) blob.locale = lead.locale;
 	if (lead.pageUrl) blob.page_url = lead.pageUrl;
