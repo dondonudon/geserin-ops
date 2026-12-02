@@ -44,6 +44,83 @@ export type Database = {
 				};
 				Relationships: [];
 			};
+			click_refs: {
+				Row: {
+					token: string;
+					gclid: string | null;
+					gbraid: string | null;
+					wbraid: string | null;
+					gad_campaign_id: string | null;
+					gad_source: string | null;
+					utm_source: string | null;
+					utm_medium: string | null;
+					utm_campaign: string | null;
+					utm_content: string | null;
+					utm_term: string | null;
+					landing_page: string | null;
+					session_id: string | null;
+					client_id: string | null;
+					source_section: string | null;
+					phone: string | null;
+					consumed_by: string | null;
+					consumed_at: string | null;
+					created_at: string;
+					updated_at: string;
+				};
+				Insert: {
+					token: string;
+					gclid?: string | null;
+					gbraid?: string | null;
+					wbraid?: string | null;
+					gad_campaign_id?: string | null;
+					gad_source?: string | null;
+					utm_source?: string | null;
+					utm_medium?: string | null;
+					utm_campaign?: string | null;
+					utm_content?: string | null;
+					utm_term?: string | null;
+					landing_page?: string | null;
+					session_id?: string | null;
+					client_id?: string | null;
+					source_section?: string | null;
+					phone?: string | null;
+					consumed_by?: string | null;
+					consumed_at?: string | null;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Update: {
+					token?: string;
+					gclid?: string | null;
+					gbraid?: string | null;
+					wbraid?: string | null;
+					gad_campaign_id?: string | null;
+					gad_source?: string | null;
+					utm_source?: string | null;
+					utm_medium?: string | null;
+					utm_campaign?: string | null;
+					utm_content?: string | null;
+					utm_term?: string | null;
+					landing_page?: string | null;
+					session_id?: string | null;
+					client_id?: string | null;
+					source_section?: string | null;
+					phone?: string | null;
+					consumed_by?: string | null;
+					consumed_at?: string | null;
+					created_at?: string;
+					updated_at?: string;
+				};
+				Relationships: [
+					{
+						foreignKeyName: "click_refs_consumed_by_fkey";
+						columns: ["consumed_by"];
+						isOneToOne: false;
+						referencedRelation: "leads";
+						referencedColumns: ["id"];
+					},
+				];
+			};
 			leads: {
 				Row: {
 					id: string;

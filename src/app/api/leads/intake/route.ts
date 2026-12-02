@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { parseClickRef } from "@/lib/clickRefs";
 import { findDuplicateCustomer } from "@/lib/customerDuplicates";
 import {
 	allowedOrigins,
@@ -209,6 +210,23 @@ export async function POST(request: NextRequest) {
 			.select("id")
 			.single();
 		if (leadError) throw leadError;
+
+		// Close the click-ref loop for leads the site created itself. The payload
+		// carries the token the visitor saw, so the click is claimed without the
+		// operator pasting anything — which is what keeps "unclaimed" meaning
+		// "no lead at all" rather than "nobody typed the code". Best effort: a miss
+		// costs the badge on one lead, never the lead.
+		const clickRefToken = lead.clickRef ? parseClickRef(lead.clickRef) : null;
+		if (clickRefToken) {
+			const { error: claimError } = await admin
+				.from("click_refs")
+				.update({ consumed_by: leadRow.id, consumed_at: new Date().toISOString() })
+				.eq("token", clickRefToken)
+				.is("consumed_by", null);
+			if (claimError) {
+				console.error("[lead-intake] click ref claim failed:", claimError.message);
+			}
+		}
 
 		// The landing page only knows where the customer is going; the pickup
 		// address is collected later on the survey. `replaceLeadAddresses` is

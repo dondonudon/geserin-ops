@@ -102,9 +102,9 @@ export async function middleware(request: NextRequest) {
 
 	// Allow public routes. `/api/cron` is exempt from the Supabase session gate
 	// because it is invoked by Vercel Cron (no user session) and enforces its own
-	// CRON_SECRET bearer check inside the route handler. `/api/leads/intake` is
-	// exempt because it is called by anonymous visitors on geserin.com; it
-	// enforces its own origin allow-list and rate limit.
+	// CRON_SECRET bearer check inside the route handler. `/api/leads/intake` and
+	// `/api/leads/touch` are exempt because they are called by anonymous visitors
+	// on geserin.com; both enforce their own origin allow-list and rate limit.
 	if (
 		pathname === "/" ||
 		pathname.startsWith("/login") ||
@@ -113,7 +113,8 @@ export async function middleware(request: NextRequest) {
 		pathname.startsWith("/terms") ||
 		pathname.startsWith("/verify") ||
 		pathname.startsWith("/api/cron") ||
-		pathname.startsWith("/api/leads/intake")
+		pathname.startsWith("/api/leads/intake") ||
+		pathname.startsWith("/api/leads/touch")
 	) {
 		return supabaseResponse;
 	}

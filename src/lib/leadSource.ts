@@ -36,8 +36,16 @@ export function isLeadSource(value: unknown): value is LeadSource {
  * Merge a recorded source into an attribution blob, preserving whatever the
  * website already wrote (utm, gclid, page_url). An empty or unknown value leaves
  * the blob untouched — a half-filled form must not erase attribution.
+ *
+ * `recordedBy` keeps the provenances distinguishable in the stored blob: a value
+ * the site measured, a click ref the visitor printed, or a label an operator
+ * picked from the tag.
  */
-export function withLeadSource(attribution: Json | null, source: string): Json | null {
+export function withLeadSource(
+	attribution: Json | null,
+	source: string,
+	recordedBy: "manual" | "click_ref" = "manual",
+): Json | null {
 	if (!isLeadSource(source)) return attribution ?? null;
 
 	const base =
@@ -47,7 +55,7 @@ export function withLeadSource(attribution: Json | null, source: string): Json |
 
 	// `source_recorded_by` keeps the two provenances distinguishable: a value the
 	// site measured, versus one an operator picked from the ref tag.
-	return { ...base, source, source_recorded_by: "manual" };
+	return { ...base, source, source_recorded_by: recordedBy };
 }
 
 /** The recorded source, or null when the lead predates this field. */
