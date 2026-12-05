@@ -141,12 +141,12 @@ Read the first clean 3–5 days (8–10 Dec) before touching bids; expect impres
 and CTR to rise. If spend sits below ~70% of budget for three days, add exact-match head
 terms — do not turn broad back on.
 
-**Measurement is dark for one reason: `click_refs` (migration 024) is not applied in
-production** (PostgREST 404). The site side is already live — PR #16 merged the click-ref
-code on 2 Dec, and the deployed Turbopack chunk carries `geserin_click_ref`. Until 024 is
-applied, the landing page prints `[Ref: G-…]` tokens whose `/api/leads/touch` POSTs fail,
-so a pasted token resolves to nothing. **Apply 024; the existing deploy starts working —
-no site deploy is needed.**
+**Measurement is live as of 5 Dec.** Migration 024 is applied and verified end to end: a
+touch POST from `https://geserin.com` returned 200, wrote the `click_refs` row, and the
+test row was deleted. The site side has been live since PR #16 (2 Dec). The next paid
+landing writes a row on arrival, the WhatsApp message carries `[Ref: G-…]`, and the lead
+form resolves it. Leads created before 2 Dec (the four on 1 Dec) are not retroactively
+attributable — no click row exists for them.
 
 ### Update — 2026-11-30 (supersedes the 27 Nov numbers where they differ)
 
@@ -501,4 +501,4 @@ files in order; never re-run 001–015.
 | ads (account, 30 Nov) | 18 more negatives (courier brands, rental, delivery); `jasa angkut barang` broad → phrase |
 | ads (account, 30 Nov) | Smart campaign kept; verdict deferred to 10 Dec (owner's GBP experiment) |
 | ads (account, 5 Dec) | Search partners off; all broads → phrase; 11 waste keywords removed; 39 negatives; 6 high-intent terms; 18 keyword final URLs |
-| site (main, PR #16, merged 2 Dec) | Click-ref code is live and deployed; only migration 024 is missing. The prepared cherry-pick branch was redundant and was closed (#17). |
+| site (main, PR #16, merged 2 Dec) | Click-ref code is live and deployed. Migration 024 applied and verified with a real touch POST; the prepared cherry-pick branch was redundant and was closed (#17). |
