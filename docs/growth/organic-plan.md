@@ -1,12 +1,14 @@
 # Organic growth plan — geserin.com
 
-**Status:** revised 5 Dec 2026 after owner decisions
+**Status:** revised 5 Dec 2026 after owner decisions; review baseline corrected after the GBP audit
 **Window:** 8 Dec 2026 – 8 Mar 2027 (90 days), with a 6–12 month horizon
 **Scope:** organic search, local pack, answer engines. Ads stay as the bridge; this plan does not touch the Ads account.
 
+**Progress (5 Dec):** the coverage batch is merged as PR #19 — packing page, five area pages, five guides, homepage route grid, and the meta/price fixes. The remaining work is trust, indexing, and links, not more service-page variants.
+
 ## 0. The one-paragraph version
 
-Geserin.com does not have a content problem. It has 17 pages at 1,430–1,959 words, 11–15 H2s each, FAQ + Service + MovingCompany schema, clean canonicals, and 14 of 17 sitemap URLs indexed. It has a **trust, index, measurement, and authority problem**: the domain is weeks old, there are no Geserin reviews or job-photo library yet, 27 of 31 leads since 1 Nov have no recorded source, and the old marketing domain `indo-mover.com` stays live under a different owner — there is **no 301**. The new domain must earn its own authority from zero. The fastest levers are GBP/reviews/photos, fixing index coverage, and building the pages the old site proved demand for (packing, Bali, nearby areas). Do not wait for the old domain; do not mass-produce more “jasa pindah” pages.
+Geserin.com does not have a content problem. It has 17 pages at 1,430–1,959 words, 11–15 H2s each, FAQ + Service + MovingCompany schema, clean canonicals, and 14 of 17 sitemap URLs indexed. It has a **trust, index, measurement, and authority problem**: the domain is weeks old, the GBP already has 20 reviews at 5.0 and the site renders them, but there is no case-study/job-photo library yet, 27 of 31 leads since 1 Nov have no recorded source, and the old marketing domain `indo-mover.com` stays live under a different owner — there is **no 301**. The new domain must earn its own authority from zero. The fastest levers are GBP/photos, review velocity, fixing index coverage, and building the pages the old site proved demand for (packing, Bali, nearby areas). Do not wait for the old domain; do not mass-produce more “jasa pindah” pag…
 
 ## 1. Where it stands (evidence, not vibes)
 
@@ -17,7 +19,7 @@ Geserin.com does not have a content problem. It has 17 pages at 1,430–1,959 wo
 | Organic traffic | 8 organic sessions in the last 14 days (GA4 `google/organic`), 0 conversions. | Ads are currently the only acquisition channel. Organic is a build, not a switch. |
 | Lead attribution | Since 1 Nov: 2 `google_ads`, 27 no source, 1 `website`, 1 unknown. | Organic ROI cannot be measured until the 27 are source-tagged. |
 | Content | 17 pages, 1,430–1,959 words, 11–15 H2s, 2 images/page, FAQ + Service + MovingCompany schema, apex canonicals, hreflang on `/` and `/en`. | Strong foundation. Do not rebuild it. |
-| Local trust | GBP linked (`cid=1286253831957360803`), Instagram linked. No rating or review count rendered on the homepage; no new Geserin reviews; no job-photo library yet. | The biggest conversion and local-pack gap. |
+| Local trust | GBP linked (`cid=1286253831957360803`): **20 reviews, 5.0**, latest this week. The homepage's `ReviewsSection` already renders the live 5.0/20 summary and the three newest Google reviews; Instagram linked. No case-study/job-photo library yet. | The review base is an asset; the gap is review velocity, GBP photos/posts/Q&A, and case studies — not starting from zero. |
 | Predecessor | `indo-mover.com` stays live under a different owner; only `im-ops` is decommissioned. **No 301.** Its historical GSC rows are demand evidence (`jasa packing semarang` pos 2.9, `jasa packing kayu semarang` pos 1.1, `jasa pindahan bali` pos 1.5), not equity to transfer. | Build authority from zero. Plan for 6–12 months, not 6–9. |
 | English pages | `/en` is 1,863 words; `/en/movers-semarang` is 1,858. Titles and H1s target the same “movers Semarang” intent. | Cannibalization risk. Differentiate; consolidation is optional, not required. |
 | Metadata | 3 descriptions exceed 160 chars: `/harga-jasa-pindah-semarang` 230, `/tentang` 197, `/en/movers-semarang` 174. | SERP truncation on the highest-intent price page. |
@@ -60,9 +62,9 @@ GBP is the fastest organic surface for “jasa pindah semarang” and the local 
 
 Ask after every completed job, same day, via WhatsApp: job done → one question → review link → 3 photos. No incentive, no gating. The owner or staff can send it; the crew should take the photos.
 
-- Target 2/week, 20 in 90 days; reply to every review within 48 hours.
+- Target 20–25 new reviews in 90 days (2/week), taking the profile from 20 to 40–45 total; reply to every review within 48 hours.
 - Template (id): “Terima kasih sudah pindah bersama Geserin. Kalau puas, boleh bantu kasih ulasan di Google? Ini linknya: <short link>. Boleh kirim 2–3 foto hasil pindahan juga ya.”
-- Add `Review` / `AggregateRating` schema **only** when real reviews are visible on the page. Never mark up reviews that are not there.
+- The site already renders the real reviews via `ReviewsSection` but deliberately omits `AggregateRating` in JSON-LD. Keep that omission unless the owner accepts the markup risk; never mark up reviews that are not visible on the page.
 
 ### 3.4 Citations and profiles
 
@@ -106,9 +108,11 @@ Add new rows to `seo_target_keywords` **after** the page is live, not before (th
 
 ## 6. Workstream 4 — content with evidence
 
-### 6.1 `/jasa-packing-semarang` (new — build first)
+**Status (5 Dec): §6.1–§6.5 are executed** — packing, five area pages, Bali, the price refresh, and five guides are live. The briefs below are the build record; use them for refreshes, not for new near-duplicate pages. §6.6 case studies and the ongoing AEO work remain.
 
-**Why:** the old site historically ranked 2.9 for `jasa packing semarang` and 1.1 for `jasa packing kayu semarang`; the new site mentions packing inside service pages but has no page for the intent. It is the clearest service gap.
+### 6.1 `/jasa-packing-semarang` (built — PR #19)
+
+**Why:** the old site historically ranked 2.9 for `jasa packing semarang` and 1.1 for `jasa packing kayu semarang`; the new site now has `/jasa-packing-semarang`, closing the clearest service gap.
 
 **Brief:** H1 “Jasa Packing Semarang — Barang Pecah Belah & Packing Kayu”. 1,200–1,600 words. What is included; materials (bubble wrap, stretch film, double-wall carton, wooden crate); packing-only vs full move; fragile/electronic handling; price logic from `PROPERTY_PRICING` (never hardcode rupiah); 5 FAQs; photos; links to house/office/intercity/price pages. Add it to the footer and to every service page.
 
@@ -118,9 +122,9 @@ Add new rows to `seo_target_keywords` **after** the page is live, not before (th
 
 **Brief per page:** H1 “Jasa Pindah Ungaran” / “Jasa Pindah Salatiga” / etc. 700–1,000 words. Distance and route to Semarang; common housing types; pickup/drop constraints; price range; one real job or proof point; 4 FAQs; links to Semarang, house, office, and intercity pages. No spun template — each page needs details that are false for the others. If the only difference is the city name, do not publish it.
 
-### 6.3 `/jasa-pindah-semarang-bali` (new)
+### 6.3 `/jasa-pindah-semarang-bali` (built)
 
-**Why:** the old site historically ranked 1.5 for `jasa pindahan bali` (38 impressions), the owner confirms Bali is served, and the new site has no Bali page. This is a clear route gap, not a speculative one.
+**Why:** the old site historically ranked 1.5 for `jasa pindahan bali` (38 impressions), the owner confirms Bali is served, and the new site now has `/jasa-pindah-semarang-bali` (built), closing the route gap.
 
 **Brief:** URL `/jasa-pindah-semarang-bali`. H1 “Jasa Pindah Semarang ke Bali, Terima Beres”. 1,200–1,600 words. Route and timing (Semarang → Surabaya or Jakarta → ferry); box truck vs warehouse transfer; what is included; price range from `PROPERTY_PRICING`; insurance; 5 FAQs (berapa lama, apakah aman, apakah termasuk ferry, bisa door-to-door, bagaimana packing); photos; links to `/jasa-pindah-antar-kota`, `/`, `/jasa-pindah-rumah-semarang`, `/harga-jasa-pindah-semarang`. Add to the homepage route grid, the antar-kota page, and the sitemap.
 
@@ -173,9 +177,9 @@ Cadence: 5 personalized emails/week; track in a sheet; no paid links, PBNs, or l
 |---|---|---|
 | Week 1 (8–14 Dec) | Meta fixes; homepage route grid; request indexing; GBP audit; review kit; source tagging | Technical base clean; GBP ready |
 | Week 2 (15–21 Dec) | Packing page draft; Bali page draft; English differentiation; Bing/Apple/Facebook/LinkedIn; 5 outreach emails | First new pages in review; citations started |
-| Month 1 (Dec) | Packing live; Bali live; Ungaran + Salatiga live; price refresh; 5 reviews; 10 GBP photos | 4 new pages; trust signals started |
-| Month 2 (Jan) | 2 guides; 2 case studies; Magelang + one of Kendal/Demak live; 10 reviews; weekly GBP posts; 5 links | Content moat + links |
-| Month 3 (Feb) | 2 guides; remaining area page; data study/PR; 20 reviews; prune/refresh; next-quarter plan | Measured base for the 6–12 month push |
+| Month 1 (Dec) | Packing live; Bali live; Ungaran + Salatiga live; price refresh; 5 new reviews (25 total); 10 GBP photos | 4 new pages; trust signals started |
+| Month 2 (Jan) | 2 guides; 2 case studies; Magelang + one of Kendal/Demak live; 10 new reviews (35 total); weekly GBP posts; 5 links | Content moat + links |
+| Month 3 (Feb) | 2 guides; remaining area page; data study/PR; 10 new reviews (45 total); prune/refresh; next-quarter plan | Measured base for the 6–12 month push |
 
 **Effort:** week 1–2 is ~10–12 hours of one-time setup (site edits, GBP, review kit, tracking). After that, **4–6 hours/week total** for the growth work, split roughly: content 2–3h, GBP/reviews 1h, outreach 1h, measurement 30 min. If staff handles review requests and photos, the owner’s time drops to ~2–3h/week.
 
@@ -187,13 +191,13 @@ Cadence: 5 personalized emails/week; track in a sheet; no paid links, PBNs, or l
 | `jasa pindah semarang` | pos 9.5 (2 impr) | top 5 | top 3 |
 | `jasa pindahan semarang` | no data | top 5 | top 3 |
 | `jasa pindah rumah semarang` | pos ~50 | top 20 | top 10 |
-| `jasa packing semarang` | no page | top 10 | top 5 |
-| `jasa pindahan bali` | no page | top 10 | top 5 |
-| Area pages (Ungaran, Salatiga, Magelang) | no pages | top 10 local | top 5 local |
+| `jasa packing semarang` | page live (PR #19); no ranking data yet | top 10 | top 5 |
+| `jasa pindahan bali` | page live; no ranking data yet | top 10 | top 5 |
+| Area pages (Ungaran, Salatiga, Magelang, Kendal, Demak) | 5 pages live (PR #19); no ranking data yet | top 10 local | top 5 local |
 | `jasa pindah antar kota` | pos 10.5 | top 5 | top 3 |
 | Organic sessions | 8 / 14 days | 20–30/week | 80–120/week |
 | Organic leads | 0 | 3–5/month, 100% sourced | 10+/month |
-| Reviews | 0 | 15–20, rating ≥4.8 | 50+ |
+| Reviews | 20 (5.0) | 40–45, rating ≥4.8 | 60+ |
 | Quality referring domains | unmeasured | 10–15 | 25+ |
 | GBP actions (calls/directions/website) | baseline | +50% | +150% |
 
