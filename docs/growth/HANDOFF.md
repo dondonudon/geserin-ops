@@ -5,6 +5,7 @@ why, and what is left. The dashboard plan (`docs/growth/dashboard-plan.md`) is
 **complete**; this file supersedes it as the entry point.
 
 Companion docs: [`dashboard-plan.md`](./dashboard-plan.md) (the delivered plan),
+[`organic-plan.md`](./organic-plan.md) (90-day organic growth plan),
 [`../seo-dashboard-plan.md`](../seo-dashboard-plan.md) (prior phase),
 [`../website-lead-intake.md`](../website-lead-intake.md) (intake contract),
 [`../indo-mover-decommission.md`](../indo-mover-decommission.md) (ops hostname
