@@ -101,7 +101,51 @@ Env var names (values in Vercel; `.env.local` locally):
 
 ---
 
-## 3. Verified state — updated 2026-11-30
+## 3. Verified state — updated 2026-12-05
+
+### Update — 2026-12-05 (search account refined)
+
+The 5 Dec intent re-check under-read the problem because it did not split by network.
+`segments.ad_network_type` on the same 26 Nov–4 Dec window:
+
+| Network | Impressions | Clicks | Spend | CTR |
+|---|---|---|---|---|
+| Google Search | 1,050 | 118 | Rp433,012 | 11.2% |
+| Search partners | 1,592 | 16 | Rp15,402 | 1.0% |
+
+Search partners were **58% of impressions and 0 leads**, and they were the source of the
+bare `truck` term (732 impressions / 6 clicks). They also inflated the rank-lost share —
+the “rank-lost climbed to 51.6% on 4 Dec” reading was partner auctions, not a bid problem.
+On Google Search, disclosed spend was ~Rp175k of Rp433k on courier/rental/cargo intent
+(`jasa angkut terdekat` alone 11 clicks / Rp33.6k). Broad match was the mechanism.
+
+Applied to `4954180135` on 5 Dec (read-back verified: **32 enabled keywords, 0 broad,
+73 campaign negatives**):
+
+- Search partners **OFF** (`target_search_network = false`).
+- Every broad keyword converted to **PHRASE** or removed — 21 converts, 11 removals
+  (the `jasa angkut*` family, `pindah rumah`, `jasa pindah`, `pindah barang`,
+  `jasa pindah barang`).
+- 6 high-intent phrase keywords added: `jasa pindahan rumah semarang`,
+  `pindah rumah semarang`, `jasa pindah kos`, `jasa pindahan kos`,
+  `jasa pindah apartemen`, `harga jasa pindahan`.
+- 39 negatives added (rental/courier spellings, competitor brands,
+  primbon/hari-baik/DIY/how-to, `aplikasi`).
+- 18 keyword final URLs now point at the matching service page
+  (`/jasa-pindah-kantor-semarang`, `/jasa-pindah-apartemen-semarang`,
+  `/jasa-pindah-kos-semarang`, `/jasa-pindah-antar-kota`,
+  `/harga-jasa-pindah-semarang`, `/jasa-pindah-murah-semarang`).
+
+Budget (Rp50k/day), bidding (Maximize clicks), and the GBP smart campaign are unchanged.
+Read the first clean 3–5 days (8–10 Dec) before touching bids; expect impressions to fall
+and CTR to rise. If spend sits below ~70% of budget for three days, add exact-match head
+terms — do not turn broad back on.
+
+**Measurement is still dark.** `click_refs` (migration 024) is not applied in production
+(PostgREST 404), and the site’s click-ref commit was only on `feat/click-ref`. A clean
+cherry-pick now sits on site branch `fix/click-ref-attribution` (42b183d; excludes the
+unrelated footer commit) and passed typecheck, tests, lint and build. **Apply 024 first,
+then merge that branch** — the `[Ref: G-…]` flow starts on the next site deploy.
 
 ### Update — 2026-11-30 (supersedes the 27 Nov numbers where they differ)
 
@@ -455,3 +499,5 @@ files in order; never re-run 001–015.
 | site #16 | WhatsApp message carries `[Ref: G-…]` on the first line; the click record is posted on arrival and again on the CTA |
 | ads (account, 30 Nov) | 18 more negatives (courier brands, rental, delivery); `jasa angkut barang` broad → phrase |
 | ads (account, 30 Nov) | Smart campaign kept; verdict deferred to 10 Dec (owner's GBP experiment) |
+| ads (account, 5 Dec) | Search partners off; all broads → phrase; 11 waste keywords removed; 39 negatives; 6 high-intent terms; 18 keyword final URLs |
+| site (branch `fix/click-ref-attribution`, 42b183d) | Click ref cherry-picked onto main (no footer commit); typecheck/test/lint/build pass — **apply migration 024 before merging** |
