@@ -5,6 +5,7 @@
 **Scope:** organic search, local pack, answer engines. Ads stay as the bridge; this plan does not touch the Ads account.
 
 **Progress (5 Dec):** the coverage batch is merged as PR #19 — packing page, five area pages, five guides, homepage route grid, and the meta/price fixes. The remaining work is trust, indexing, and links, not more service-page variants.
+**Progress (6 Dec):** 14 target keywords are live in `seo_target_keywords` (12 inserted, 2 already present). The execution kits are [trust-kit.md](./trust-kit.md) and [authority-kit.md](./authority-kit.md).
 
 ## 0. The one-paragraph version
 
