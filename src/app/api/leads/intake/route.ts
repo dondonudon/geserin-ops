@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { parseClickRef } from "@/lib/clickRefs";
+import { claimClickRef, parseClickRef } from "@/lib/clickRefs";
 import { findDuplicateCustomer } from "@/lib/customerDuplicates";
 import {
 	allowedOrigins,
@@ -10,6 +10,7 @@ import {
 	WEBSITE_INTAKE_SOURCE,
 } from "@/lib/lead-intake";
 import { buildLeadAddressRows } from "@/lib/leadAddresses";
+import { sendLeadConversionEvent } from "@/lib/leadConversionEvent";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 /**
@@ -213,18 +214,24 @@ export async function POST(request: NextRequest) {
 
 		// Close the click-ref loop for leads the site created itself. The payload
 		// carries the token the visitor saw, so the click is claimed without the
-		// operator pasting anything — which is what keeps "unclaimed" meaning
-		// "no lead at all" rather than "nobody typed the code". Best effort: a miss
+		// operator pasting anything. Claiming is also the conversion point: a
+		// WhatsApp open is not a lead, a claimed click is. Best effort: a miss
 		// costs the badge on one lead, never the lead.
 		const clickRefToken = lead.clickRef ? parseClickRef(lead.clickRef) : null;
 		if (clickRefToken) {
-			const { error: claimError } = await admin
-				.from("click_refs")
-				.update({ consumed_by: leadRow.id, consumed_at: new Date().toISOString() })
-				.eq("token", clickRefToken)
-				.is("consumed_by", null);
-			if (claimError) {
-				console.error("[lead-intake] click ref claim failed:", claimError.message);
+			try {
+				const click = await claimClickRef(admin, clickRefToken, leadRow.id);
+				if (click) {
+					await sendLeadConversionEvent(click, {
+						sourceSection: lead.sourceSection,
+						value: lead.estimateMax ?? 0,
+					});
+				}
+			} catch (claimError) {
+				console.error(
+					"[lead-intake] click ref claim/conversion failed:",
+					claimError instanceof Error ? claimError.message : "unknown error",
+				);
 			}
 		}
 

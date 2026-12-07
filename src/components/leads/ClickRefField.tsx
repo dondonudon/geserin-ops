@@ -1,27 +1,39 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Field, Input } from "@/components/ui";
 import {
+	type ClickRefClaimMethod,
 	type ClickRefRow,
 	parseClickRef,
+	recentUnconsumedClickRefs,
 	resolveClickRef,
 	searchClickRefsByPhone,
 } from "@/lib/clickRefs";
 import { createClient } from "@/lib/supabase/client";
 
+function landingLabel(value: string | null): string {
+	if (!value) return "—";
+	try {
+		return new URL(value).pathname;
+	} catch {
+		return value;
+	}
+}
+
 /**
  * The `[Ref: G-…]` tag, turned back into a click.
  *
- * Two ways in, because the WhatsApp message is editable and much of our traffic
- * hands off from a phone number we already know:
+ * Three ways in, because the WhatsApp message is editable:
  *  - paste the token, or the whole chat line — the resolver searches for the code
  *  - look up the last 14 days of clicks captured for the customer's phone
+ *  - pick from the recent unclaimed clicks when there is no phone or tag
  *
- * Both end in the same preview, so the operator sees the campaign and the landing
- * page they are about to attach before saving. Always optional: the form still
- * saves without a ref, it just records less.
+ * All end in the same preview, so the operator sees the campaign and the landing
+ * page they are about to attach before saving. A pasted token or phone match is
+ * measured; a recent-list pick is a time guess and does not report a conversion.
+ * Always optional: the form still saves without a ref, it just records less.
  */
 export function ClickRefField({
 	id,
@@ -29,6 +41,7 @@ export function ClickRefField({
 	onChange,
 	resolved,
 	onResolved,
+	onClaimMethodChange,
 	phone,
 }: {
 	id: string;
@@ -36,6 +49,7 @@ export function ClickRefField({
 	onChange: (value: string) => void;
 	resolved: ClickRefRow | null;
 	onResolved: (row: ClickRefRow | null) => void;
+	onClaimMethodChange?: (method: ClickRefClaimMethod) => void;
 	/** Phone captured on the form; enables the recovery lookup. */
 	phone?: string;
 }) {
@@ -44,10 +58,25 @@ export function ClickRefField({
 	const [missing, setMissing] = useState(false);
 	const [lookupState, setLookupState] = useState<"idle" | "searching" | "empty" | "error">("idle");
 	const [candidates, setCandidates] = useState<ClickRefRow[]>([]);
+	const [recent, setRecent] = useState<ClickRefRow[]>([]);
 	/** Drops stale lookups when the operator keeps typing. */
 	const requestSeq = useRef(0);
 
-	async function resolveText(text: string) {
+	useEffect(() => {
+		let active = true;
+		void recentUnconsumedClickRefs(createClient(), { limit: 8 })
+			.then((rows) => {
+				if (active) setRecent(rows);
+			})
+			.catch(() => {
+				// The picker is a convenience; the paste and phone paths still work.
+			});
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	async function resolveText(text: string, method: ClickRefClaimMethod = "token") {
 		const token = parseClickRef(text);
 		const seq = ++requestSeq.current;
 
@@ -64,6 +93,7 @@ export function ClickRefField({
 			if (seq !== requestSeq.current) return;
 			setMissing(!row);
 			onResolved(row);
+			if (row) onClaimMethodChange?.(method);
 
 			if (!row?.gad_campaign_id) {
 				setCampaignName(null);
@@ -102,11 +132,12 @@ export function ClickRefField({
 		}
 	}
 
-	function pick(row: ClickRefRow) {
+	function pick(row: ClickRefRow, method: ClickRefClaimMethod) {
 		onChange(row.token);
 		setCandidates([]);
 		setLookupState("idle");
-		void resolveText(row.token);
+		setRecent((rows) => rows.filter((candidate) => candidate.token !== row.token));
+		void resolveText(row.token, method);
 	}
 
 	return (
@@ -172,13 +203,44 @@ export function ClickRefField({
 				<p className="text-xs text-ink-muted">{t("clickRefPhoneHint")}</p>
 			)}
 
+			{recent.length > 0 ? (
+				<div className="rounded-lg border border-line">
+					<div className="border-b border-line px-3 py-2">
+						<p className="text-xs font-medium">{t("clickRefRecent")}</p>
+						<p className="mt-0.5 text-[11px] text-ink-muted">{t("clickRefRecentHint")}</p>
+						<p className="mt-0.5 text-[11px] text-warning">{t("clickRefRecentNoConversion")}</p>
+					</div>
+					<ul className="divide-y divide-line">
+						{recent.map((row) => (
+							<li key={row.token}>
+								<button
+									type="button"
+									onClick={() => pick(row, "recent")}
+									className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs hover:bg-subtle"
+								>
+									<span className="min-w-0">
+										<span className="block truncate font-medium">
+											{landingLabel(row.landing_page)}
+										</span>
+										<span className="block text-ink-muted">
+											{new Date(row.created_at).toLocaleString()} · {row.token}
+										</span>
+									</span>
+									<span className="shrink-0 text-ink-muted">{t("clickRefUse")}</span>
+								</button>
+							</li>
+						))}
+					</ul>
+				</div>
+			) : null}
+
 			{candidates.length > 0 ? (
 				<ul className="divide-y divide-line rounded-lg border border-line">
 					{candidates.map((row) => (
 						<li key={row.token}>
 							<button
 								type="button"
-								onClick={() => pick(row)}
+								onClick={() => pick(row, "phone")}
 								className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-xs hover:bg-subtle"
 							>
 								<span className="min-w-0">

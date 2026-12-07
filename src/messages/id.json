@@ -1105,7 +1105,16 @@
 			"viewSurvey": "Lihat survei",
 			"viewJob": "Lihat pekerjaan",
 			"noJobYet": "Belum dikonversi",
-			"backToList": "Prospek"
+			"backToList": "Prospek",
+			"attachClick": "Pasang klik iklan",
+			"attachClickHint": "Gunakan bila prospek dibuat sebelum kode [Ref: G-…] ditemukan. Tempel token, cari lewat nomor, atau pilih klik terbaru.",
+			"attachClickAction": "Pasang klik",
+			"attachClickSuccess": "Klik berhasil dipasang.",
+			"attachClickAttached": "Prospek ini sudah memiliki atribusi klik.",
+			"attachClickClaimed": "Klik itu sudah dipakai prospek lain.",
+			"attachClickLeadMissing": "Prospek tidak ditemukan.",
+			"attachClickSaveFailed": "Atribusi gagal disimpan. Klik sudah dilepas; coba lagi.",
+			"attachClickFailed": "Klik gagal dipasang."
 		},
 		"jobDetail": {
 			"moveSummary": "Ringkasan pindahan",
@@ -1278,6 +1287,10 @@
 			"clickRefPhoneHint": "Isi nomor pelanggan dulu untuk mencari klik terakhir.",
 			"clickRefNoResults": "Tidak ada klik untuk nomor ini dalam 14 hari terakhir.",
 			"clickRefLookupFailed": "Pencarian gagal. Coba lagi.",
+			"clickRefRecent": "Klik iklan terbaru",
+			"clickRefRecentHint": "Kalau pelanggan tidak mengirim kode, pilih klik yang waktunya cocok dengan chat.",
+			"clickRefRecentNoConversion": "Hanya cocok waktu: atribusi terpasang, tetapi konversi tidak dilaporkan. Gunakan token atau pencarian nomor bila memungkinkan.",
+			"clickRefUse": "Pakai",
 			"notes": "Catatan",
 			"createLead": "Buat prospek",
 			"editTitle": "Edit Prospek",
