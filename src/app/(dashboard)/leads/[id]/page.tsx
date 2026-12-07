@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { DealTimeline } from "@/components/leads/DealTimeline";
 import { LeadActionPanel } from "@/components/leads/LeadActionPanel";
+import { LeadAttachClick } from "@/components/leads/LeadAttachClick";
 import { LeadDuplicateButton } from "@/components/leads/LeadDuplicateButton";
 import { LeadPhotoGallery } from "@/components/leads/LeadPhotoGallery";
 import { AddressLink } from "@/components/shared/AddressLink";
 import { BackLink } from "@/components/shared/BackLink";
 import { Badge, buttonStyles, Card, PageHeader, toneFor } from "@/components/ui";
+import { hasClickEvidence } from "@/lib/clickRefs";
 import { groupLeadAddresses, type LeadAddressRow } from "@/lib/leadAddresses";
 import { leadSourceOf } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/server";
@@ -62,6 +64,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 	if (!lead) notFound();
 
 	const leadSource = leadSourceOf(lead.attribution);
+	const canAttachClick = !hasClickEvidence(lead.attribution);
 
 	const { pickups, destinations } = groupLeadAddresses(
 		(lead.lead_addresses as LeadAddressRow[] | null) ?? [],
@@ -192,7 +195,7 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 				</div>
 
 				{/* Right: action panel */}
-				<div className="xl:col-span-1">
+				<div className="xl:col-span-1 space-y-6">
 					<LeadActionPanel
 						lead={{
 							id: lead.id,
@@ -204,6 +207,9 @@ export default async function LeadDetailPage({ params }: { params: Promise<{ id:
 						survey={survey}
 						proposals={proposals ?? []}
 					/>
+					{canAttachClick ? (
+						<LeadAttachClick leadId={lead.id} phone={customer?.phone ?? null} />
+					) : null}
 				</div>
 			</div>
 		</div>

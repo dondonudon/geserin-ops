@@ -1105,7 +1105,16 @@
 			"viewSurvey": "View survey",
 			"viewJob": "View job",
 			"noJobYet": "Not converted yet",
-			"backToList": "Leads"
+			"backToList": "Leads",
+			"attachClick": "Attach ad click",
+			"attachClickHint": "Use this when the lead was created before the [Ref: G-…] was found. Paste the token, look it up by phone, or pick a recent click.",
+			"attachClickAction": "Attach click",
+			"attachClickSuccess": "Click attached.",
+			"attachClickAttached": "This lead already has click attribution.",
+			"attachClickClaimed": "That click is already claimed by another lead.",
+			"attachClickLeadMissing": "Lead not found.",
+			"attachClickSaveFailed": "Could not save the attribution. The click was released; try again.",
+			"attachClickFailed": "Could not attach the click."
 		},
 		"jobDetail": {
 			"moveSummary": "Move summary",
@@ -1278,6 +1287,10 @@
 			"clickRefPhoneHint": "Enter the customer's phone first to find their last click.",
 			"clickRefNoResults": "No click for this number in the last 14 days.",
 			"clickRefLookupFailed": "Lookup failed. Try again.",
+			"clickRefRecent": "Recent ad clicks",
+			"clickRefRecentHint": "If the customer did not paste the ref, pick the click that matches the chat time.",
+			"clickRefRecentNoConversion": "Time match only: it attaches attribution but does not report a conversion. Use the token or phone lookup when possible.",
+			"clickRefUse": "Use",
 			"notes": "Notes",
 			"createLead": "Create lead",
 			"editTitle": "Edit Lead",

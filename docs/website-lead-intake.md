@@ -25,19 +25,45 @@ sequenceDiagram
   participant L as geserin.com (static)
   participant D as dashboard.geserin.com
   participant S as Supabase
+  participant G as GA4
   V->>V: fills estimator + optional name/WhatsApp
   V->>L: taps "Kunci Harga & Jadwal via WhatsApp"
   L->>D: POST /api/leads/intake (text/plain, keepalive)
-  Note over L: analytics (Meta/GA4/Ads) fire
+  Note over L: click-ref touch only; no lead conversion
   D->>D: origin check, rate limit, payload parse
   D->>S: find customer by normalised phone
   D->>S: insert customer (if new) + lead
+  opt payload carries a click-ref token
+    D->>S: claim click_refs row
+    D->>L: POST /api/analytics/lead with the click's client/session
+    L->>G: Measurement Protocol generate_lead
+  end
   D-->>L: { ok: true }
   L->>V: redirect to wa.me
 ```
 
 The dashboard response is ignored by the landing page. A 4xx/5xx costs one CRM
 row and nothing else — the WhatsApp flow is unaffected by design.
+
+## Conversion point
+
+**A WhatsApp open is not a lead.** The landing page deliberately does not fire
+`generate_lead` (GA4, Meta or a direct Ads conversion) on the CTA. The conversion
+is sent only after a `click_refs` row is claimed:
+
+- the website intake auto-claims when the payload carries the token, or
+- the operator claims a token from the manual lead form — pasted, found by
+  phone, or attached later from the lead detail page.
+
+A pasted token or a phone match is measured. A recent-list pick is only a time
+guess: it attaches the click and records `match: "time"` in `attribution`, but it
+deliberately does **not** report a conversion.
+
+The dashboard then calls `${GESERIN_SITE_URL}/api/analytics/lead` server-to-server
+with the click row's own `client_id` / `session_id`, so GA4 receives
+`generate_lead` for a real lead rather than another WhatsApp hand-off. If the
+claim or the relay fails, the lead is still saved; only the conversion signal is
+lost.
 
 ## Contract
 
@@ -99,6 +125,8 @@ Never log the payload: it is personal data.
       **only** `016_website_lead_intake.sql`
 - [ ] `SUPABASE_SERVICE_ROLE_KEY` set in Vercel (server-only, never `NEXT_PUBLIC_`)
 - [ ] `LEAD_INTAKE_ORIGINS` set to the real production origins
+- [ ] `GESERIN_SITE_URL=https://geserin.com` set in Vercel so a claimed click can
+      fire `generate_lead` through the site's `/api/analytics/lead` relay
 - [ ] Landing page: `NEXT_PUBLIC_DASHBOARD_URL=https://dashboard.geserin.com`
 - [ ] CORS smoke test from the browser console on geserin.com:
       `fetch('https://dashboard.geserin.com/api/leads/intake', {method:'POST', headers:{'content-type':'text/plain'}, body:'{"name":"Test","phone":"08123456789"}'})`

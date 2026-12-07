@@ -68,6 +68,40 @@ export function isClickRef(value: string): boolean {
 
 export type ClickRefRow = Database["public"]["Tables"]["click_refs"]["Row"];
 
+/** How the operator connected this click to the lead. */
+export type ClickRefClaimMethod = "token" | "phone" | "recent";
+
+/** Attribution keys that prove a lead already carries a measured click. */
+const CLICK_EVIDENCE_KEYS = [
+	"gclid",
+	"gbraid",
+	"wbraid",
+	"gad_campaign_id",
+	"gad_source",
+	"page_url",
+	"session_id",
+	"match",
+	"utm_source",
+	"utm_medium",
+	"utm_campaign",
+	"utm_content",
+	"utm_term",
+] as const;
+
+/**
+ * True when the lead already has click-level evidence. A bare operator source
+ * (`source` + `source_recorded_by`) is a judgement, not a measured click, so it
+ * does not block attaching the click that produced the lead.
+ */
+export function hasClickEvidence(attribution: Json | null): boolean {
+	if (!attribution || typeof attribution !== "object" || Array.isArray(attribution)) return false;
+	const blob = attribution as Record<string, unknown>;
+	return CLICK_EVIDENCE_KEYS.some((key) => {
+		const value = blob[key];
+		return typeof value === "string" && value.length > 0;
+	});
+}
+
 /**
  * The attribution blob a claimed click contributes to `leads.attribution`.
  *
@@ -119,10 +153,10 @@ export async function resolveClickRef(
 /**
  * Clicks from the last `days` days that carry this phone number.
  *
- * This is the recovery path for a customer who deleted the tag: the estimator
- * captured the number on the same click, so the row can still be found without
- * anything surviving in the message. Unclaimed clicks first — a claimed one is
- * already attached to another lead.
+ * This is the recovery path for a customer who deleted the tag: the
+ * estimator captured the number on the same click, so the row can still be
+ * found without anything surviving in the message. Unclaimed clicks first —
+ * a claimed one is already attached to another lead.
  */
 export async function searchClickRefsByPhone(
 	supabase: SupabaseClient<Database>,
@@ -148,30 +182,61 @@ export async function searchClickRefsByPhone(
 }
 
 /**
- * Mark a click as claimed by a lead.
+ * Recent unclaimed paid clicks.
+ *
+ * The fallback when the customer removed the `[Ref: G-…]` tag and the click
+ * predates a phone number: the operator can match the chat time and landing
+ * page instead of guessing whether the lead came from an ad.
+ */
+export async function recentUnconsumedClickRefs(
+	supabase: SupabaseClient<Database>,
+	options: { days?: number; limit?: number } = {},
+): Promise<ClickRefRow[]> {
+	const days = options.days ?? 7;
+	const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+
+	const { data, error } = await supabase
+		.from("click_refs")
+		.select("*")
+		.is("consumed_by", null)
+		.gte("created_at", since)
+		.order("created_at", { ascending: false })
+		.limit(options.limit ?? 10);
+
+	if (error) throw error;
+	return data ?? [];
+}
+
+/**
+ * Claim a click for a lead and return the row that was actually claimed.
  *
  * Conditional on `consumed_by is null` so two simultaneous saves cannot both
- * claim the same click: the loser gets `false`, which the form surfaces instead
- * of silently double-attributing.
+ * claim the same click; the loser gets `null`. Returning the row lets the
+ * caller fire the conversion with the click's own GA client/session identity.
  */
-export async function consumeClickRef(
+export async function claimClickRef(
 	supabase: SupabaseClient<Database>,
 	token: string,
 	leadId: string,
-): Promise<boolean> {
+): Promise<ClickRefRow | null> {
 	const { data, error } = await supabase
 		.from("click_refs")
 		.update({ consumed_by: leadId, consumed_at: new Date().toISOString() })
 		.eq("token", token)
 		.is("consumed_by", null)
-		.select("token");
+		.select("*")
+		.maybeSingle();
 
 	if (error) throw error;
-	return (data ?? []).length > 0;
+	return data ?? null;
 }
 
 /** Attribution for a lead saved without any click ref. */
-export function mergeClickRefAttribution(attribution: Json | null, row: ClickRefRow): Json {
+export function mergeClickRefAttribution(
+	attribution: Json | null,
+	row: ClickRefRow,
+	method: ClickRefClaimMethod = "token",
+): Json {
 	const base =
 		attribution && typeof attribution === "object" && !Array.isArray(attribution)
 			? (attribution as Record<string, Json>)
@@ -179,7 +244,13 @@ export function mergeClickRefAttribution(attribution: Json | null, row: ClickRef
 
 	// The row is evidence; it never overwrites a value the operator already set
 	// (a human who says "this was a referral" outranks a tag on the page).
-	return { ...clickRefAttribution(row), ...base };
+	const evidence: Record<string, string> = clickRefAttribution(row);
+	// A recent-list pick is a time guess, not a pasted token or a phone match.
+	// Keep it distinguishable in the blob; the claim action also skips the
+	// conversion for this method.
+	if (method === "recent") evidence.match = "time";
+
+	return { ...evidence, ...base };
 }
 
 /* ------------------------------------------------------------------------- */

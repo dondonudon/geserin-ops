@@ -3,6 +3,7 @@ import {
 	type ClickRefRow,
 	clickRefAttribution,
 	formatClickRef,
+	hasClickEvidence,
 	isClickRef,
 	mergeClickRefAttribution,
 	parseClickRef,
@@ -102,6 +103,18 @@ describe("clickRefAttribution", () => {
 	});
 });
 
+describe("hasClickEvidence", () => {
+	it("does not treat a manual source as click evidence", () => {
+		expect(hasClickEvidence({ source: "referral", source_recorded_by: "manual" })).toBe(false);
+	});
+
+	it("detects a stored click identity", () => {
+		expect(hasClickEvidence({ gclid: "Cj0K" })).toBe(true);
+		expect(hasClickEvidence({ page_url: "https://geserin.com/jasa-pindah-rumah" })).toBe(true);
+		expect(hasClickEvidence({ match: "time" })).toBe(true);
+	});
+});
+
 describe("mergeClickRefAttribution", () => {
 	it("keeps a value the operator already recorded", () => {
 		const merged = mergeClickRefAttribution(
@@ -110,6 +123,12 @@ describe("mergeClickRefAttribution", () => {
 		);
 
 		expect(merged).toMatchObject({ gclid: "Cj0K", source: "referral" });
+	});
+
+	it("marks a recent-list pick as a time match", () => {
+		const merged = mergeClickRefAttribution(null, row({ gclid: "Cj0K" }), "recent");
+
+		expect(merged).toMatchObject({ gclid: "Cj0K", match: "time" });
 	});
 });
 

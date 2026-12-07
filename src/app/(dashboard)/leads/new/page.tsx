@@ -8,12 +8,13 @@ import { LeadSourceField } from "@/components/leads/LeadSourceField";
 import { AddressListInput, emptyLocation } from "@/components/shared/AddressListInput";
 import type { LocationValue } from "@/components/shared/LocationInput";
 import { Button, Field, FormError, Input, PageHeader, Select, Textarea } from "@/components/ui";
-import { type ClickRefRow, consumeClickRef, mergeClickRefAttribution } from "@/lib/clickRefs";
+import type { ClickRefClaimMethod, ClickRefRow } from "@/lib/clickRefs";
 import { CUSTOMER_PREFIX_OPTIONS, type CustomerPrefix } from "@/lib/constants";
 import { type CustomerDuplicate, findDuplicateCustomer } from "@/lib/customerDuplicates";
 import { replaceLeadAddresses } from "@/lib/leadAddresses";
 import { withLeadSource } from "@/lib/leadSource";
 import { createClient } from "@/lib/supabase/client";
+import { attachClickRefAction } from "../actions";
 
 type Customer = CustomerDuplicate;
 
@@ -48,6 +49,7 @@ export default function NewLeadPage() {
 	const [createNewCustomer, setCreateNewCustomer] = useState(!preselectedCustomerId);
 	const [clickRef, setClickRef] = useState("");
 	const [resolvedClick, setResolvedClick] = useState<ClickRefRow | null>(null);
+	const [claimMethod, setClaimMethod] = useState<ClickRefClaimMethod>("token");
 	const [saving, setSaving] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -120,20 +122,13 @@ export default function NewLeadPage() {
 				if (!customerId) throw new Error("Please select a customer.");
 			}
 
-			// A click another lead already claimed must not be attached twice. The form
-			// still saves — the operator's own source label carries the lead instead.
+			// A click another lead already claimed must not be attached twice. The
+			// form saves with the operator's own source; the server action claims
+			// the click and writes its attribution only when the claim wins. A
+			// failure leaves the lead attachable from the detail page.
 			const claimableClick = resolvedClick && !resolvedClick.consumed_by ? resolvedClick : null;
 
-			// The ref is measured attribution; the operator's pick is a judgement. A
-			// resolved gclid defaults to google_ads, and `source_recorded_by` records
-			// which of the two produced the label.
-			const attribution = claimableClick
-				? withLeadSource(
-						mergeClickRefAttribution(null, claimableClick),
-						form.source || (claimableClick.gclid ? "google_ads" : ""),
-						form.source ? "manual" : "click_ref",
-					)
-				: withLeadSource(null, form.source);
+			const attribution = withLeadSource(null, form.source);
 
 			const { data: lead, error: leadErr } = await supabase
 				.from("leads")
@@ -148,13 +143,15 @@ export default function NewLeadPage() {
 				.single();
 			if (leadErr) throw leadErr;
 
-			// Claim the click once the lead exists. A refusal means another lead took
-			// it between the lookup and the save; the lead keeps its attribution, so
-			// only the badge is lost and nothing is double-counted.
+			// Claim the click once the lead exists. The server action also writes the
+			// click attribution and reports the conversion with the click's own GA
+			// identity. A refusal means another lead took it between the lookup and
+			// the save; the lead keeps only the operator's source and can still be
+			// attached from the detail page.
 			if (claimableClick) {
-				const claimed = await consumeClickRef(supabase, claimableClick.token, lead.id);
-				if (!claimed) {
-					console.warn("[lead-new] click ref already claimed:", claimableClick.token);
+				const result = await attachClickRefAction(claimableClick.token, lead.id, claimMethod);
+				if (!result.ok) {
+					console.warn("[lead-new] click attach refused:", claimableClick.token, result.reason);
 				}
 			}
 
@@ -320,6 +317,7 @@ export default function NewLeadPage() {
 					onChange={setClickRef}
 					resolved={resolvedClick}
 					onResolved={setResolvedClick}
+					onClaimMethodChange={setClaimMethod}
 					phone={phoneForLookup || undefined}
 				/>
 
