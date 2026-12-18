@@ -548,6 +548,7 @@ export type Database = {
 					move_end_time: string | null;
 					base_revenue: number;
 					revenue: number;
+					expense_lock_override: boolean;
 					gcal_event_id: string | null;
 					notes: string | null;
 					created_by: string | null;
@@ -564,6 +565,7 @@ export type Database = {
 					move_end_time?: string | null;
 					base_revenue?: number;
 					revenue?: number;
+					expense_lock_override?: boolean;
 					gcal_event_id?: string | null;
 					notes?: string | null;
 					created_by?: string | null;
@@ -580,6 +582,7 @@ export type Database = {
 					move_end_time?: string | null;
 					base_revenue?: number;
 					revenue?: number;
+					expense_lock_override?: boolean;
 					gcal_event_id?: string | null;
 					notes?: string | null;
 					created_by?: string | null;
