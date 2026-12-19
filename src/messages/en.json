@@ -1423,6 +1423,22 @@
 			"lockedInvoicePaid": "Expenses are locked — invoice is fully paid.",
 			"lockedFullyPaid": "Expenses are locked — payment is complete.",
 			"graceWindow": "Expense window closes {date} ({days, plural, one {# day} other {# days}} after final payment).",
+			"lockOverride": {
+				"hint": "Need to log a late expense on this settled job?",
+				"open": "Unlock expenses…",
+				"dialogTitle": "Unlock expenses for this job",
+				"dialogWarning": "This keeps the expense ledger of this settled job open indefinitely, so profit figures for an already-closed job can change. Only do this to record a genuine late cost.",
+				"reasonLabel": "Reason",
+				"reasonHint": "At least {min} characters. Saved to the job timeline.",
+				"typeLabel": "Type {jobNumber} to confirm",
+				"typeHint": "Must match the job number exactly.",
+				"confirm": "Unlock expenses",
+				"cancel": "Keep locked",
+				"activeTitle": "Lock override is ON",
+				"activeBody": "Expenses on this job stay open even though it is fully paid. Lock them again once the late cost is recorded.",
+				"restore": "Restore lock",
+				"restoredNote": "Expense lock restored"
+			},
 			"moreOptions": "Note / date / receipt",
 			"hideOptions": "Hide options"
 		},
@@ -1803,7 +1819,9 @@
 			"custom": "Custom note",
 			"note": "Note",
 			"revenue_adjusted": "Revenue adjusted",
-			"invoice_total_edited": "Invoice total edited"
+			"invoice_total_edited": "Invoice total edited",
+			"expense_lock_overridden": "Expense lock overridden",
+			"expense_lock_restored": "Expense lock restored"
 		}
 	},
 	"offline": {
