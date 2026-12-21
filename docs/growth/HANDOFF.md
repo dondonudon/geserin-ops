@@ -102,7 +102,71 @@ Env var names (values in Vercel; `.env.local` locally):
 
 ---
 
-## 3. Verified state — updated 2026-12-05
+## 3. Verified state — updated 2026-12-21
+
+### Update — 2026-12-21 (broad keywords came back; refinement #2)
+
+Google Ads warned about falling performance. Read-only inspection of `4954180135`,
+5–21 Dec, found:
+
+- **7 Dec 12:21 — two BROAD keywords were added by a Google recommendation** (change
+  event `client_type = GOOGLE_ADS_RECOMMENDATIONS`, owner's account): `mover pindah rumah`
+  and `jasa angkat barang pindahan`. They took 143 of 189 clicks (76%) and Rp583k of
+  Rp804k (73%). The 5 Dec "0 broad" state was undone. `recommendation_subscription` is
+  empty — auto-apply is off; it was a manual Apply click. **Never press Apply on a keyword
+  recommendation.**
+- **Search terms 5–20 Dec (disclosed spend Rp417k, regex-grouped):** generic `jasa angkut…`
+  28%, `angkut barang pindahan` hybrids 24%, truck/pickup rental and Grab 23%, local
+  moving 17%, intercity 9%.
+- **The Smart GBP campaign (`6780890500`) is `PAUSED`; its last day of data is 10 Dec.**
+  It logged 103 all-conversions on 85 clicks in the window — calls, directions and
+  engagement, not leads. That is why account-level "conversions" fell.
+- **Campaign #1's own early conversions were mostly engagement, not leads:** 26 Nov–1 Dec it
+  had 21 `Other engagements`, 6 `Directions`, 4 `Clicks to call`, 1 `Website visits` and
+  6 `generate_lead` (28 Nov–3 Dec). The engagement actions are gone from this campaign by
+  2 Dec.
+- **Real lead volume did fall:** `generate_lead` 6 in 28 Nov–3 Dec (~Rp290k spent) vs 3 in
+  5–20 Dec (Rp804k). Ads-attributed; HANDOFF §3 (30 Nov) notes early MP events may include
+  tests. The timing fits the 5 Dec impression cut but causation is unproven.
+- **Rank-lost climb on 2–4 Dec was a reclassification:** total impression share held at
+  ~20–22%; only the budget-lost / rank-lost split moved. The change log for 30 Nov–5 Dec
+  has no bid, budget or strategy change (negatives on 30 Nov, one keyword removed on 2 Dec,
+  callout/image assets applied from recommendations on 3 and 5 Dec).
+- Landing-page experience is `BELOW_AVERAGE` on 11 of the 18 keywords that have a quality
+  score. 97% of clicks are mobile. `/harga-jasa-pindah-semarang` took 41 clicks / Rp176k
+  with 0 conversions.
+- CRM: of 5 ad-tagged leads since 26 Nov, 4 are `closed_lost` (price ×1, a competitor who
+  quotes without asking for photos ×1, no response ×1, superseded by a re-entered lead ×1)
+  and 1 is converted. 202 click refs since 5 Dec, 1 consumed — attribution is nearly blind
+  until operators paste `[Ref: G-…]`.
+- **10 Dec API session** (negatives and keyword final URLs) was not recorded at the time.
+
+**Applied 21 Dec (script deleted; read-back verified):**
+
+- Both broad keywords **paused** (not removed): `mover pindah rumah`,
+  `jasa angkat barang pindahan`. Read-back: 32 phrase enabled, 2 broad paused.
+- 4 phrase negatives: `grab`, `sewa`, `pick up`, `pickup` (90 campaign negatives now). None
+  conflicts with an enabled keyword. `jasa angkut` was deliberately **not** added — it would
+  also block `angkut barang pindahan` (~24% of disclosed spend).
+
+**Not done:**
+
+- `Clicks to call`, `Local actions - Directions`, `Other engagements`, `Website visits` are
+  still `primary_for_goal = true`. They are Google-managed (`MUTATE_NOT_ALLOWED`); set them
+  to Secondary in the Ads UI (Goals → Conversions → Summary). On Campaign #1 they are
+  already non-biddable, so this only affects reporting and Google's warnings.
+- Open recommendations (search-partners opt-in, display expansion, budget increase) are
+  not dismissed — UI only.
+- `generate_lead` (`SUBMIT_LEAD_FORM~WEBSITE`) is not biddable on Campaign #1. Irrelevant
+  under Maximize clicks; enable it before ever moving to conversion bidding.
+
+**Tradeoff recorded:** with broad off the campaign may under-deliver. The only phrase-only
+baseline is 5–6 Dec (66–67 impressions/day, 9 and 12 clicks, Rp39.6k and Rp65.3k spend;
+5 Dec was a partial day). Run `npm run ads:recheck` — it applies these rules: spend
+<70% of budget for 3 days → add exact-match head terms, never re-enable broad; any enabled
+broad or recommendation-added keyword → act; no leads in 10+ days → act. Check on **28 Dec**.
+If one keyword is to be retried, `mover pindah rumah` is the cleaner test;
+`jasa angkat barang pindahan` drew the most generic courier traffic.
 
 ### Update — 2026-12-05 (search account refined)
 
@@ -373,6 +437,12 @@ npm run seo:backfill
 npm run ga4:backfill
 npm run ads:backfill
 
+# Read-only Ads inspection: search terms, keywords, impression share
+npm run ads:inspect -- --from=2026-12-05 --to=2026-12-21
+
+# Post-change recheck vs the 7–20 Dec baseline; exit 1 if any rule says "act"
+npm run ads:recheck
+
 # Index status for every sitemap URL (URL Inspection API)
 npm run seo:inspect
 npm run seo:inspect -- --json
@@ -457,6 +527,7 @@ files in order; never re-run 001–015.
 | 2026-11-30 → 12-01 | Check Ads search terms; re-check `jasa pindah kantor semarang` eligibility; confirm the first lead appears in GA4 and then Ads |
 | 2026-12-01 | `npm run seo:inspect` again — the 7 discovered pages should index |
 | ~2026-12-24 | Ads coverage reaches 28 days; read the funnel for the first time |
+| 2026-12-28 | `npm run ads:recheck`; set the four local-action goals to Secondary and dismiss open recommendations in the Ads UI |
 | When data justifies it | Weekly insights cron (plan PR 8) |
 | Anytime | Console hygiene + indo-mover decision |
 
@@ -502,4 +573,6 @@ files in order; never re-run 001–015.
 | ads (account, 30 Nov) | 18 more negatives (courier brands, rental, delivery); `jasa angkut barang` broad → phrase |
 | ads (account, 30 Nov) | Smart campaign kept; verdict deferred to 10 Dec (owner's GBP experiment) |
 | ads (account, 5 Dec) | Search partners off; all broads → phrase; 11 waste keywords removed; 39 negatives; 6 high-intent terms; 18 keyword final URLs |
+| ads (account, 21 Dec) | Both broad keywords paused (they came from a 7 Dec Google recommendation); phrase negatives `grab`/`sewa`/`pick up`/`pickup` added |
+| ops (21 Dec) | `npm run ads:recheck` (`scripts/recheck-ads.ts`, rules in `src/lib/google-ads/recheck.ts`) |
 | site (main, PR #16, merged 2 Dec) | Click-ref code is live and deployed. Migration 024 applied and verified with a real touch POST; the prepared cherry-pick branch was redundant and was closed (#17). |
