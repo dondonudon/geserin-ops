@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { ExpenseLockOverride } from "@/components/jobs/ExpenseLockOverride";
 import { ExpensePanel } from "@/components/jobs/ExpensePanel";
 import { PageHeader } from "@/components/ui";
 import { deriveInvoiceStatus } from "@/lib/invoices";
@@ -18,7 +19,11 @@ export default async function ExpensesPage({ params }: { params: Promise<{ id: s
 		await Promise.all([
 			getSystemSettings(),
 			Promise.all([
-				supabase.from("jobs").select("id, job_number, status, revenue").eq("id", id).single(),
+				supabase
+					.from("jobs")
+					.select("id, job_number, status, revenue, expense_lock_override")
+					.eq("id", id)
+					.single(),
 				supabase
 					.from("expenses")
 					.select("id, category, description, amount, incurred_at, receipt_url")
@@ -69,9 +74,14 @@ export default async function ExpensesPage({ params }: { params: Promise<{ id: s
 	let lockReason: string | null = null;
 	let graceEndsAt: string | null = null;
 
+	const overrideActive = job.status !== "cancelled" && job.expense_lock_override;
+	const settled = invoiceFullyPaid || paidWithoutInvoice;
+
 	if (job.status === "cancelled") {
 		lockReason = tExpense("lockedJobCancelled");
-	} else if (invoiceFullyPaid || paidWithoutInvoice) {
+	} else if (overrideActive) {
+		// Operator explicitly kept the ledger open; mirrors is_job_expenses_locked().
+	} else if (settled) {
 		// Find the latest payment date to anchor the grace window.
 		// Convert paid_at (UTC timestamp) to Jakarta calendar date for grace comparison.
 		const latestPaidDate =
@@ -124,6 +134,10 @@ export default async function ExpensesPage({ params }: { params: Promise<{ id: s
 				graceEndsAt={graceEndsAt}
 				graceDays={graceDays}
 			/>
+
+			{(overrideActive || (settled && lockReason !== null)) && (
+				<ExpenseLockOverride jobId={id} jobNumber={job.job_number} active={overrideActive} />
+			)}
 		</div>
 	);
 }

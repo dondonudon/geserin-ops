@@ -1423,6 +1423,22 @@
 			"lockedInvoicePaid": "Pengeluaran dikunci — faktur sudah lunas.",
 			"lockedFullyPaid": "Pengeluaran dikunci — pembayaran sudah lunas.",
 			"graceWindow": "Catatan biaya ditutup pada {date} ({days} hari setelah pelunasan).",
+			"lockOverride": {
+				"hint": "Perlu mencatat pengeluaran terlambat di pekerjaan yang sudah lunas?",
+				"open": "Buka kunci pengeluaran…",
+				"dialogTitle": "Buka kunci pengeluaran pekerjaan ini",
+				"dialogWarning": "Ini membuat catatan pengeluaran pekerjaan yang sudah lunas tetap terbuka tanpa batas waktu, sehingga angka laba pekerjaan yang sudah selesai bisa berubah. Lakukan hanya untuk mencatat biaya terlambat yang memang ada.",
+				"reasonLabel": "Alasan",
+				"reasonHint": "Minimal {min} karakter. Disimpan di linimasa pekerjaan.",
+				"typeLabel": "Ketik {jobNumber} untuk konfirmasi",
+				"typeHint": "Harus sama persis dengan nomor pekerjaan.",
+				"confirm": "Buka kunci pengeluaran",
+				"cancel": "Tetap terkunci",
+				"activeTitle": "Override kunci AKTIF",
+				"activeBody": "Pengeluaran pekerjaan ini tetap terbuka meskipun sudah lunas. Kunci kembali setelah biaya terlambat dicatat.",
+				"restore": "Kunci kembali",
+				"restoredNote": "Kunci pengeluaran dikembalikan"
+			},
 			"moreOptions": "Catatan / tanggal / resi",
 			"hideOptions": "Sembunyikan opsi"
 		},
@@ -1803,7 +1819,9 @@
 			"custom": "Catatan",
 			"note": "Catatan",
 			"revenue_adjusted": "Penyesuaian pendapatan",
-			"invoice_total_edited": "Total faktur diubah"
+			"invoice_total_edited": "Total faktur diubah",
+			"expense_lock_overridden": "Kunci pengeluaran di-override",
+			"expense_lock_restored": "Kunci pengeluaran dikembalikan"
 		}
 	},
 	"offline": {
