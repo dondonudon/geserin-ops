@@ -49,8 +49,9 @@ export default async function RootLayout({
 	const locale = await getLocale();
 	const messages = await getMessages();
 	// Read the per-request nonce forwarded by middleware so it can be applied to
-	// the theme-init inline script. Next.js 14 also reads this header internally
-	// and adds it to all its own generated inline scripts.
+	// the theme-init inline script. Next.js does NOT read x-nonce: it takes the
+	// nonce for its own framework scripts from the request Content-Security-Policy
+	// header, which middleware sets alongside x-nonce (see buildRequestHeaders).
 	const nonce = (await headers()).get("x-nonce") ?? undefined;
 
 	return (
